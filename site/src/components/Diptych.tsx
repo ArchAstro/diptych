@@ -114,8 +114,19 @@ export function Diptych({ s, capture = false, onReady }: { s: Scenario; capture?
         setDemo(m);
         onReady?.(!!m);
       })
-      .catch(() => {
+      .catch((e) => {
         if (!live) return;
+        const msg = String(e ?? "");
+        const isChunkErr = /dynamically imported module|module script|Failed to fetch|Load failed/i.test(msg);
+        if (isChunkErr) {
+          const key = "diptych:chunk-reload";
+          const last = Number(sessionStorage.getItem(key) || 0);
+          if (Date.now() - last > 15_000) {
+            sessionStorage.setItem(key, String(Date.now()));
+            window.location.reload();
+            return;
+          }
+        }
         setErr(true);
         onReady?.(false);
       });
@@ -123,7 +134,9 @@ export function Diptych({ s, capture = false, onReady }: { s: Scenario; capture?
       live = false;
     };
   }, [s.id, attempt]);
-  const retry = () => setAttempt((a) => a + 1);
+  const retry = () => {
+    setAttempt((a) => a + 1);
+  };
   const hint = demo?.meta?.hint;
   const fig = `${Number(categoryOf(s.category)?.index ?? 0)}.${scenariosIn(s.category).findIndex((x) => x.id === s.id) + 1}`;
   return (
