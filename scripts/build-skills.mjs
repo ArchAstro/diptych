@@ -309,7 +309,7 @@ writeFileSync(join(SKILLS, "diptych-design/references/principles-index.md"), pIn
 
 // 3. Build all 15 domain skills
 let totalScenarios = 0;
-let totalSkills = 2; // diptych-design + diptych-review
+let totalSkills = 3; // diptych-design + diptych-review + diptych-overhaul
 
 for (const dom of DOMAIN_META) {
   const scenPath = join(RESEARCH, "scenarios", `${dom.slug}.json`);

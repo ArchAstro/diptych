@@ -21,6 +21,14 @@ skills/
 │   └── references/
 │       ├── review-rubric.md
 │       └── site-self-audit.md
+├── diptych-overhaul/        # Full-site IA, usability & visual overhaul harness + journal
+│   ├── SKILL.md
+│   └── references/
+│       ├── ia-and-usability-audit.md
+│       ├── triage-and-parity.md
+│       ├── design-harness.md
+│       ├── artboard-and-journal.md
+│       └── award-craft-bar.md
 └── diptych-<domain>/        # 15 self-contained domain skills (168 scenarios total)
     ├── SKILL.md                     # Triggers, rules, Don't → Do quick table
     └── references/
@@ -29,12 +37,13 @@ skills/
         └── guide.md                 # Full research note with citations
 ```
 
-## Skill Index (18 skills)
+## Skill Index (19 skills)
 
 | Skill | Scope | Scenarios | Use when |
 |---|---|---:|---|
 | `diptych-design` | Router & build workflow | — | Building or redesigning any UI surface; routes to domain skills |
 | `diptych-review` | Adversarial audit | — | Reviewing a UI, PR, screenshot, or prototype for defects |
+| `diptych-overhaul` | Full-site IA & overhaul harness | — | Rethinking an entire site: intake, macro IA audit, concept artboard, beads-style design harness, visual design journal |
 | `diptych-ios` | iOS Liquid Glass & iPhone Duo | 17 | Liquid Glass chrome, triple-deep TabSection nav, Duo vs normal iPhone postures, folds, vertical strips, Split View |
 | `diptych-foundations` | Interaction psychology | 8 | Affordances, feedback, Hick's/Fitts's/Gestalt laws, undo vs confirm |
 | `diptych-navigation` | Navigation & IA | 14 | Sidebars, tabs, menus, breadcrumbs, command palettes, deep links |
