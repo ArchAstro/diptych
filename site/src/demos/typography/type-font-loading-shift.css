@@ -1,0 +1,68 @@
+.tfl-root { height: 100%; display: flex; flex-direction: column; }
+.tfl-throttle { display: inline-flex; align-items: center; gap: 6px; }
+.tfl-throttle input { width: 90px; }
+.tfl-throttle__v { font-variant-numeric: tabular-nums; white-space: nowrap; min-width: 86px; }
+
+.tfl-net {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: #fafbfc;
+  border-bottom: 1px dashed var(--dk-line-2);
+  font-size: 11px;
+  color: var(--dk-ink-3);
+}
+.tfl-net__file { font-family: "Geist Mono Variable", monospace; font-size: 10.5px; }
+.tfl-net__bar { width: 80px; height: 4px; border-radius: 2px; background: var(--dk-bg-3); overflow: hidden; flex: none; }
+.tfl-net__bar span { display: block; height: 100%; background: var(--dk-accent); transform-origin: left; }
+.tfl-net__bar span.is-done { background: var(--dk-success); }
+.tfl-net__phase { color: var(--dk-ink-2); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.tfl-stage { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.tfl-page { position: absolute; inset: 0; overflow: auto; padding: 16px 20px 20px; }
+.tfl-page > * { max-width: 470px; }
+
+/* font states — the whole page switches face, like a real @font-face swap */
+.tfl-web { font-family: "Geist Variable", sans-serif; }
+.tfl-times { font-family: "Times New Roman", Times, serif; }
+.tfl-matched { font-family: "TFL Geist Fallback", Arial, Helvetica, sans-serif; }
+.dk .tfl-page :where(button, h2) { font-family: inherit; }
+.tfl-invisible, .tfl-invisible * { color: transparent !important; }
+.tfl-invisible .dk-avatar { color: transparent !important; }
+
+.tfl-crumb { display: flex; align-items: center; gap: 5px; font-size: 12px; line-height: 16px; color: var(--dk-ink-3); margin-bottom: 8px; }
+.tfl-title { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 8px; }
+.tfl-desc { font-size: 14px; line-height: 21px; color: var(--dk-ink-2); margin-bottom: 14px; }
+.tfl-review {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--dk-line);
+  border-radius: 10px;
+  background: var(--dk-bg-2);
+  margin-bottom: 14px;
+}
+.tfl-review__who { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; flex: 1 0 auto; }
+.tfl-review__btns { display: inline-flex; gap: 6px; }
+.tfl-approve { min-width: 84px; }
+.tfl-activity { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 13px; color: var(--dk-ink-2); }
+.tfl-activity li { display: flex; align-items: center; gap: 8px; }
+.tfl-activity b { color: var(--dk-ink); font-weight: 600; }
+.tfl-ago { margin-left: auto; color: var(--dk-ink-3); }
+
+.tfl-ghost {
+  position: absolute;
+  border: 2px dashed #d93a2b;
+  border-radius: 8px;
+  pointer-events: none;
+  animation: tfl-ghost 2600ms ease-out both;
+}
+@keyframes tfl-ghost { 0%, 70% { opacity: 1; } 100% { opacity: 0; } }
+/* widths tuned so Times (≈12% narrower than Geist) breaks differently, while the metric-matched fallback breaks the same */
+.tfl-page > * { max-width: 460px; }
+.tfl-page > .tfl-title { max-width: 450px; }
+.tfl-page > .tfl-desc { max-width: 400px; }

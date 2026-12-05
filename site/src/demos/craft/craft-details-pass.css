@@ -1,0 +1,77 @@
+.dp-root { height: 100%; display: flex; flex-direction: column; position: relative; background: #fff; }
+.dp-strip-hint { color: var(--dk-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dp-foot { flex: none; padding: 6px 10px; border-top: 1px dashed var(--dk-line-2); background: #fafbfc; display: flex; min-width: 0; }
+
+/* the product page */
+.dp-page { flex: 1; min-height: 0; position: relative; display: flex; }
+.dp-scroll { flex: 1; overflow-y: auto; padding: 16px 20px 0 20px; }
+.dp-scroll.is-locked { overflow: hidden; }
+/* styling the scrollbar forces a classic (space-taking) bar, like Windows or "always show scrollbars" */
+.dp-scroll::-webkit-scrollbar { width: 12px; }
+.dp-scroll::-webkit-scrollbar-track { background: #f3f4f6; }
+.dp-scroll::-webkit-scrollbar-thumb { background: #c4c8cf; border-radius: 6px; border: 3px solid #f3f4f6; }
+.dp-page.t-gutter .dp-scroll { scrollbar-gutter: stable; }
+
+.dp-banner { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border-radius: 8px; background: var(--dk-accent-2); color: #2f3aa8; font-size: 12.5px; margin-bottom: 14px; }
+.dp-banner > span { flex: 1; min-width: 0; }
+.dk .dp-close { position: relative; width: 16px; height: 16px; display: grid; place-items: center; border-radius: 4px; color: #2f3aa8; outline: 1px dashed rgb(217 58 43 / 0.7); outline-offset: 0; }
+.dk .dp-close:hover { background: rgb(47 58 168 / 0.12); }
+.dp-page.t-hit .dp-close { outline: 0; }
+.dp-page.t-hit .dp-close::after { content: ""; position: absolute; inset: -8px; border-radius: 6px; outline: 1px dashed rgb(31 157 97 / 0.8); }
+
+.dk .dp-h1 { font-size: 21px; font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; max-width: 410px; }
+/* the site sets balance/pretty globally; restore browser defaults so each fix is opt-in */
+.dp-page .dp-h1, .dp-page p { text-wrap: wrap; }
+.dp-page.t-balance .dp-h1 { text-wrap: balance; }
+.dp-lede { margin-top: 6px !important; color: var(--dk-ink-2); }
+
+.dp-usage { margin-top: 14px; display: grid; gap: 4px; padding: 12px 14px; border-radius: 10px; box-shadow: 0 0 0 1px var(--dk-line); max-width: 440px; }
+.dp-usage__label { font-size: 12px; color: var(--dk-ink-2); }
+.dp-usage__line { font-size: 13px; color: var(--dk-ink-2); }
+.dp-num { font-size: 22px; font-weight: 600; color: var(--dk-ink); letter-spacing: -0.01em; font-variant-numeric: proportional-nums; margin-right: 2px; }
+.dp-page.t-tnum .dp-num { font-variant-numeric: tabular-nums; }
+.dp-bar { height: 4px; border-radius: 2px; background: var(--dk-bg-3); overflow: hidden; margin-top: 4px; }
+.dp-bar span { display: block; height: 100%; background: var(--dk-accent); transform-origin: left; }
+
+.dp-row { margin-top: 14px; display: flex; gap: 14px; align-items: center; }
+.dp-img { flex: none; border-radius: 4px; display: block; }
+.dp-page.t-outline .dp-img { outline: 1px solid rgb(0 0 0 / 0.1); outline-offset: -1px; }
+.dp-note { width: 220px; font-size: 12.5px; color: var(--dk-ink-2); line-height: 1.5; }
+
+.dp-field { display: grid; gap: 4px; margin-top: 14px; max-width: 300px; font-size: 12px; font-weight: 500; }
+.dp-field input { height: 32px; padding: 0 10px; border-radius: 7px; border: 1px solid var(--dk-line-2); font-size: 13px; font-weight: 400; }
+.dp-field input:focus { outline: none; border-color: var(--dk-accent); box-shadow: 0 0 0 3px rgb(70 85 230 / 0.18); }
+.dp-page.t-select ::selection { background: color-mix(in oklch, #4655e6 25%, transparent); color: inherit; }
+.dp-page.t-select input { caret-color: #4655e6; }
+.dp-addr { margin-top: 8px !important; font-size: 12.5px; color: var(--dk-ink-2); }
+
+.dp-actions { display: flex; gap: 8px; margin-top: 16px; }
+.dk .dp-btn { height: 32px; padding: 0 12px; border-radius: 7px; box-shadow: 0 0 0 1px var(--dk-line-2); background: #fff; font-weight: 500; white-space: nowrap; transition: transform 140ms var(--dk-ease), background-color 150ms ease; }
+.dk .dp-btn:hover { background: var(--dk-bg-2); }
+.dk .dp-btn:active { transform: scale(0.97); }
+.dk .dp-btn--primary { background: var(--dk-ink); color: #fff; box-shadow: none; min-width: 104px; }
+.dk .dp-btn--primary:hover { background: #2b2e35; }
+.dk .dp-btn[disabled] { opacity: 0.8; cursor: default; }
+.dp-pad { height: 160px; }
+
+.dp-backdrop { position: absolute; inset: 0; z-index: 20; background: rgb(16 18 24 / 0.3); display: grid; place-items: center; animation: dk-fade 160ms ease both; }
+.dp-dialog { width: min(280px, 90%); background: #fff; border-radius: 12px; padding: 16px; display: grid; gap: 6px; box-shadow: var(--dk-shadow-lg); animation: dk-pop 180ms var(--dk-ease) both; }
+.dp-dialog span { color: var(--dk-ink-2); }
+.dp-dialog .dp-btn { justify-self: start; margin-top: 6px; }
+
+/* technique panel (demo control) */
+.dp-panel { flex: none; border-top: 1px dashed var(--dk-line-2); background: #fafbfc; padding: 6px 8px 8px; }
+.dp-panel__head { display: flex; align-items: center; gap: 8px; padding: 0 2px 4px; min-width: 0; }
+.dp-panel__src { margin-left: auto; font-size: 10.5px; color: var(--dk-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.dk .dp-all { display: inline-flex; align-items: center; gap: 6px; height: 22px; font-size: 11.5px; font-weight: 600; color: var(--dk-ink); }
+.dp-all[aria-pressed="true"] .cfa-toggle__track,
+.dp-tech[aria-pressed="true"] .cfa-toggle__track { background: var(--dk-accent); }
+.dp-all[aria-pressed="true"] .cfa-toggle__thumb,
+.dp-tech[aria-pressed="true"] .cfa-toggle__thumb { transform: translateX(10px); }
+.dp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 2px 6px; }
+.dk .dp-tech { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 6px; text-align: left; min-width: 0; transition: background-color 120ms ease; }
+.dk .dp-tech:hover { background: var(--dk-bg-3); }
+.dp-tech__body { display: grid; min-width: 0; line-height: 1.25; }
+.dp-tech__name { font-size: 11.5px; font-weight: 500; color: var(--dk-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-tech code { font-family: "Geist Mono Variable", monospace; font-size: 10px; color: var(--dk-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dp-tech[aria-pressed="true"] code { color: #13774a; }

@@ -1,0 +1,44 @@
+.vpf-root { height: 100%; position: relative; display: flex; flex-direction: column; }
+.vpf-form { flex: 1; padding: 20px 20px 8px; display: flex; flex-direction: column; gap: 16px; max-width: 440px; width: 100%; }
+.vpf-form h2 { font-size: 15px; }
+.vpf-actions { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding-top: 4px; }
+.vpf-status { min-height: 18px; display: flex; justify-content: flex-end; margin-top: -8px; }
+.vpf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Bad: no hover, no active, width collapses */
+.dk .vpf-bad-cancel { height: 32px; padding: 0 14px; border: 1px solid #c9ccd2; border-radius: 4px; background: #fff; }
+.dk .vpf-bad-save {
+  height: 32px;
+  width: 132px;
+  border-radius: 4px;
+  background: #3b5bdb;
+  color: #fff;
+  font-weight: 500;
+  display: inline-grid;
+  place-items: center;
+}
+.dk .vpf-bad-save.is-loading { width: 48px; }
+
+/* Good */
+.dk .vpf-good-save { display: inline-grid; padding: 0 14px; height: 32px; }
+.vpf-good-save > * { grid-area: 1 / 1; }
+.vpf-stack { display: grid; visibility: hidden; }
+.vpf-stack > * { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 6px; }
+.vpf-label { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.dk .vpf-good-save.is-saving { cursor: progress; }
+.dk .vpf-good-save.is-saving:active { transform: none; }
+.dk .vpf-good-save.is-saved { background: var(--dk-success) !important; border-color: var(--dk-success) !important; }
+.vpf-good-save.is-saved .vpf-label { animation: vpf-in 200ms var(--dk-ease) both; }
+@keyframes vpf-in { from { opacity: 0; transform: scale(0.9); } }
+@media (hover: none) { .dk .vpf-good-save:hover { background: var(--dk-accent) !important; } }
+
+/* Network log */
+.vpf-net { flex: none; margin: 0 12px 52px; border-radius: 8px; background: #1b1d22; color: #d6d9e0; font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11px; padding: 8px 10px; min-height: 64px; max-height: 120px; overflow: auto; }
+.vpf-net__h { color: #8a909b; margin-bottom: 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.04em; }
+.vpf-net__empty { color: #6b717c; }
+.vpf-net__row { display: flex; gap: 10px; line-height: 1.7; }
+.vpf-net__m { color: #a8b1ff; }
+.vpf-net__u { flex: 1; }
+.vpf-net__s--pending { color: #8a909b; }
+.vpf-net__s--200 { color: #6ee7a8; }
+.vpf-net__s--500 { color: #ff8a80; }

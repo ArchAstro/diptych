@@ -1,0 +1,27 @@
+.vsc-root { height: 100%; position: relative; outline: none; }
+.vsc-body { height: 100%; overflow: auto; padding-bottom: 48px; }
+.vsc-toolbar { display: flex; align-items: center; gap: 8px; padding: 14px 14px 12px; flex-wrap: wrap; }
+.vsc-toolbar h2 { font-size: 15px; margin-right: auto; }
+.vsc-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.vsc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* Bad */
+.dk .vsc-bad-btn {
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: #7c3aed;
+  color: #fff;
+  font-weight: 600;
+}
+.vsc-bad-role { display: inline-block; padding: 2px 8px; border-radius: 4px; color: #fff; font-weight: 700; font-size: 11px; text-transform: uppercase; }
+
+/* Good */
+.vsc-status { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px 0 6px; border-radius: 999px; font-size: 11.5px; font-weight: 500; }
+.vsc-status--active { background: var(--dk-success-2); color: #137a4b; }
+.vsc-status--pending { background: var(--dk-warn-2); color: #93600f; }
+.vsc-status--suspended { background: var(--dk-bg-3); color: var(--dk-ink-2); }
+.vsc-cell-menu { position: relative; text-align: right; }
+.vsc-good .vsc-menu { right: 6px; top: 34px; transform-origin: top right; text-align: left; }
+.vsc-good .dk-table tr:last-child .vsc-menu,
+.vsc-good .dk-table tr:nth-last-child(2) .vsc-menu { top: auto; bottom: 34px; transform-origin: bottom right; }

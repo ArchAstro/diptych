@@ -1,0 +1,79 @@
+[
+  {
+    "id": "legibility-first-typeface",
+    "name": "Legibility-first typeface choice",
+    "summary": "Choose UI faces for function before style: a large x-height (about 0.5 em or more), open apertures, distinct Il1 / 0O / rn-m glyphs, tabular figures, and at least 4 weights. Geometric or display faces belong in headlines, not in dense UI or data.",
+    "category": "cognitive",
+    "source": { "title": "Inter – font features & optical sizes", "url": "https://rsms.me/inter/" }
+  },
+  {
+    "id": "typographic-economy",
+    "name": "Typographic economy",
+    "summary": "Use at most 2 families (sans + mono, or sans + display serif) and about 3 weights, exposed as 5–7 named type tokens. Each extra family, weight or size adds download cost and visual noise without adding hierarchy.",
+    "category": "other",
+    "source": { "title": "web.dev – Best practices for fonts", "url": "https://web.dev/articles/font-best-practices" }
+  },
+  {
+    "id": "size-inverse-spacing",
+    "name": "Size-inverse leading and tracking",
+    "summary": "As type gets larger, line-height and letter-spacing should shrink: about 1.5 leading and +0.01em tracking at 12px, 1.1 leading and −0.02em at 40px+. ALL CAPS gets +0.05–0.12em. One value for every size makes headings fall apart and small text cramped.",
+    "category": "other",
+    "source": { "title": "Butterick – Letterspacing", "url": "https://practicaltypography.com/letterspacing.html" }
+  },
+  {
+    "id": "tabular-figures",
+    "name": "Tabular figures for changing or stacked numbers",
+    "summary": "Numbers that update live or line up in columns use fixed-width (tabular) digits, right-aligned. Proportional digits jitter as values change and misalign in columns, which makes values harder to compare.",
+    "category": "gestalt",
+    "source": { "title": "Inter – tnum and numeric features", "url": "https://rsms.me/inter/" }
+  },
+  {
+    "id": "respect-user-text-size",
+    "name": "Respect the user's text size",
+    "summary": "Text and breakpoints use rem so the browser's default font size, zoom and OS text scaling work. Layouts must survive 200% text and WCAG 1.4.12 spacing overrides without clipping. Fixed px text, vw-only sizes, 62.5% root hacks and maximum-scale=1 take control away from the user.",
+    "category": "heuristic",
+    "source": { "title": "Josh Comeau – The surprising truth about pixels and accessibility", "url": "https://www.joshwcomeau.com/css/surprising-truth-about-pixels-and-accessibility/" }
+  },
+  {
+    "id": "stable-text-metrics",
+    "name": "Stable text metrics (no font-driven layout shift)",
+    "summary": "Font loading, hover weight changes and live values must not reflow the layout. Use metric-matched fallbacks (size-adjust and ascent, descent and line-gap overrides), font-display swap or optional, reserved widths, and tabular digits, so targets don't move under the cursor.",
+    "category": "other",
+    "source": { "title": "Chrome – Improved font fallbacks", "url": "https://developer.chrome.com/blog/font-fallbacks" }
+  },
+  {
+    "id": "recoverable-truncation",
+    "name": "Recoverable, meaning-preserving truncation",
+    "summary": "Truncate only where the visible part still tells items apart (middle ellipsis for IDs, paths and filenames, never for numbers), and always offer the full text on hover, focus or expand. WCAG 1.4.12 accepts an ellipsis only if the full content can be reached.",
+    "category": "heuristic",
+    "source": { "title": "W3C – Understanding SC 1.4.12 Text Spacing", "url": "https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html" }
+  },
+  {
+    "id": "design-for-expansion",
+    "name": "Design for text expansion",
+    "summary": "Strings grow 30–40% on average when translated, and short labels can grow 200–300% (IBM). Containers size to their content, wrap before they clip, and are tested with pseudo-localization and German or Finnish copy.",
+    "category": "other",
+    "source": { "title": "W3C i18n – Text size in translation", "url": "https://www.w3.org/International/articles/article-text-size" }
+  },
+  {
+    "id": "glyph-disambiguation",
+    "name": "Glyph disambiguation for machine strings",
+    "summary": "IDs, codes, keys and hashes that people read aloud or retype need glyphs that can't be confused: mono or a sans with slashed zero and a tailed l / serifed I. Ideally the character set also excludes ambiguous characters, and a copy action is provided.",
+    "category": "norman",
+    "source": { "title": "Inter – disambiguation features (ss02, zero, cv05, cv08)", "url": "https://rsms.me/inter/" }
+  },
+  {
+    "id": "ragged-right-default",
+    "name": "Ragged-right by default",
+    "summary": "On the web, set text start-aligned with a ragged right edge. Browsers break lines greedily and hyphenation is off by default, so justified text forms rivers and uneven gaps, especially in narrow columns and for dyslexic readers.",
+    "category": "cognitive",
+    "source": { "title": "Butterick – Justified text", "url": "https://practicaltypography.com/justified-text.html" }
+  },
+  {
+    "id": "weight-floor",
+    "name": "Weight floor for reading text",
+    "summary": "Don't set text under about 24px in weights below 400, especially in grey or on dark backgrounds. Thin strokes lower the effective contrast, render even thinner on Windows, and older readers do measurably worse with light faces.",
+    "category": "cognitive",
+    "source": { "title": "Apple HIG – Typography", "url": "https://developer.apple.com/design/human-interface-guidelines/typography" }
+  }
+]

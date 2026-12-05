@@ -1,0 +1,51 @@
+.mvn { position: relative; height: 100%; display: flex; flex-direction: column; }
+.mvn-h { font-size: 14px; }
+.mvn-body { flex: 1; min-height: 0; overflow: auto; padding: 4px 0 24px; }
+.mvn-body.is-locked { overflow: hidden; }
+.mvn-sec { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dk-ink-3); padding: 12px 16px 6px; }
+.mvn-issues, .mvn-feed { list-style: none; margin: 0; padding: 0; }
+.mvn-issue { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 10px 0 16px; border-bottom: 1px solid var(--dk-line); }
+.mvn-issue:hover { background: var(--dk-bg-2); }
+.mvn-issue[draggable="true"] { cursor: grab; }
+.mvn-key { width: 58px; flex: none; }
+.mvn-status { flex: none; }
+.mvn .mvn-insert { width: 26px; height: 26px; padding: 0; opacity: 0; flex: none; color: var(--dk-accent); }
+.mvn-issue:hover .mvn-insert, .mvn .mvn-insert:focus-visible { opacity: 1; }
+.mvn-comment { display: flex; gap: 10px; align-items: center; padding: 8px 16px; animation: mvn-in 260ms var(--dk-ease) both; }
+@keyframes mvn-in { from { opacity: 0; transform: translateY(-4px); } }
+.mvn-scrim { background: rgb(10 12 18 / 0.62); }
+.mvn-modal { width: min(440px, 100%); }
+.mvn-ta { min-height: 140px; }
+
+/* Docked composer */
+.mvn-dock {
+  position: absolute;
+  z-index: 40;
+  right: 12px;
+  bottom: 0;
+  width: min(400px, calc(100% - 24px));
+  height: min(320px, calc(100% - 56px));
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 -2px 6px rgb(16 24 40 / 0.04), 0 18px 48px -8px rgb(16 24 40 / 0.32);
+  animation: mvn-up 260ms var(--dk-ease) both;
+}
+@keyframes mvn-up { from { opacity: 0; transform: translateY(24px); } }
+.mvn-dock--min { height: 40px; width: min(260px, calc(100% - 24px)); }
+.mvn-dock--max { right: 12px; left: 12px; width: auto; height: calc(100% - 56px); }
+.mvn-dock__head { flex: none; height: 40px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 14px; background: #1b1d22; color: #fff; border-radius: 12px 12px 0 0; }
+.mvn-dock--min .mvn-dock__head { cursor: pointer; }
+.mvn-saved { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; color: #a6abb6; animation: dk-fade 200ms ease both; }
+.mvn .mvn-hbtn { width: 28px; height: 28px; border-radius: 6px; display: grid; place-items: center; color: #c9ccd4; transition: background-color 150ms ease; }
+.mvn .mvn-hbtn:hover { background: rgb(255 255 255 / 0.12); color: #fff; }
+.mvn-dock__body { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.mvn-dock__body[hidden] { display: none; }
+.mvn-to { padding: 8px 14px; border-bottom: 1px solid var(--dk-line); font-size: 12.5px; }
+.mvn-dock__ta { flex: 1; border: 0; outline: none; resize: none; padding: 12px 14px; font-size: 13.5px; line-height: 1.55; }
+.mvn-dock__foot { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-top: 1px solid var(--dk-line); }
+.mvn-confirm { position: absolute; inset: 0; background: rgb(255 255 255 / 0.7); backdrop-filter: blur(2px); display: grid; place-items: center; animation: dk-fade 160ms ease both; }
+.mvn-confirm__card { background: #fff; border: 1px solid var(--dk-line); border-radius: 12px; box-shadow: var(--dk-shadow-lg); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; animation: dk-pop 180ms var(--dk-ease) both; }

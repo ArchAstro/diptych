@@ -1,0 +1,38 @@
+---
+name: diptych-spacing
+description: Apply Diptych spacing, layout, density & logical properties standards (10 Bad vs Good scenarios). Use when building spacing token scales, padding vs gap, internal vs external spacing (Gestalt), optical alignment, concentric nested radii, density modes (compact/comfortable), max-width reading columns, alignment edges, mobile page margins, or RTL logical CSS properties. Not for component API design (use diptych-systems) or mobile safe areas (pair with diptych-mobile).
+---
+
+You are applying Diptych's **Spacing, Layout, Density & Logical Properties** standards.
+
+## Core Rules (non-negotiable)
+
+1. Use a 4px non-linear spacing scale (`4, 8, 12, 16, 24, 32, 48, 64, 96, 128`) — zero arbitrary magic numbers.
+2. Enforce inner < outer spacing everywhere (label→input < input→input < group→group < section→section).
+3. Prefer parent `gap` (flex/grid) over child `margin` so components stay composable without margin-collapse hacks.
+4. Enforce concentric radii: `inner-radius = outer-radius - padding`.
+5. Optically align icons + text (slightly less padding on the icon side of buttons; align text baselines, not bounding boxes).
+6. Use CSS logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) so RTL layouts work automatically.
+
+## Don't → Do Quick Reference (10 scenarios)
+
+| Scenario ID | Platform | ✕ Don't | ✓ Do |
+|---|---|---|---|
+| `space-scale-tokens` | desktop | Eyeballed one-off paddings | Everything snaps to a 4/8 scale |
+| `space-internal-external` | all | Internal gaps larger than external gaps | Ladder: 4 → 8 → 16 → 32 |
+| `space-margin-vs-gap` | desktop | Each button carries margin: 8px | Buttons have zero margin, parents use gap |
+| `space-alignment-edges` | desktop | Every section starts somewhere different | Two vertical lines, one header line |
+| `space-optical-alignment` | all | Bounding-box centering everywhere | Optically balanced content |
+| `space-nested-radius` | all | Same radius inside and out | inner = outer − padding |
+| `space-max-width` | desktop | Everything stretches to 1440px | Measure-capped content inside responsive gutters |
+| `space-density-modes` | desktop | One fixed, spacious density | Density toggle in the table toolbar |
+| `space-mobile-margins` | mobile-web | 8px margins, no safe-area handling | 16px margins combined with safe-area insets |
+| `space-rtl-logical` | all | left/right everywhere | Flow-relative spacing |
+
+## Progressive Disclosure (load on demand)
+
+- **Full worked scenarios + 3 proven approaches + live demo pointers**: read `references/scenarios.md`
+- **Underlying HCI principles for spacing**: read `references/principles.md`
+- **Deep research notes & citations**: read `references/guide.md`
+
+**Reminder:** You will drift toward equal padding and gap everywhere, child margins instead of container gap, and identical outer/inner border-radii. Don't.

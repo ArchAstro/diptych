@@ -1,0 +1,62 @@
+.tct-root { height: 100%; display: flex; flex-direction: column; }
+.tct-shell { flex: 1; min-height: 0; display: flex; }
+.tct-side { width: 212px; flex: none; background: var(--dk-bg-2); border-right: 1px solid var(--dk-line); padding: 10px 8px; overflow: auto; }
+.tct-ws { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 6px; font-weight: 600; margin-bottom: 2px; }
+.tct-ws__logo { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; background: oklch(0.55 0.17 263); color: #fff; font-size: 11px; }
+.tct-ws__name { flex: 1; }
+.tct-group { display: flex; flex-direction: column; gap: 1px; }
+.tct-label { position: relative; }
+.tct-src {
+  display: block;
+  font: 400 10px/1.3 "Geist Mono Variable", monospace;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--dk-accent);
+  margin-top: 2px;
+}
+.tct-bad .tct-src { color: #b42318; }
+.dk .tct-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 30px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: var(--dk-ink);
+  text-align: left;
+  font-size: 14px;
+}
+.dk .tct-item:hover { background: var(--dk-bg-3); }
+.dk .tct-item[aria-current="page"] { background: #fff; box-shadow: 0 0 0 1px var(--dk-line), 0 1px 2px rgb(16 24 40 / 0.05); font-weight: 500; }
+.tct-swatch { width: 8px; height: 8px; border-radius: 2px; flex: none; }
+.tct-count { font-size: 11.5px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+
+/* Bad: typed caps, body size, bold, black, untracked */
+.dk .tct-bad .tct-label {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: #000;
+  line-height: 1.3;
+  padding: 12px 8px 6px;
+}
+
+/* Good: sentence-case source, CSS caps, 11/600, +0.08em, muted */
+.dk .tct-good .tct-label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-feature-settings: "case";
+  color: #737373;
+  padding: 16px 8px 4px;
+}
+
+.tct-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.tct-main__head { display: flex; align-items: baseline; gap: 8px; padding: 14px 16px 10px; border-bottom: 1px solid var(--dk-line); }
+.tct-main__head h3 { font-size: 15px; }
+.tct-issues { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.tct-issues li { display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-bottom: 1px solid var(--dk-line); }
+.tct-key { color: var(--dk-ink-3); font-size: 12px; font-variant-numeric: tabular-nums; flex: none; }

@@ -1,0 +1,44 @@
+.sna { position: relative; height: 100%; }
+.sna,
+.sna * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='11' fill='rgba(0,0,0,0.18)' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 14 14, pointer !important;
+}
+.sna-scroll { position: absolute; left: 0; right: 0; top: calc(64px + var(--safe-top)); bottom: calc(80px + var(--safe-bottom)); overflow: auto; padding: 0 0 80px; }
+.sna-title { font-size: 18px; line-height: 1.3; padding: 0 16px 4px; }
+.sna-sub { font-size: 12px; font-weight: 500; color: #46464f; padding: 8px 16px; letter-spacing: 0.02em; }
+.sna-list { list-style: none; margin: 0; padding: 0; }
+.sna-c { display: flex; align-items: flex-start; gap: 12px; padding: 10px 4px 10px 16px; animation: sna-in 220ms var(--dk-ease) both; }
+@keyframes sna-in { from { opacity: 0; } }
+.sna-c p { font-size: 14px; line-height: 1.4; color: #1b1b21; }
+.sna-c__meta { font-size: 12px; color: #77767f; margin-bottom: 2px; }
+.sna-c__meta b { color: #1b1b21; font-weight: 500; }
+.sna .sna-del { width: 40px; height: 40px; color: #46464f; flex: none; margin-top: -6px; }
+.sna-fab { transition: transform 250ms var(--dk-ease); }
+
+/* Bad: stacked web-style toasts */
+.sna-badstack { position: absolute; left: 8px; right: 8px; bottom: calc(84px + var(--safe-bottom)); z-index: 60; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.sna-badtoast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: #1b1b21;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  font-size: 13px;
+  animation: sna-badin 220ms ease-out both;
+}
+.sna-badtoast > svg { color: #1f9d61; flex: none; }
+.sna .sna-badtoast button { font-size: 11px; font-weight: 600; color: var(--md-primary); padding: 6px 6px; }
+@keyframes sna-badin { from { opacity: 0; transform: translateY(8px); } }
+
+/* Good */
+.sna-snack { touch-action: pan-y; user-select: none; transition: transform 200ms var(--dk-ease), opacity 180ms ease; }
+.sna-snack.is-dragging { transition: none; }
+.sna-snack.is-leaving { opacity: 0; transform: translateY(12px); }
+.sna .sna-snack button { height: 36px; padding: 0 8px; margin: -8px -6px -8px 0; border-radius: 18px; letter-spacing: 0.04em; }
+.sna .sna-snack button:active { background: rgb(255 255 255 / 0.1); }
+.sna .sna-snack { animation-fill-mode: backwards; }

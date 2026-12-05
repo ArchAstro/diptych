@@ -1,0 +1,45 @@
+.hvo-root { height: 100%; display: flex; flex-direction: column; position: relative; }
+.hvo-main { flex: 1; min-height: 0; overflow: auto; padding: 14px 14px 10px; display: flex; flex-direction: column; gap: 12px; }
+.hvo-head h2 { font-size: 15px; }
+.hvo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.hvo-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--dk-line);
+  border-radius: 9px;
+  background: #fff;
+  min-width: 0;
+}
+.hvo-tile__top { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; min-width: 0; }
+.hvo-dot { width: 8px; height: 8px; border-radius: 3px; flex: none; }
+.dk .hvo-btn {
+  height: 30px;
+  border-radius: 7px;
+  background: var(--hvo-fill);
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform 140ms var(--dk-ease), background-color 150ms ease;
+}
+.dk .hvo-btn:hover { background: var(--hvo-hover); }
+.dk .hvo-btn:active { transform: scale(0.97); }
+.dk .hvo-btn:focus-visible { outline: 2px solid var(--dk-accent); outline-offset: 2px; }
+.hvo-code { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 9.5px; color: var(--dk-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.hvo-lstrip { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+.hvo-lstrip__cap { font-size: 11px; font-weight: 500; color: var(--dk-ink-3); }
+.hvo-bars { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; height: 64px; align-items: end; }
+.hvo-bar { position: relative; height: 100%; display: flex; align-items: flex-end; background: var(--dk-bg-2); border-radius: 4px; overflow: hidden; }
+.hvo-bar__fill { width: 100%; border-radius: 4px 4px 0 0; transition: height 160ms var(--dk-ease); }
+.hvo-bar__v {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  font-size: 9.5px;
+  color: var(--dk-ink-2);
+  font-variant-numeric: tabular-nums;
+}

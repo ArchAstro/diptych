@@ -1,0 +1,498 @@
+[
+  {
+    "id": "a11y-dialog-focus",
+    "category": "accessibility",
+    "title": "Modal dialog focus management",
+    "platform": "desktop",
+    "problem": "Clicking 'Delete project' opens a confirmation modal. How should keyboard focus behave?",
+    "bad": {
+      "title": "Div overlay with no focus handling",
+      "description": "A styled div overlay appears, but focus stays on the 'Delete project' button behind it. Pressing Tab walks through the page links underneath the dim backdrop, with a visible focus counter showing 14 tabs before reaching the modal. Esc does nothing. After clicking Cancel, focus jumps to the top of the page. The ✕ is a div with no name.",
+      "why": [
+        "Keyboard and screen-reader users don't know the dialog opened.",
+        "Tab escaping to inert background content breaks the modal contract.",
+        "Losing focus on close forces users to re-navigate the entire page."
+      ]
+    },
+    "good": {
+      "title": "APG dialog: focus in, trapped, Esc, return",
+      "description": "A native <dialog> opened with showModal(), with role semantics, aria-labelledby pointing to 'Delete “Atlas”?', and the background inert. Initial focus lands on Cancel (the least destructive action). Tab and Shift+Tab cycle Cancel → Delete → Close ✕ (aria-label 'Close'). Esc closes. On close, focus returns to the 'Delete project' trigger. An on-screen key log shows each step.",
+      "why": [
+        "Moving focus inside announces the dialog and its title.",
+        "Containment matches the visual modality, and Esc gives a universal exit.",
+        "Returning focus preserves the user's place (APG)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Native <dialog> + showModal()",
+        "when": "Most modals in modern browsers",
+        "tradeoffs": "Top layer, inert, and Esc for free. Still add a label and verify focus return."
+      },
+      {
+        "name": "Headless library (Radix Dialog, React Aria)",
+        "when": "Design systems needing animation and portal control",
+        "tradeoffs": "Battle-tested a11y. Dependency weight."
+      },
+      {
+        "name": "alertdialog for destructive confirms",
+        "when": "Urgent confirmations requiring a response",
+        "tradeoffs": "Announces urgency. Don't overuse for routine dialogs."
+      }
+    ],
+    "principles": [
+      "user-control-freedom",
+      "consistency-standards",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "WAI-ARIA APG — Dialog (Modal) Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/"
+      },
+      {
+        "title": "MDN — <dialog>",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog"
+      },
+      {
+        "title": "MDN — inert",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inert"
+      }
+    ]
+  },
+  {
+    "id": "a11y-focus-visible",
+    "category": "accessibility",
+    "title": "Visible focus indicator",
+    "platform": "desktop",
+    "problem": "A designer dislikes the browser's default focus ring on buttons and links. What should replace it?",
+    "bad": {
+      "title": "outline: none, nothing instead",
+      "description": "Global CSS *:focus { outline: none }. Tabbing through a toolbar, sidebar, and form shows no indication of where focus is. The mock asks the user to press Tab 5 times and guess which element is focused, then reveals the answer.",
+      "why": [
+        "Keyboard users can't see where they are (WCAG 2.4.7 failure).",
+        "It is one of the most common keyboard accessibility failures on the web.",
+        "It also hurts power users who navigate with the keyboard."
+      ]
+    },
+    "good": {
+      "title": ":focus-visible 2px ring with offset",
+      "description": "Mouse clicks show no ring. Keyboard focus shows outline: 2px solid var(--focus) with outline-offset: 2px, following each element's border-radius, at ≥ 3:1 against both the component and the page. A forced-colors fallback uses Highlight. A sticky header doesn't cover focused items because scroll-padding-top equals the header height.",
+      "why": [
+        ":focus-visible shows rings for keyboard users without bothering mouse users.",
+        "A 2px perimeter at 3:1 change meets WCAG 2.4.13 Focus Appearance.",
+        "scroll-padding prevents 2.4.11 Focus Not Obscured failures."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Outline ring with offset",
+        "when": "Default for all interactive elements",
+        "tradeoffs": "Robust in forced-colors mode. Can be clipped by overflow: hidden parents."
+      },
+      {
+        "name": "Double ring (inner bg + outer color via box-shadow)",
+        "when": "Controls over varied or image backgrounds",
+        "tradeoffs": "Visible everywhere. box-shadow disappears in forced-colors mode, so add a fallback."
+      },
+      {
+        "name": "Background/underline change + ring for composite items",
+        "when": "Menus, list options, tabs (roving focus)",
+        "tradeoffs": "Integrated look. Must still meet 3:1 change."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "feedback",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 2.4.13 Focus Appearance",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 2.4.11 Focus Not Obscured (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html"
+      },
+      {
+        "title": "Sara Soueidan — Designing accessible focus indicators",
+        "url": "https://www.sarasoueidan.com/blog/focus-indicators/"
+      },
+      {
+        "title": "MDN — :focus-visible",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible"
+      }
+    ]
+  },
+  {
+    "id": "a11y-color-only-status",
+    "category": "accessibility",
+    "title": "Status conveyed by color alone",
+    "platform": "all",
+    "problem": "A deployments list shows each build as passed, failed, or running. How do you show status?",
+    "bad": {
+      "title": "Red and green dots",
+      "description": "Each row has an 8px colored dot: green for passed, red for failed, and amber for running. No text or icon. A 'simulate deuteranopia' toggle filters the mock, and the red and green dots become indistinguishable brownish-olive.",
+      "why": [
+        "About 8% of men have color-vision deficiency, mostly red–green (WCAG 1.4.1).",
+        "Screen readers get no status at all.",
+        "Small dots under 3:1 against the background also fail non-text contrast."
+      ]
+    },
+    "good": {
+      "title": "Icon shape + word + color",
+      "description": "Each status is a pill with a distinct icon shape and a text label: ✓ Passed (green tint), ✕ Failed (red tint, bold), and a spinning ◌ Running (blue, static under reduced motion). The simulated deuteranopia filter still leaves every status distinguishable by shape and word. A filter bar lets users show only Failed.",
+      "why": [
+        "Redundant coding (shape plus text plus color) survives every vision type and grayscale.",
+        "Text gives screen readers the status.",
+        "Failed is emphasized beyond color with bold weight and sort priority."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Icon + text label pills",
+        "when": "Lists and tables with a few states",
+        "tradeoffs": "Clearest. Takes more horizontal space."
+      },
+      {
+        "name": "Shape-coded icons with accessible names (tooltip + aria-label)",
+        "when": "Very dense views (CI matrices)",
+        "tradeoffs": "Compact. Shape vocabulary must be learned."
+      },
+      {
+        "name": "Patterns or dash styles in charts",
+        "when": "Data visualization series",
+        "tradeoffs": "Works in print and grayscale. Can add visual noise."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "recognition-over-recall",
+      "universal-usability",
+      "color-not-sole-cue"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 1.4.1 Use of Color",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 1.4.11 Non-text Contrast",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+      }
+    ]
+  },
+  {
+    "id": "a11y-icon-button-names",
+    "category": "accessibility",
+    "title": "Icon-only buttons need accessible names",
+    "platform": "all",
+    "problem": "A comment card has icon buttons for edit (pencil), delete (trash), and more (⋯). What does a screen reader announce?",
+    "bad": {
+      "title": "Unlabeled icon buttons (or div clickables)",
+      "description": "The icons are <div onclick> elements wrapping SVGs. A simulated screen-reader transcript panel reads: 'clickable, image, clickable, image, clickable'. They are not focusable by Tab. One uses a title attribute only.",
+      "why": [
+        "No role or name means the controls are invisible or meaningless to assistive tech (WCAG 4.1.2, 1.1.1).",
+        "Divs aren't keyboard operable (2.1.1).",
+        "title is unreliable and not exposed on touch."
+      ]
+    },
+    "good": {
+      "title": "<button> + aria-label + visible tooltip",
+      "description": "Each is a <button type=button> with aria-label='Edit comment', 'Delete comment', and 'More actions' (the latter with aria-haspopup='menu' and aria-expanded). The SVGs are aria-hidden. Hover and focus show a tooltip with the same text. The transcript panel reads 'Edit comment, button', and so on.",
+      "why": [
+        "Native buttons give role, focus, and keyboard activation for free.",
+        "Specific names ('Delete comment', not 'Delete') give context in a list of many cards.",
+        "The visible tooltip text matches the accessible name (2.5.3 Label in Name) for voice control."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "aria-label on <button>",
+        "when": "Icon-only buttons",
+        "tradeoffs": "Simple. The name is hidden from sighted users unless there's a tooltip."
+      },
+      {
+        "name": "Visually hidden text inside button",
+        "when": "Translatable content, CMS-driven labels",
+        "tradeoffs": "Gets translated by browser tools. Needs a utility class."
+      },
+      {
+        "name": "Visible text label",
+        "when": "Primary or ambiguous actions",
+        "tradeoffs": "Best for everyone. Takes space."
+      }
+    ],
+    "principles": [
+      "recognition-over-recall",
+      "consistency-standards",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 4.1.2 Name, Role, Value",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 2.5.3 Label in Name",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html"
+      },
+      {
+        "title": "Heydon Pickering — Inclusive Components",
+        "url": "https://inclusive-components.design/"
+      }
+    ]
+  },
+  {
+    "id": "a11y-text-contrast",
+    "category": "accessibility",
+    "title": "Low-contrast secondary text and placeholders",
+    "platform": "all",
+    "problem": "A sign-in form and a settings list use light grey for hints, placeholders, and secondary text. Is it readable?",
+    "bad": {
+      "title": "#aaa on white, placeholder as label",
+      "description": "Field labels exist only as #aaa placeholder text (2.3:1), which disappears on typing. Helper text is #bbb at 12px. Input borders are #e5e5e5 (1.2:1), so empty fields are nearly invisible. A live contrast meter beside each element shows FAIL with its ratio.",
+      "why": [
+        "Text below 4.5:1 fails WCAG 1.4.3. Low contrast is the most common failure on the web (WebAIM Million).",
+        "Placeholder-as-label vanishes on input and gets mistaken for a filled value.",
+        "Input boundaries under 3:1 fail 1.4.11, so users can't find the fields."
+      ]
+    },
+    "good": {
+      "title": "Visible labels, ≥4.5:1 text, ≥3:1 borders",
+      "description": "Persistent labels above the fields in ink (14:1). Helper text in muted grey at ≥ 4.5:1 and 13px+. Placeholders show only example formats at ≥ 4.5:1. Input borders at 3.2:1. The contrast meters show PASS with ratios and APCA Lc values.",
+      "why": [
+        "Meeting 4.5:1 for text and 3:1 for component boundaries ensures legibility in sunlight and for low vision.",
+        "Persistent labels support memory and error recovery.",
+        "Hierarchy is still achievable within the passing range (muted ≠ illegible)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Token-level contrast guarantees (e.g. Radix steps 11/12 on 1/2)",
+        "when": "Design systems",
+        "tradeoffs": "Correct by construction. Less freedom for one-off greys."
+      },
+      {
+        "name": "APCA-tuned text levels",
+        "when": "Dark mode and perceptual fine-tuning",
+        "tradeoffs": "More accurate perception. Not yet a legal standard, so also check WCAG 2."
+      },
+      {
+        "name": "User contrast preference (prefers-contrast: more)",
+        "when": "Apps with dense muted UI",
+        "tradeoffs": "Adapts to user needs. Requires a second token mapping."
+      }
+    ],
+    "principles": [
+      "aesthetic-usability",
+      "recognition-over-recall",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 1.4.3 Contrast (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 1.4.11 Non-text Contrast",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html"
+      },
+      {
+        "title": "WebAIM Million",
+        "url": "https://webaim.org/projects/million/"
+      },
+      {
+        "title": "APCA in a Nutshell",
+        "url": "https://git.apcacontrast.com/documentation/APCA_in_a_Nutshell.html"
+      }
+    ]
+  },
+  {
+    "id": "a11y-reduced-motion",
+    "category": "accessibility",
+    "title": "Respecting reduced motion",
+    "platform": "all",
+    "problem": "A project dashboard uses a parallax header, cards that fly in on scroll, and a zooming page transition. What about users with vestibular disorders?",
+    "bad": {
+      "title": "Motion ignores the OS setting",
+      "description": "With 'Reduce motion' enabled (simulated toggle), the header still parallaxes at 0.5× scroll speed, cards still slide in 80px with a bounce, and route changes still zoom from 0.8 to 1 over 600ms. An auto-playing looping background video has no pause control.",
+      "why": [
+        "Large-area movement, zoom, and parallax can trigger dizziness and nausea (WCAG 2.3.3).",
+        "Ignoring an explicit OS preference disrespects user control.",
+        "Auto-playing motion over 5s without pause fails 2.2.2."
+      ]
+    },
+    "good": {
+      "title": "prefers-reduced-motion: fades, not flights",
+      "description": "Motion is authored inside @media (prefers-reduced-motion: no-preference). With reduce on, the header is static, cards appear with a 150ms opacity fade only, the route transition is a crossfade, and the background video shows a poster frame with a play button. State feedback (pressed, toggled, toasts) is still present.",
+      "why": [
+        "Replacing movement with opacity keeps the feedback without vestibular triggers.",
+        "An opt-in motion pattern makes reduced motion the safe default.",
+        "User-initiated playback restores control."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "CSS no-preference opt-in",
+        "when": "All CSS animations and transitions",
+        "tradeoffs": "Safe default. Must remember to wrap each motion rule."
+      },
+      {
+        "name": "JS hook (matchMedia / useReducedMotion)",
+        "when": "JS-driven animations (Framer Motion, GSAP)",
+        "tradeoffs": "Fine-grained control. Must subscribe to changes."
+      },
+      {
+        "name": "In-app motion setting (System / Reduced / Full)",
+        "when": "Motion-heavy products",
+        "tradeoffs": "Respects people who don't know the OS setting. One more preference to maintain."
+      }
+    ],
+    "principles": [
+      "user-control-freedom",
+      "aesthetic-usability",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 2.3.3 Animation from Interactions",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html"
+      },
+      {
+        "title": "MDN — prefers-reduced-motion",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion"
+      },
+      {
+        "title": "Emil Kowalski — Great animations",
+        "url": "https://emilkowal.ski/ui/great-animations"
+      }
+    ]
+  },
+  {
+    "id": "a11y-form-errors",
+    "category": "accessibility",
+    "title": "Accessible form error messages",
+    "platform": "all",
+    "problem": "A 'Create workspace' form fails validation on submit (workspace URL taken, invalid email). How are errors communicated?",
+    "bad": {
+      "title": "Red borders only",
+      "description": "On submit, invalid fields get a red border and nothing else. No message text, no icon, and focus stays on the Submit button. The screen-reader transcript panel announces nothing. A grayscale toggle shows the red borders look identical to normal ones.",
+      "why": [
+        "Color-only error indication fails 1.4.1, and there's no text description (3.3.1).",
+        "No guidance on how to fix it (3.3.3).",
+        "Screen-reader users don't know submission failed."
+      ]
+    },
+    "good": {
+      "title": "Error summary + inline messages linked to fields",
+      "description": "On submit, focus moves to an error summary at the top ('There are 2 problems' with links to each field). Each invalid field has aria-invalid=true, an ⚠ icon, and a message below ('That URL is taken. Try acme-design.') linked via aria-describedby. Messages update on blur after correction. The transcript panel shows the announcement.",
+      "why": [
+        "Text plus icon plus color identifies errors for everyone.",
+        "Specific fix suggestions reduce retries.",
+        "Programmatic association makes errors announced in context."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Error summary + inline (GOV.UK pattern)",
+        "when": "Multi-field forms submitted at once",
+        "tradeoffs": "Most robust. More UI to build."
+      },
+      {
+        "name": "Inline validation on blur",
+        "when": "Fields with checkable formats (email, URL availability)",
+        "tradeoffs": "Early feedback. Don't validate on every keystroke or before the user finishes."
+      },
+      {
+        "name": "Focus first invalid field + live region",
+        "when": "Short forms (1–3 fields)",
+        "tradeoffs": "Simple. No overview of multiple errors."
+      }
+    ],
+    "principles": [
+      "error-prevention",
+      "visibility-of-system-status",
+      "feedback",
+      "universal-usability",
+      "color-not-sole-cue",
+      "error-recovery"
+    ],
+    "sources": [
+      {
+        "title": "GOV.UK Design System — Error summary",
+        "url": "https://design-system.service.gov.uk/components/error-summary/"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 3.3.1 Error Identification",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-identification.html"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 3.3.3 Error Suggestion",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/error-suggestion.html"
+      }
+    ]
+  },
+  {
+    "id": "a11y-custom-select",
+    "category": "accessibility",
+    "title": "Custom dropdown / combobox keyboard support",
+    "platform": "desktop",
+    "problem": "An 'Assignee' picker with avatar rows and search replaces a native select. How must it behave for keyboard and screen readers?",
+    "bad": {
+      "title": "Div soup dropdown",
+      "description": "A div shows the current value. Clicking reveals a div list of avatars and names. It isn't reachable by Tab, arrow keys do nothing, Esc doesn't close it, and typing doesn't filter. The transcript panel reads 'group' and the visible text only. The selected state is shown with background color alone.",
+      "why": [
+        "Not keyboard operable (2.1.1), with no role or state (4.1.2).",
+        "Screen-reader users can't tell it's a picker or what's selected.",
+        "Color-only selection fails 1.4.1."
+      ]
+    },
+    "good": {
+      "title": "APG combobox with listbox",
+      "description": "A text input with role=combobox, aria-expanded, and aria-controls opens a role=listbox of role=option rows (avatar plus name, aria-selected, ✓ icon on the selected one). Down opens and moves, Up moves, Enter selects, and Esc closes (a second Esc clears). Typing filters, and a polite live region announces '3 results'. Focus stays in the input via aria-activedescendant. A keyboard legend sits under the mock.",
+      "why": [
+        "Following APG keyboard conventions matches user expectations.",
+        "Role, state, and active-descendant expose everything to assistive tech.",
+        "The checkmark plus aria-selected conveys selection beyond color."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Native <select>",
+        "when": "< ~15 static text options",
+        "tradeoffs": "Fully accessible and mobile-native. Can't show avatars or search."
+      },
+      {
+        "name": "APG combobox (or React Aria / Radix / Downshift)",
+        "when": "Searchable or rich option lists",
+        "tradeoffs": "Rich UI. Complex to get right, so prefer a vetted library."
+      },
+      {
+        "name": "Menu button (role=menu)",
+        "when": "Choosing an action, not a form value",
+        "tradeoffs": "Right semantics for actions. Wrong for form values."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "recognition-over-recall",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "WAI-ARIA APG — Combobox Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/combobox/"
+      },
+      {
+        "title": "WAI-ARIA APG — Menu Button Pattern",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+      },
+      {
+        "title": "WAI-ARIA APG — Read Me First (no ARIA is better than bad ARIA)",
+        "url": "https://www.w3.org/WAI/ARIA/apg/practices/read-me-first/"
+      }
+    ]
+  }
+]

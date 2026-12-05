@@ -1,0 +1,81 @@
+.ha-root { position: relative; height: 100%; background: #fff; display: flex; flex-direction: column; font-size: 15px; }
+.ha-head {
+  flex: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 0 4px;
+  border-bottom: 0.5px solid rgb(60 60 67 / 0.18);
+}
+.ha-head b { font-size: 16px; min-width: 0; }
+.ha-head--list { padding: 0 14px; }
+.ha-head--list b { font-size: 20px; }
+.ha-crumb { font-size: 12px; color: #8e8e93; }
+.dk .ha-icon { width: 44px; height: 44px; display: grid; place-items: center; color: #007aff; flex: none; }
+.ha-list { list-style: none; margin: 0; padding: 0 0 56px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
+.ha-ficon { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; flex: none; }
+.ha-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 58px;
+  padding: 0 14px;
+  text-align: left;
+  cursor: pointer;
+  border-bottom: 0.5px solid rgb(60 60 67 / 0.12);
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+.ha-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ha-row__name { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ha-row__meta { font-size: 12px; color: #8e8e93; }
+
+/* Bad: hover-only actions (never fire on touch). Stuck hover = grey row */
+.ha-row.is-stuck { background: #eef0f3; }
+.ha-hoveracts { display: flex; gap: 10px; color: #8e8e93; opacity: 0; pointer-events: none; }
+
+/* Good */
+.ha-item { display: flex; align-items: center; border-bottom: 0.5px solid rgb(60 60 67 / 0.12); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.ha-item .ha-row { border-bottom: 0; padding-right: 0; }
+.ha-item.is-pressing { transform: scale(0.98); }
+.ha-item.is-pressing .ha-row { background: #f2f2f7; transition: background-color 480ms linear; }
+.dk .ha-row--good:active { background: #f2f2f7; }
+.dk .ha-more {
+  width: 44px;
+  height: 44px;
+  margin-right: 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 22px;
+  color: #636366;
+  flex: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
+}
+.dk .ha-more:active { transform: scale(0.92); background: #e5e5ea; }
+
+.ha-preview { display: flex; flex-direction: column; height: 100%; animation: ha-push 260ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes ha-push { from { transform: translateX(24px); opacity: 0; } }
+.ha-doc { flex: 1; padding: 20px 18px; display: flex; flex-direction: column; gap: 10px; background: #f2f2f7; }
+.ha-doc i { display: block; height: 9px; border-radius: 5px; background: #d9dbe0; }
+.ha-doc .ha-doc__img { height: 110px; border-radius: 10px; background: #e3e5ea; margin: 6px 0; }
+
+.ha-demo { position: absolute; left: 0; right: 0; bottom: 10px; display: flex; justify-content: center; z-index: 45; pointer-events: none; }
+
+/* sheet */
+.ha-sheet { display: flex; flex-direction: column; }
+.ha-sheet__title { display: flex; align-items: center; gap: 10px; padding: 2px 8px 10px; font-weight: 600; border-bottom: 0.5px solid rgb(60 60 67 / 0.12); }
+.dk .ha-sheet__row { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 8px; font-size: 16px; text-align: left; border-radius: 10px; }
+.dk .ha-sheet__row:active { background: #f2f2f7; }
+.dk .ha-sheet__row--danger { color: #ff3b30; }
+.ha-rename { padding: 12px 4px 4px; }
+.ha-rename__input { width: 100%; height: 44px; font-size: 16px; padding: 0 12px; border: 1px solid #c7c7cc; border-radius: 10px; outline: none; }
+.ha-rename__input:focus { border-color: #007aff; box-shadow: 0 0 0 3px rgb(0 122 255 / 0.15); }
+.ha-rename__row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.dk .ha-btn { height: 44px; border-radius: 10px; background: #f2f2f7; font-size: 16px; font-weight: 500; color: #007aff; }
+.dk .ha-btn--primary { background: #007aff; color: #fff; font-weight: 600; }
+.dk .ha-btn:disabled { opacity: 0.4; }
+.dk .ha-btn:active { transform: scale(0.97); }
+.ha-root .dk-note { top: 56px; }

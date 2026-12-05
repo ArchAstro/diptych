@@ -1,0 +1,58 @@
+.smm-stage { background: radial-gradient(120% 90% at 50% 40%, #eef0f4, #dfe2e8); }
+.smm-device { position: absolute; left: 50%; top: 50%; transform-origin: center; padding: 12px; border-radius: 68px; background: #111215; box-shadow: 0 0 0 2px #3a3d44, 0 30px 60px -20px rgb(0 0 0 / 0.45); }
+.smm-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 55px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Geist Variable", sans-serif;
+  font-size: 16px;
+  color: #111;
+}
+.smm-status { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; align-items: center; padding: 6px 0 0 52px; font-weight: 600; font-size: 16px; pointer-events: none; z-index: 20; }
+.smm-device--landscape .smm-status { display: none; }
+.smm-island { position: absolute; z-index: 21; background: #000; border-radius: 20px; }
+.smm-device--portrait .smm-island { top: 11px; left: 50%; width: 126px; height: 37px; transform: translateX(-50%); }
+.smm-device--landscape .smm-island { left: 11px; top: 50%; width: 37px; height: 126px; transform: translateY(-50%); }
+.smm-home { position: absolute; z-index: 21; bottom: 8px; left: 50%; width: 140px; height: 5px; border-radius: 3px; background: #111; transform: translateX(-50%); pointer-events: none; }
+.smm-device--landscape .smm-home { width: 200px; }
+
+.smm-head { flex: none; display: flex; align-items: center; gap: 4px; background: rgb(249 249 249 / 0.94); border-bottom: 0.5px solid rgb(60 60 67 / 0.2); }
+.dk .smm-back { width: 44px; height: 44px; display: grid; place-items: center; color: #007aff; flex: none; }
+.smm-chan { font-weight: 600; font-size: 17px; }
+.smm-members { font-size: 13px; color: #8e8e93; }
+.smm-list { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.smm-msg { display: flex; gap: 10px; }
+.smm-av { width: 32px; flex: none; }
+.smm-body { min-width: 0; flex: 1; }
+.smm-name { font-size: 13px; font-weight: 600; color: #3c3c43; margin-bottom: 4px; }
+.smm-bubble { display: inline-block; max-width: 100%; background: #f0f0f3; border-radius: 18px; font-size: 16px; line-height: 1.35; }
+.smm-msg.is-me .smm-bubble { background: #4655e6; color: #fff; }
+.smm-composer { flex: none; display: flex; align-items: center; gap: 8px; background: rgb(249 249 249 / 0.96); border-top: 0.5px solid rgb(60 60 67 / 0.2); }
+.smm-input { flex: 1; min-width: 0; height: 40px; border-radius: 20px; border: 1px solid #d1d1d6; background: #fff; padding: 0 14px; font-size: 16px; outline: none; }
+.smm-input:focus { border-color: #4655e6; }
+.dk .smm-send { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #4655e6; color: #fff; flex: none; transition: transform 140ms var(--dk-ease), opacity 150ms ease; }
+.dk .smm-send:active { transform: scale(0.92); }
+.dk .smm-send[disabled] { opacity: 0.35; }
+
+/* Bad: 8px everywhere, insets ignored */
+.smm-bad .smm-head { padding: 8px 8px 8px 0; }
+.smm-bad .smm-list { padding: 8px; gap: 8px; }
+.smm-bad .smm-bubble { padding: 8px 10px; }
+.smm-bad .smm-composer { padding: 8px; }
+
+/* Good: max(16px, inset) inline, calc(base + inset) for bars */
+.smm-good .smm-head { padding: var(--sa-top) max(16px, var(--sa-right)) 6px max(4px, var(--sa-left)); }
+.smm-good .smm-list { padding: 16px max(16px, var(--sa-right)) 16px max(16px, var(--sa-left)); gap: 4px; }
+.smm-good .smm-msg.is-first:not(:first-child) { margin-top: 12px; }
+.smm-good .smm-bubble { padding: 10px 14px; }
+.smm-good .smm-composer { min-height: calc(56px + var(--sa-bottom)); padding: 8px max(16px, var(--sa-right)) calc(8px + var(--sa-bottom)) max(16px, var(--sa-left)); }
+
+/* overlay */
+.smm-ov { position: absolute; inset: 0; pointer-events: none; z-index: 30; }
+.smm-inset { position: absolute; background: repeating-linear-gradient(45deg, rgb(220 38 38 / 0.32) 0 6px, rgb(220 38 38 / 0.1) 6px 12px); }
+.smm-hit { position: absolute; border-radius: 6px; }
+.smm-hit.is-bad { box-shadow: 0 0 0 2.5px #dc2626; background: rgb(220 38 38 / 0.12); }
+.smm-hit.is-ok { box-shadow: 0 0 0 1.5px rgb(22 163 74 / 0.8); }

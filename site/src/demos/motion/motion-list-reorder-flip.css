@@ -1,0 +1,44 @@
+.mlr-root { height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); }
+.mlr-app { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; border-bottom: 1px solid var(--dk-line); display: flex; flex-direction: column; }
+.mlr-head { height: 42px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); white-space: nowrap; }
+.mlr-status { margin-left: auto; font-size: 12px; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mlr-stack { display: inline-grid; justify-items: end; }
+.mlr-stack > span { grid-area: 1 / 1; visibility: hidden; display: inline-flex; align-items: center; gap: 5px; }
+.mlr-stack > span[data-on="true"] { visibility: visible; }
+.mlr-wait { color: var(--dk-ink); font-weight: 500; }
+.mla__readout.mlr-stack { justify-items: start; }
+
+.dk .mlr-list { list-style: none; margin: 0; padding: 6px; flex: 1; min-height: 0; overflow: hidden; }
+.mlr-row { position: relative; height: 40px; border-radius: 7px; }
+.mlr-row[data-moved] { z-index: 2; }
+.dk .mlr-hit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 0 10px 0 6px;
+  border-radius: 7px;
+  text-align: left;
+}
+.dk .mlr-hit:hover { background: rgb(16 24 40 / 0.035); }
+.mlr-root .mlr-grip { color: var(--dk-ink-3); flex: none; }
+.mlr-key { color: var(--dk-ink-3); font-size: 12px; width: 56px; flex: none; font-variant-numeric: tabular-nums; }
+.mlr-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mlr-tint {
+  position: absolute;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--mover, #eef0ff);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--mover-ink, #4655e6) 30%, transparent), 0 6px 16px -6px rgb(16 24 40 / 0.25);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 36px;
+}
+.mlr-by { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: var(--mover-ink, #4655e6); background: #fff; border-radius: 999px; padding: 2px 8px 2px 3px; }
+/* the travelling row is opaque so it never shows double text while crossing its neighbours */
+.mlr-row[data-moved] { background: #fff; }

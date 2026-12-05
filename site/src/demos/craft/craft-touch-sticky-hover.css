@@ -1,0 +1,113 @@
+.cth-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f2f2f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Geist Variable", sans-serif;
+}
+/* finger cursor while emulating touch */
+.cth-root.is-touch .cth-viewport,
+.cth-root.is-touch .cth-viewport * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Ccircle cx='15' cy='15' r='12' fill='rgba(70,85,230,0.18)' stroke='rgba(70,85,230,0.75)' stroke-width='1.5'/%3E%3C/svg%3E") 15 15, pointer;
+}
+.cth-viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.cth-zoom { position: absolute; inset: 0; transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1); }
+.cth-page { position: absolute; inset: 0; overflow: auto; background: #f2f2f7; }
+.cth-head { padding: 12px 14px 6px; }
+.cth-title { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
+.cth-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  margin-top: 8px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: rgb(118 118 128 / 0.12);
+  color: #8e8e93;
+}
+.dk .cth-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--dk-ink); }
+.cth-bad .cth-input { font-size: 14px; }
+.cth-good .cth-input { font-size: 16px; }
+
+.cth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 8px 14px 16px; }
+.cth-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 108px;
+  padding: 12px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05), 0 0 0 0.5px rgb(0 0 0 / 0.06);
+  transition: transform 180ms var(--dk-ease), background-color 180ms ease, box-shadow 180ms ease;
+  outline: none;
+}
+.cth-dot { width: 10px; height: 10px; border-radius: 3px; }
+.cth-dot--lg { width: 40px; height: 40px; border-radius: 10px; }
+.cth-card__name { font-size: 14px; font-weight: 600; line-height: 1.25; margin-top: 4px; padding-right: 18px; }
+.cth-card__meta { font-size: 12px; color: #8e8e93; }
+.cth-bar { margin-top: auto; height: 4px; border-radius: 2px; background: #ececf1; overflow: hidden; }
+.cth-bar span { display: block; height: 100%; border-radius: 2px; }
+.dk .cth-save {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 20px;
+  height: 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: #b4b4bb;
+}
+.dk .cth-save[aria-pressed="true"] { color: #f5a524; }
+.dk .cth-save[aria-pressed="true"] svg { fill: currentColor; }
+
+/* ── Bad: ungated hover; under touch emulation .is-hover = the :hover the browser leaves behind ── */
+.cth-bad.is-mouse .cth-card:hover,
+.cth-bad .cth-card.is-hover { transform: translateY(-4px); background: #eef2ff; box-shadow: 0 8px 20px -6px rgb(70 85 230 / 0.35); }
+.cth-bad.is-mouse .cth-save:hover,
+.dk .cth-bad .cth-save.is-hover { background: #e3e7ff; color: var(--dk-accent); }
+/* default -webkit-tap-highlight-color: grey box flashes over whatever was tapped */
+.cth-bad .is-flash::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(0 0 0 / 0.22);
+  pointer-events: none;
+}
+
+/* ── Good: hover only for fine pointers; press feedback for fingers ── */
+.cth-good .cth-card,
+.cth-good .cth-save,
+.cth-good .cth-back,
+.cth-good .cth-input {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.cth-good .cth-card { user-select: none; -webkit-user-select: none; }
+@media (hover: hover) and (pointer: fine) {
+  .cth-good.is-mouse .cth-card:hover { transform: translateY(-4px); background: #eef2ff; box-shadow: 0 8px 20px -6px rgb(70 85 230 / 0.35); }
+  .dk .cth-good.is-mouse .cth-save:hover { background: #e3e7ff; color: var(--dk-accent); }
+}
+.cth-good .cth-card:active { transform: scale(0.98); transition-duration: 100ms; transition-timing-function: ease-out; }
+.dk .cth-good .cth-save:active { transform: scale(0.9); }
+.cth-good .cth-card:focus-visible { box-shadow: 0 0 0 2px var(--dk-accent); }
+/* 44×44 hit area around the 20px star */
+.cth-good .cth-save::after { content: ""; position: absolute; inset: -12px; }
+
+/* detail */
+.cth-detail { background: #fff; animation: cth-in 260ms var(--dk-ease) both; }
+@keyframes cth-in { from { transform: translateX(24px); opacity: 0; } }
+.cth-dhead { height: 44px; display: flex; align-items: center; padding: 0 6px; border-bottom: 0.5px solid rgb(60 60 67 / 0.18); }
+.dk .cth-back { display: inline-flex; align-items: center; height: 44px; padding: 0 8px; font-size: 16px; color: #007aff; }
+.dk .cth-back:active { opacity: 0.5; }
+.cth-dbody { padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; }
+.cth-dtitle { font-size: 22px; margin-top: 6px; }
+.cth-issues { list-style: none; margin: 12px 0 0; padding: 0 12px; background: #f2f2f7; border-radius: 10px; }
+.cth-issues li { display: flex; gap: 8px; align-items: center; height: 40px; font-size: 13.5px; }
+.cth-issues li + li { border-top: 0.5px solid rgb(60 60 67 / 0.18); }
+
+.cth-strip.cb-strip { margin: 6px; padding: 4px 6px; gap: 4px 6px; }

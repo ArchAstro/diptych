@@ -1,0 +1,107 @@
+.ctw-root { height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); }
+.ctw-editor {
+  flex: 1;
+  min-height: 0;
+  margin: 12px 12px 0;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.ctw-title { padding: 12px 14px 8px; font-size: 15px; font-weight: 600; display: flex; gap: 8px; align-items: baseline; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ctw-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0 10px;
+  padding: 4px;
+  border: 1px solid var(--dk-line);
+  border-radius: 9px;
+  background: var(--dk-bg-2);
+  align-self: flex-start;
+}
+.ctw-wrap { display: inline-flex; }
+.dk .ctw-btn {
+  width: 30px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--dk-ink-2);
+  transition: background-color 120ms ease, transform 120ms var(--dk-ease);
+}
+.dk .ctw-btn:hover:not([disabled]) { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line); }
+.dk .ctw-btn:active:not([disabled]) { transform: scale(0.94); }
+.dk .ctw-btn[disabled] { opacity: 0.35; cursor: not-allowed; }
+.ctw-glyph { font-size: 14px; line-height: 1; color: inherit; }
+.ctw-glyph.is-b { font-weight: 700; }
+.ctw-glyph.is-i { font-style: italic; font-family: Georgia, serif; }
+.ctw-glyph.is-s { text-decoration: line-through; }
+.ctw-glyph.is-code { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 10.5px; }
+.ctw-glyph.is-num { font-size: 12px; font-weight: 600; }
+.ctw-sep { width: 1px; height: 18px; background: var(--dk-line-2); margin: 0 3px; }
+.ctw-more { position: relative; display: inline-flex; }
+.ctw-menu { top: calc(100% + 6px); right: 0; min-width: 230px; transform-origin: top right; }
+.ctw-menu__off { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; color: var(--dk-ink-3); cursor: default; }
+.ctw-menu__off svg { margin-top: 2px; }
+.ctw-menu__why { display: block; font-size: 11.5px; color: var(--dk-ink-3); }
+
+.ctw-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  transform: translateX(-50%);
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #1b1d22;
+  color: #fff;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+.ctw-tip kbd { font-family: inherit; font-size: 11px; color: rgb(255 255 255 / 0.6); }
+.ctw-tip--fade { pointer-events: auto; animation: ctw-fade 300ms ease both; }
+.ctw-tip--fade a { color: #a8b1ff; }
+@keyframes ctw-fade { from { opacity: 0; } }
+
+.ctw-doc { padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; line-height: 1.55; overflow: hidden; }
+.ctw-doc code { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 12px; padding: 1px 4px; border-radius: 4px; background: var(--dk-bg-3); }
+
+.ctw-cursor { position: absolute; left: 0; top: 0; z-index: 40; pointer-events: none; transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1); }
+
+.ctw-read {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 12px 0;
+  min-height: 30px;
+  font-size: 11.5px;
+  color: var(--dk-ink-2);
+}
+.ctw-read__lab { white-space: nowrap; font-weight: 500; }
+.ctw-read__list { display: flex; gap: 4px; flex: 1; min-width: 0; overflow: hidden; }
+.ctw-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ctw-rec__k { color: var(--dk-ink-3); font-size: 10.5px; }
+.ctw-rec b { font-weight: 600; min-width: 22px; text-align: right; }
+.ctw-rec.is-zero b { color: var(--dk-success); }
+.ctw-rec.is-none b { color: var(--dk-danger); }
+.ctw-warm { white-space: nowrap; font-size: 10.5px; padding: 2px 6px; border-radius: 999px; background: var(--dk-bg-3); color: var(--dk-ink-3); }
+.ctw-warm.is-on { background: #fff1db; color: #a15c00; }

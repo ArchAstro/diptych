@@ -1,0 +1,100 @@
+.sysbp-root { height: 100%; background: var(--dk-bg); container-type: inline-size; overflow: auto; }
+.sysbp-in { min-height: 100%; display: flex; flex-direction: column; }
+@container (min-width: 600px) {
+  .sysbp-in { flex-direction: row; height: 100%; }
+  .sysbp-panel { width: 300px; flex: none; border-right: 1px solid var(--dk-line); border-bottom: 0 !important; }
+}
+.sysbp-panel { padding: 12px; display: flex; flex-direction: column; gap: 10px; background: var(--dk-bg-2); border-bottom: 1px solid var(--dk-line); }
+.sysbp-ptitle { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-weight: 600; }
+.sysbp-faint { color: var(--dk-ink-3); font-weight: 400; font-size: 11px; }
+.sysbp-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 0 6px; }
+.sysbp-check { display: flex; align-items: center; gap: 6px; height: 24px; cursor: pointer; }
+.sysbp-check input { accent-color: #4655e6; margin: 0; }
+.sysbp-check code, .sysbp-lbl { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11.5px; }
+.sysbp-fields { display: grid; grid-template-columns: auto 1fr; gap: 8px 8px; align-items: center; justify-items: start; }
+.sysbp-lbl { color: var(--dk-ink-2); }
+.sysbp-lbl em { color: var(--dk-danger); font-style: normal; }
+.dk .sysbp-aria { height: 28px; font-size: 12px; }
+.dk .sysbp-aria.is-req { border-color: var(--dk-danger); }
+
+.sysbp-preview { flex: 1; min-width: 0; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
+.sysbp-stage {
+  flex: 1;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 10px;
+  border: 1px solid var(--dk-line);
+  background:
+    radial-gradient(circle at 1px 1px, rgb(16 24 40 / 0.08) 1px, transparent 0) 0 0 / 12px 12px,
+    #fff;
+}
+.sysbp-stage.is-broken { border: 1.5px dashed #e5484d; background-color: #fffafa; }
+.sysbp-warn { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #b42318; max-width: 100%; }
+.sysbp-warn li { display: flex; align-items: center; gap: 5px; }
+.sysbp-code { margin: 0; padding: 8px 10px; border-radius: 8px; background: #16181d; color: #e6e8ec; font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11px; white-space: pre-wrap; word-break: break-word; }
+.sysbp-foot { color: var(--dk-ink-3); font-size: 11.5px; }
+
+/* Bad: 14 classes fighting in source order, like a real legacy stylesheet */
+.dk .sysbp-x { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 6px; border: 1px solid #d3d6dc; background: #fff; color: #16181d; font-weight: 500; white-space: nowrap; overflow: visible; }
+.dk .sysbp-x-primary { background: #4655e6; border-color: #4655e6; color: #fff; }
+.dk .sysbp-x-secondary { background: #eef0ff; color: #4655e6; }
+.dk .sysbp-x-danger { background: #d93a2b; border-color: #d93a2b; color: #fff; }
+.dk .sysbp-x-ghost { background: transparent; border-color: transparent; color: #4655e6; }
+.dk .sysbp-x-outline { border-color: currentColor; background: none; }
+.dk .sysbp-x-small { height: 26px; font-size: 12px; padding: 0 8px; }
+.dk .sysbp-x-large { min-height: 40px; padding: 10px 18px; font-size: 15px; }
+.dk .sysbp-x-iconOnly { width: 32px; padding: 0; justify-content: flex-start; }
+.dk .sysbp-x-loading { color: transparent; }
+.dk .sysbp-x-disabled { opacity: 0.5; }
+.dk .sysbp-x-fullWidth { width: 100%; }
+.dk .sysbp-x-rounded { border-radius: 999px; }
+.sysbp-x-spin { position: absolute; left: 8px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid #8a909b; border-right-color: transparent; animation: sysbp-spin 700ms linear infinite; }
+@keyframes sysbp-spin { to { transform: rotate(360deg); } }
+
+/* Good: data attributes, one per axis */
+.sysbp-good .sysbp-stage { gap: 0; }
+.dk .sysbp-ds {
+  --c: #16181d;
+  --soft: #eef0f3;
+  --ch: #000;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-weight: 500;
+  font-size: 13px;
+  white-space: nowrap;
+  background: var(--c);
+  color: #fff;
+  transition: transform 140ms var(--dk-ease), background-color 150ms ease, box-shadow 150ms ease;
+}
+.dk .sysbp-ds[data-tone="accent"] { --c: #4655e6; --soft: #eef0ff; --ch: #3a48d6; }
+.dk .sysbp-ds[data-tone="danger"] { --c: #d93a2b; --soft: #fdeeec; --ch: #c22f21; }
+.dk .sysbp-ds[data-size="sm"] { height: 28px; padding: 0 10px; font-size: 12px; }
+.dk .sysbp-ds[data-size="lg"] { height: 40px; padding: 0 16px; font-size: 14px; border-radius: 9px; }
+.dk .sysbp-ds[data-icon-only] { width: 32px; padding: 0; }
+.dk .sysbp-ds[data-icon-only][data-size="sm"] { width: 28px; }
+.dk .sysbp-ds[data-icon-only][data-size="lg"] { width: 40px; }
+.dk .sysbp-ds[data-variant="solid"]:hover { background: var(--ch); }
+.dk .sysbp-ds[data-variant="outline"] { background: #fff; color: var(--c); box-shadow: inset 0 0 0 1px var(--dk-line-2); }
+.dk .sysbp-ds[data-variant="outline"]:hover { background: var(--dk-bg-2); }
+.dk .sysbp-ds[data-variant="ghost"] { background: transparent; color: var(--c); }
+.dk .sysbp-ds[data-variant="ghost"]:hover { background: var(--soft); }
+.dk .sysbp-ds:active { transform: scale(0.97); }
+.dk .sysbp-ds:focus-visible { outline: none; box-shadow: 0 0 0 2px #fff, 0 0 0 4px #4655e6; }
+.sysbp-ds__in { display: inline-flex; align-items: center; gap: 6px; grid-area: 1 / 1; }
+.sysbp-ds[aria-busy] .sysbp-ds__in { opacity: 0; }
+.sysbp-ds__spin { grid-area: 1 / 1; width: 14px; height: 14px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: sysbp-spin 700ms linear infinite; }
+.sysbp-tserr { max-width: 300px; padding: 10px 12px; border-radius: 8px; background: #fdeeec; color: #8f1d12; font-size: 12px; box-shadow: inset 0 0 0 1px #f6c9c3; animation: dk-pop 180ms var(--dk-ease) both; }
+.sysbp-tserr b { font-family: "Geist Mono Variable", ui-monospace, monospace; margin-right: 4px; }
+.sysbp-tserr code { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11px; }
+
+.sysbp-good .sys-seg__opt { padding: 0 7px; }
+.dk .sysbp-aria { width: 100%; }

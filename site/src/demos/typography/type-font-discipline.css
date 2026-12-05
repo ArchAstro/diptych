@@ -1,0 +1,57 @@
+.tfd-root { height: 100%; display: flex; flex-direction: column; }
+.tfd-page { flex: 1; min-height: 0; overflow: auto; padding: 18px 20px 24px; background: #fff; }
+.tfd-page h1, .tfd-page h2, .tfd-page h3 { margin: 0; letter-spacing: 0; }
+.tfd-head { margin-bottom: 16px; }
+.tfd-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+.tfd-kpi { border: 1px solid var(--dk-line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tfd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 10px; }
+.tfd-card { border: 1px solid var(--dk-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tfd-code { display: block; background: var(--dk-bg-2); border-radius: 6px; padding: 6px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.tfd-meta { display: flex; align-items: center; gap: 6px; color: var(--dk-ink-3); }
+
+/* ── Bad: five families, seven weights, eight sizes ── */
+.tfd-bad .tfd-crumb { font-family: system-ui, sans-serif; font-size: 13px; font-weight: 500; color: #666; }
+.tfd-bad h1 { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-size: 40px; font-weight: 400; line-height: 1.1; }
+.tfd-bad .tfd-lede { font-family: "Geist Variable", sans-serif; font-size: 16px; font-weight: 300; color: #444; margin-top: 2px; }
+.tfd-bad .tfd-kpi__k { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 14px; color: #555; }
+.tfd-bad .tfd-kpi__n { font-family: system-ui, sans-serif; font-size: 22px; font-weight: 800; }
+.tfd-bad h2 { font-family: Georgia, serif; font-size: 22px; font-weight: 700; }
+.tfd-bad h3 { font-family: system-ui, -apple-system, sans-serif; font-size: 17px; font-weight: 800; }
+.tfd-bad .tfd-body { font-family: "Geist Variable", sans-serif; font-size: 15px; font-weight: 300; line-height: 1.4; color: #333; }
+.tfd-bad .tfd-code { font-family: "Geist Mono Variable", monospace; font-size: 13px; font-weight: 600; }
+.tfd-bad .tfd-meta span { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 13px; color: #777; }
+
+/* ── Good: Geist + Geist Mono, 400/600 (+700 for KPI numbers) ── */
+.tfd-good { color: var(--dk-ink); }
+.tfd-good .tfd-crumb { font-size: 12px; line-height: 16px; color: #6b6b6b; margin-bottom: 4px; }
+.tfd-good h1 { font-size: 32px; line-height: 38px; font-weight: 600; letter-spacing: -0.02em; }
+.tfd-good .tfd-lede { font-size: 14px; line-height: 20px; color: var(--dk-ink-2); margin-top: 4px; }
+.tfd-good .tfd-kpi__k { font-size: 12px; line-height: 16px; color: #6b6b6b; }
+.tfd-good .tfd-kpi__n { font-size: 20px; line-height: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.tfd-good h2 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.tfd-good h3 { font-size: 16px; line-height: 24px; font-weight: 600; }
+.tfd-good .tfd-body { font-size: 14px; line-height: 20px; color: var(--dk-ink-2); text-wrap: pretty; }
+.tfd-good .tfd-code { font-family: "Geist Mono Variable", monospace; font-size: 13px; line-height: 20px; font-weight: 400; padding: 4px 8px; color: var(--dk-ink); }
+.tfd-good .tfd-meta span { font-size: 12px; line-height: 16px; color: #6b6b6b; }
+
+/* inspect overlay */
+.tfd-page.is-inspect [data-t] { position: relative; outline: 1px dashed rgb(70 85 230 / 0.55); outline-offset: 1px; }
+.tfd-page.is-inspect [data-t]::after {
+  content: attr(data-spec);
+  position: absolute;
+  right: 0;
+  top: -9px;
+  z-index: 2;
+  font: 500 9.5px/14px "Geist Mono Variable", monospace;
+  font-style: normal;
+  letter-spacing: 0;
+  white-space: nowrap;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #4655e6;
+  color: #fff;
+  pointer-events: none;
+}
+.tfd-bad.is-inspect [data-t]::after { background: #b42318; }
+.tfd-bad.is-inspect [data-t] { outline-color: rgb(180 35 24 / 0.5); }
+.tfd-page.is-inspect .tfd-code { overflow: visible; }

@@ -1,0 +1,625 @@
+[
+  {
+    "id": "visual-hierarchy-levers",
+    "category": "visual",
+    "title": "Hierarchy in a list row: size, weight, and color",
+    "platform": "all",
+    "problem": "A project-list row shows a name, owner, status, last-updated time, and member count. How do you make the name scannable without everything shouting?",
+    "bad": {
+      "title": "Everything black, hierarchy by size alone",
+      "description": "Each row has five pieces of text, all in pure black #000 at weight 400, with only font size varying (20px name, 18px owner, 17px status, 16px date, 15px count). Labels precede every value ('Owner: Ana Lopez', 'Updated: 3 hours ago'). Rows are 96px tall and visually noisy, and the eye has nowhere to land.",
+      "why": [
+        "Small size differences (1–2px) are imperceptible as hierarchy. They just look inconsistent.",
+        "Uniform ink and weight mean every element competes equally, which increases scan time.",
+        "Redundant labels add words without information because the formats are self-evident."
+      ]
+    },
+    "good": {
+      "title": "Three levers: weight and ink do the work",
+      "description": "The name is 15px/600 in primary ink. The owner avatar plus name and the '3h ago' time sit on a second line at 13px/400 in muted ink (about 60% contrast step). The status is a small pill with icon plus word. The member count is a right-aligned avatar stack with tabular '+4'. No 'Owner:'/'Updated:' labels. Row height is 56px.",
+      "why": [
+        "Weight plus color contrast creates clear primary and secondary levels with only 2 sizes.",
+        "De-emphasizing the secondary info makes the name pop without making it louder.",
+        "Dropping self-evident labels reduces the text by about 40% and speeds scanning."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Two-line row (title + muted meta)",
+        "when": "Lists where each item has a name plus 2–4 attributes",
+        "tradeoffs": "Very scannable. Taller rows mean fewer items per screen."
+      },
+      {
+        "name": "Single-line table with muted columns",
+        "when": "Dense data comparison, desktop, many attributes",
+        "tradeoffs": "Highest density and sortable. Truncation risk on small screens."
+      },
+      {
+        "name": "Card with heading + key-value footer",
+        "when": "Visual or gallery content, fewer items, mobile",
+        "tradeoffs": "Room for imagery. Lowest density, and the cards can become boxitis."
+      }
+    ],
+    "principles": [
+      "gestalt-focal-point",
+      "cognitive-load",
+      "gestalt-similarity",
+      "aesthetic-usability"
+    ],
+    "sources": [
+      {
+        "title": "Refactoring UI",
+        "url": "https://www.refactoringui.com/"
+      },
+      {
+        "title": "Refactoring UI — 7 Practical Tips for Cheating at Design",
+        "url": "https://medium.com/refactoring-ui/7-practical-tips-for-cheating-at-design-40c736799886"
+      }
+    ]
+  },
+  {
+    "id": "visual-line-length",
+    "category": "visual",
+    "title": "Line length and leading for long text",
+    "platform": "desktop",
+    "problem": "A doc page or issue description renders long paragraphs in a wide 1440px window. How wide should text run?",
+    "bad": {
+      "title": "Full-bleed paragraphs at 180 characters per line",
+      "description": "Body text is 14px with line-height 1.2 and spans the full 1300px content area, about 180 characters per line. Paragraphs are separated by both a first-line indent and a 24px gap. A toggle on the mock widens the window to show the measure growing unbounded.",
+      "why": [
+        "Lines over about 90 characters make the eye lose its place on the return sweep.",
+        "Tight 1.2 leading at small size crowds the ascenders and descenders.",
+        "Using an indent and a gap together double-signals the paragraph break."
+      ]
+    },
+    "good": {
+      "title": "66ch measure, 1.55 leading, 17px",
+      "description": "Body text is 17px/1.55 with max-width 66ch, aligned to the left content column. Side margins hold a table of contents and metadata. Paragraphs use a 0.75em gap only. Headings use 1.15 line-height with balanced wrapping. Resizing the window keeps the measure constant while the margins flex.",
+      "why": [
+        "45–90 characters, ideal about 66, is the long-standing typographic consensus (Bringhurst, Butterick).",
+        "Leading of 120–145% or more for body gives each line its own channel.",
+        "The extra width goes to useful margins (TOC, metadata) instead of unreadable lines."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Fixed ch measure (max-width: 60–70ch)",
+        "when": "Any prose: docs, comments, descriptions",
+        "tradeoffs": "Simple and robust. Leaves empty space on ultra-wide screens unless margins are used."
+      },
+      {
+        "name": "Fluid type with clamp() + measure",
+        "when": "Marketing or editorial pages spanning phone to desktop",
+        "tradeoffs": "Size scales gracefully. Needs rem in the clamp to respect zoom."
+      },
+      {
+        "name": "Multi-pane layout (content + sidebar/inspector)",
+        "when": "Apps where wide screens should show more context",
+        "tradeoffs": "Uses the space productively. More layout complexity, and it must collapse on mobile."
+      }
+    ],
+    "principles": [
+      "cognitive-load",
+      "aesthetic-usability",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "Practical Typography — Summary of key rules",
+        "url": "https://practicaltypography.com/summary-of-key-rules.html"
+      },
+      {
+        "title": "Practical Typography — Line length",
+        "url": "https://practicaltypography.com/line-length.html"
+      },
+      {
+        "title": "webtypography.net — Bringhurst 2.1.2",
+        "url": "http://webtypography.net/2.1.2"
+      },
+      {
+        "title": "Every Layout — Axioms (measure)",
+        "url": "https://every-layout.dev/rudiments/axioms/"
+      }
+    ]
+  },
+  {
+    "id": "visual-spacing-proximity",
+    "category": "visual",
+    "title": "Form spacing: grouping by proximity",
+    "platform": "all",
+    "problem": "A settings form has 3 groups (Profile, Notifications, Danger zone) with labeled fields. How do you space it so groups and label/field pairs read correctly?",
+    "bad": {
+      "title": "Uniform 16px everywhere, random one-offs",
+      "description": "Every gap is 16px: label to input, input to next label, and group to group. A few elements have arbitrary 13px and 22px margins. Group headings float equidistant between the previous group's last field and the next group's first field, so you can't tell which group they belong to.",
+      "why": [
+        "Equal spacing removes the proximity cue. Labels look as attached to the field above as the field below.",
+        "Ad-hoc values (13, 22) create subtle misalignments that read as sloppy.",
+        "Headings without more space above than below belong to nothing."
+      ]
+    },
+    "good": {
+      "title": "Scale-based spacing: inner < outer",
+      "description": "Label to input 8px, field to field 24px, group heading to first field 16px, group to group 64px with a hairline rule. All values come from the 4/8 scale (4, 8, 16, 24, 32, 48, 64). The Danger zone group is set apart with a red-tinted header and extra top space. Toggling an 'overlay spacing' button shows labeled spacing tokens.",
+      "why": [
+        "Gestalt proximity: tighter spacing binds label and field, and looser spacing separates groups.",
+        "A constrained, non-linear scale makes every spacing decision obvious and consistent.",
+        "Space, not boxes, creates structure, so there is less visual noise."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Spacing scale tokens (4/8pt)",
+        "when": "Always. The foundation of any design system",
+        "tradeoffs": "Consistent. Requires discipline so nobody uses one-off values."
+      },
+      {
+        "name": "Stack/flow primitives (Every Layout)",
+        "when": "Component libraries, CMS content",
+        "tradeoffs": "Rhythm by default via owl selector or gap. Less per-element control."
+      },
+      {
+        "name": "Fieldset groups with subtle backgrounds",
+        "when": "Very long forms with many sections",
+        "tradeoffs": "Strong grouping. Heavier visual, and it risks boxes in boxes."
+      }
+    ],
+    "principles": [
+      "gestalt-proximity",
+      "consistency-standards",
+      "cognitive-load"
+    ],
+    "sources": [
+      {
+        "title": "Refactoring UI",
+        "url": "https://www.refactoringui.com/"
+      },
+      {
+        "title": "Every Layout",
+        "url": "https://every-layout.dev/"
+      },
+      {
+        "title": "Material 3 — Spacing",
+        "url": "https://m3.material.io/foundations/layout/understanding-layout/spacing"
+      }
+    ]
+  },
+  {
+    "id": "visual-borders-vs-space",
+    "category": "visual",
+    "title": "Separating dashboard sections: borders vs space",
+    "platform": "desktop",
+    "problem": "A dashboard has a header, 4 KPI tiles, a chart, and an activity feed. How do you separate regions without clutter?",
+    "bad": {
+      "title": "Boxitis: borders around everything",
+      "description": "Every region is a 1px #ccc bordered card. Inside the cards, each KPI has its own bordered box, and the activity feed rows each have borders too, producing double borders where they meet. The chart sits in a bordered card inside a bordered panel. The screen looks like a spreadsheet of rectangles.",
+      "why": [
+        "Borders everywhere compete with the content and add visual noise.",
+        "Nested borders create double lines and ambiguous hierarchy.",
+        "Every element gets equal weight, so nothing stands out."
+      ]
+    },
+    "good": {
+      "title": "Space first, then tint, then a hairline",
+      "description": "KPI tiles sit on a subtle step-2 background tint with no border and 24px gaps. The chart sits directly on the page under a small heading. Feed rows are separated by 12px of space and one hairline divider at step 6. Only interactive inputs have visible 3:1 borders. One raised element (an open filter popover) has a soft layered shadow.",
+      "why": [
+        "Proximity and background tint group content with far less weight than borders.",
+        "Reserving borders for inputs makes interactive elements identifiable.",
+        "Shadows only on floating layers keep elevation meaningful."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Whitespace only",
+        "when": "Simple pages, few regions, editorial layouts",
+        "tradeoffs": "Cleanest. Can feel loose in dense data apps."
+      },
+      {
+        "name": "Tinted surfaces (bg step 1 vs 2)",
+        "when": "Dashboards, sidebars vs main, inspector panels",
+        "tradeoffs": "Clear regions with low noise. Needs careful dark-mode tuning."
+      },
+      {
+        "name": "Hairline dividers (low-contrast rules)",
+        "when": "Lists, tables, settings rows",
+        "tradeoffs": "Precise and familiar. Overuse slides back into boxitis."
+      }
+    ],
+    "principles": [
+      "gestalt-proximity",
+      "gestalt-common-region",
+      "aesthetic-usability",
+      "cognitive-load",
+      "minimalist-design"
+    ],
+    "sources": [
+      {
+        "title": "Refactoring UI — Use fewer borders",
+        "url": "https://www.refactoringui.com/"
+      },
+      {
+        "title": "Radix Colors — Understanding the scale",
+        "url": "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale"
+      }
+    ]
+  },
+  {
+    "id": "visual-semantic-color",
+    "category": "visual",
+    "title": "Color roles: brand, status, and destructive",
+    "platform": "all",
+    "problem": "A team members page has a primary 'Invite' action, role badges, status (active/pending/suspended), and a 'Remove member' action. How should color be assigned?",
+    "bad": {
+      "title": "Rainbow UI with brand color on everything",
+      "description": "Invite, Remove, Export, and Filter buttons are all solid brand-purple. Role badges are random saturated colors (Admin hot pink, Editor lime, Viewer cyan). Status uses red/green/yellow text with no icons. The 'Remove member' button is also purple and sits next to 'Invite'.",
+      "why": [
+        "When everything is accented nothing is. The primary action loses its von Restorff pop.",
+        "A destructive action styled like the primary invites mistakes.",
+        "Arbitrary saturated hues carry no meaning and clash. Red/green-only status fails colorblind users."
+      ]
+    },
+    "good": {
+      "title": "Semantic tokens: one accent, neutral rest, red reserved",
+      "description": "Only 'Invite member' is a solid accent button. Export and Filter are neutral ghost buttons. Role badges are neutral grey pills with text. Status uses tinted pills with icon plus word (● Active green-tint, ◷ Pending amber-tint, ⊘ Suspended grey). 'Remove' lives in a row ⋯ menu as red text and opens a confirm dialog with a solid red button.",
+      "why": [
+        "One accent per view makes the primary action obvious.",
+        "Red is reserved for destructive actions, so it keeps its warning power.",
+        "Tokens (accent, danger, success, warning, neutral) keep color meaningful across the app."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "12-step scales + semantic aliases (Radix-style)",
+        "when": "Custom design systems needing fine control",
+        "tradeoffs": "Precise states (hover, pressed, border). Many tokens to maintain."
+      },
+      {
+        "name": "Seed-generated roles (Material 3 HCT)",
+        "when": "Themeable or brandable products",
+        "tradeoffs": "Automatic, accessible pairings. Less hand-tuned character."
+      },
+      {
+        "name": "Few-input theme generator (Linear: base, accent, contrast in LCH)",
+        "when": "Apps with user themes and high-contrast modes",
+        "tradeoffs": "Elegant and consistent. Upfront engineering investment."
+      }
+    ],
+    "principles": [
+      "von-restorff",
+      "consistency-standards",
+      "error-prevention",
+      "aesthetic-usability",
+      "color-not-sole-cue"
+    ],
+    "sources": [
+      {
+        "title": "Radix Colors — Understanding the scale",
+        "url": "https://www.radix-ui.com/colors/docs/palette-composition/understanding-the-scale"
+      },
+      {
+        "title": "Material 3 — Color system",
+        "url": "https://m3.material.io/styles/color/system/overview"
+      },
+      {
+        "title": "Linear — How we redesigned the Linear UI",
+        "url": "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      },
+      {
+        "title": "Stripe — Designing accessible color systems",
+        "url": "https://stripe.com/blog/accessible-color-systems"
+      }
+    ]
+  },
+  {
+    "id": "visual-dark-mode",
+    "category": "visual",
+    "title": "Dark mode for an app with cards and popovers",
+    "platform": "all",
+    "problem": "How do you build a dark theme for an issue tracker with a sidebar, cards, and a popover menu?",
+    "bad": {
+      "title": "Inverted colors on pure black",
+      "description": "Background #000, text #fff, cards #000 with a black drop shadow (invisible), and the popover the same #000 as the page so it blends in. The brand blue stays at full saturation and vibrates against the black. Grey secondary text is #666, which looks faint. Screenshots and illustrations are color-inverted.",
+      "why": [
+        "Pure white on pure black causes halation and eye strain, and smearing on OLED.",
+        "Shadows vanish on black, so elevation is lost and popovers merge with the page.",
+        "Saturated accents tuned for light backgrounds vibrate and hurt legibility in dark."
+      ]
+    },
+    "good": {
+      "title": "Layered near-black surfaces, softened ink",
+      "description": "Page oklch(0.17 0.012 265), sidebar slightly darker, cards one step lighter, popover two steps lighter with a subtle 1px top highlight. Text is warm off-white about L 0.94 and secondary about L 0.76. The accent blue is lighter and less saturated. A 3-way System/Light/Dark toggle is shown with no flash on reload.",
+      "why": [
+        "Lighter surfaces show elevation where shadows can't (Material, Apple 'elevated' backgrounds).",
+        "Off-white text and desaturated accents reduce glare while keeping contrast high.",
+        "Respecting the system preference with an override matches user expectations."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Separate token set (semantic tokens remapped)",
+        "when": "Any app with a design system",
+        "tradeoffs": "Full control per surface. Doubles the palette tuning work."
+      },
+      {
+        "name": "Tonal surface ladder (M3 surface-container lowest→highest)",
+        "when": "Material-based or heavily layered UIs",
+        "tradeoffs": "Systematic elevation. Can look flat without borders."
+      },
+      {
+        "name": "Generated theme from base/accent/contrast (LCH/OKLCH)",
+        "when": "Products offering custom themes",
+        "tradeoffs": "One system for all themes. Requires a perceptual color pipeline."
+      }
+    ],
+    "principles": [
+      "aesthetic-usability",
+      "consistency-standards",
+      "user-control-freedom"
+    ],
+    "sources": [
+      {
+        "title": "Apple HIG — Dark Mode",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/dark-mode"
+      },
+      {
+        "title": "Material Design 2 — Dark theme",
+        "url": "https://m2.material.io/design/color/dark-theme.html"
+      },
+      {
+        "title": "Material 3 — Elevation",
+        "url": "https://m3.material.io/styles/elevation/overview"
+      },
+      {
+        "title": "NN/g — Dark Mode vs. Light Mode",
+        "url": "https://www.nngroup.com/articles/dark-mode/"
+      }
+    ]
+  },
+  {
+    "id": "visual-shadow-elevation",
+    "category": "visual",
+    "title": "Elevation with shadows",
+    "platform": "desktop",
+    "problem": "A kanban board has resting cards, a hovered card, a card being dragged, and an open context menu. How should depth be shown?",
+    "bad": {
+      "title": "Heavy black shadows, inconsistent light",
+      "description": "Every card has box-shadow 0 0 15px rgba(0,0,0,.5), a gloomy halo on all sides. The context menu's shadow is offset up and left while the cards' shadows go down and right. The dragged card looks identical to resting cards. The board background is tinted blue, and the black shadows turn it muddy grey.",
+      "why": [
+        "Uniform heavy shadows make everything look elevated, so elevation means nothing.",
+        "Conflicting light directions break the physical metaphor.",
+        "Untinted black shadows desaturate colored backgrounds."
+      ]
+    },
+    "good": {
+      "title": "Layered, hue-tinted shadows by elevation",
+      "description": "Resting cards have a tight 2-layer shadow (0 1px 1px, 0 2px 2px at 6% opacity, tinted to the board hue). Hover adds one layer. The dragged card lifts with a 5-layer shadow (offsets 1→16px, y = 2x), rotates 2°, and scales 1.02. The context menu uses the highest elevation. All light comes from above.",
+      "why": [
+        "Elevation tied to state (rest, hover, dragging, floating) communicates interactivity and layering.",
+        "Layered shadows mimic a real penumbra and look natural.",
+        "Hue-tinted shadows keep backgrounds vibrant."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Layered box-shadow tokens (shadow-1…5)",
+        "when": "Light themes, cards, popovers",
+        "tradeoffs": "Beautiful. Several layers cost paint, so never animate them directly."
+      },
+      {
+        "name": "Border + subtle shadow hybrid",
+        "when": "Dense apps and dark mode",
+        "tradeoffs": "Crisp edges in both themes. Less dramatic depth."
+      },
+      {
+        "name": "Surface tint elevation (M3 tonal)",
+        "when": "Dark mode, Material systems",
+        "tradeoffs": "Works where shadows fail. Needs a perceptual color ramp."
+      }
+    ],
+    "principles": [
+      "feedback",
+      "aesthetic-usability",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "Josh W. Comeau — Designing Beautiful Shadows",
+        "url": "https://www.joshwcomeau.com/css/designing-shadows/"
+      },
+      {
+        "title": "Material 3 — Elevation",
+        "url": "https://m3.material.io/styles/elevation/overview"
+      },
+      {
+        "title": "Refactoring UI",
+        "url": "https://www.refactoringui.com/"
+      }
+    ]
+  },
+  {
+    "id": "visual-motion-timing",
+    "category": "visual",
+    "title": "Dropdown menu animation timing",
+    "platform": "desktop",
+    "problem": "A dropdown menu is opened hundreds of times a day. How should it animate?",
+    "bad": {
+      "title": "600ms bouncy scale-from-zero",
+      "description": "On click, the menu scales from scale(0) at its center with a 600ms elastic bounce, overshooting to 1.1. Closing replays the same 600ms. Clicking quickly twice forces the full animation to finish before reversing. A Play button replays it, and a counter shows cumulative seconds wasted after 200 opens.",
+      "why": [
+        "Long animations on high-frequency actions feel sluggish and waste time (200 opens × 1.2s = 4 minutes a day).",
+        "Scaling from 0 at the center ignores where the menu came from.",
+        "Non-interruptible keyframes block the user's next intent."
+      ]
+    },
+    "good": {
+      "title": "160ms ease-out from the trigger, interruptible",
+      "description": "The menu scales from 0.96 to 1 with opacity 0 to 1 over 160ms using cubic-bezier(0.23, 1, 0.32, 1), with transform-origin at the trigger button. Closing takes 120ms. It uses CSS transitions, so a rapid re-click reverses smoothly from the current state. Keyboard-opened menus appear instantly. Under prefers-reduced-motion it uses only a 100ms fade.",
+      "why": [
+        "Under 200ms with a strong ease-out feels instant yet still shows where the menu came from.",
+        "Origin-aware scaling explains the spatial relationship to the trigger.",
+        "Interruptible transitions and instant keyboard response respect frequency of use."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "CSS transitions (transform/opacity, custom ease-out)",
+        "when": "Menus, popovers, tooltips",
+        "tradeoffs": "Cheap, interruptible, and compositor-friendly. Limited choreography."
+      },
+      {
+        "name": "Spring physics (Framer Motion / Motion One)",
+        "when": "Gesture-driven or velocity-aware UI",
+        "tradeoffs": "Natural and interruptible with velocity. JS cost, and it can drop frames under load."
+      },
+      {
+        "name": "No animation (instant)",
+        "when": "Command palettes, keyboard-triggered, very high frequency",
+        "tradeoffs": "Fastest. Loses spatial context for new users."
+      }
+    ],
+    "principles": [
+      "doherty-threshold",
+      "feedback",
+      "aesthetic-usability"
+    ],
+    "sources": [
+      {
+        "title": "Emil Kowalski — 7 practical animation tips",
+        "url": "https://emilkowal.ski/ui/7-practical-animation-tips"
+      },
+      {
+        "title": "Emil Kowalski — Great animations",
+        "url": "https://emilkowal.ski/ui/great-animations"
+      },
+      {
+        "title": "Rauno Freiberg — Invisible details of interaction design",
+        "url": "https://rauno.me/craft/interaction-design"
+      },
+      {
+        "title": "Material Components — Motion (easing tokens)",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md"
+      }
+    ]
+  },
+  {
+    "id": "visual-press-feedback",
+    "category": "visual",
+    "title": "Button states and press feedback",
+    "platform": "all",
+    "problem": "A 'Save changes' button triggers a 1–2 second network request. What should each state look like?",
+    "bad": {
+      "title": "No press state, label swapped for a spinner",
+      "description": "The button has no hover or active style. On click nothing changes for 300ms, then the label is replaced by a 16px spinner and the button shrinks from 132px to 48px wide, shifting the adjacent Cancel button. On success the button snaps back with no confirmation. Double-clicking sends two requests.",
+      "why": [
+        "Without immediate press feedback, users doubt the click registered and click again.",
+        "A width change causes layout shift and moves the neighboring target.",
+        "No success state means the user doesn't know if it saved (visibility of system status)."
+      ]
+    },
+    "good": {
+      "title": "Instant press, stable width, clear outcome",
+      "description": "Hover darkens the background one step (pointer devices only). Press applies scale(0.97) instantly. On click the button disables re-submission, keeps its width, and shows a spinner beside 'Saving…'. On success it morphs to '✓ Saved' for 1.5s, then returns to 'Save changes'. Errors show inline text below the button. Focus-visible shows a 2px ring.",
+      "why": [
+        "Instant tactile feedback (<100ms) confirms input before the network responds.",
+        "Fixed width prevents layout shift and mis-taps.",
+        "Explicit saving and saved states communicate system status and prevent duplicate submits."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "In-button loading state (fixed width)",
+        "when": "Form submits taking 0.5–5s",
+        "tradeoffs": "Feedback in context. Must handle accessibility (aria-busy, live status)."
+      },
+      {
+        "name": "Optimistic UI + undo toast",
+        "when": "Low-risk, reversible actions (like, archive, reorder)",
+        "tradeoffs": "Feels instant. Needs rollback handling on failure."
+      },
+      {
+        "name": "Global progress indicator / autosave status",
+        "when": "Editors with continuous saving (docs, design tools)",
+        "tradeoffs": "Unobtrusive. Easy to miss, so it needs a persistent 'Saved' indicator."
+      }
+    ],
+    "principles": [
+      "feedback",
+      "visibility-of-system-status",
+      "error-prevention",
+      "doherty-threshold",
+      "perceived-performance"
+    ],
+    "sources": [
+      {
+        "title": "Emil Kowalski — 7 practical animation tips (scale 0.97)",
+        "url": "https://emilkowal.ski/ui/7-practical-animation-tips"
+      },
+      {
+        "title": "NN/g — Response Times: The 3 Important Limits",
+        "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+      },
+      {
+        "title": "web.dev — Cumulative Layout Shift",
+        "url": "https://web.dev/articles/cls"
+      }
+    ]
+  },
+  {
+    "id": "visual-icon-labels",
+    "category": "visual",
+    "title": "Toolbar icons: labels or not",
+    "platform": "desktop",
+    "problem": "A document editor toolbar has 9 actions (share, comment, history, export, duplicate, archive, star, present, settings). How do you present them?",
+    "bad": {
+      "title": "Nine mystery-meat icons",
+      "description": "A row of nine 16px outline icons from three different icon sets with mismatched stroke weights, spaced 4px apart, with no labels or tooltips. 'History' is a clock, 'Archive' is a box, and 'Present' is a monitor. Users must hover-guess or click to find out.",
+      "why": [
+        "Few icons are universally understood, so unlabeled icons force recall and trial-and-error.",
+        "Mixed icon sets break visual consistency.",
+        "Tiny, tightly packed targets increase errors (Fitts's law)."
+      ]
+    },
+    "good": {
+      "title": "Labeled primary actions, overflow for the rest",
+      "description": "'Share' is a labeled primary button. 'Comment' and 'Present' are icon plus text buttons. Star is a toggle icon with a tooltip ('Star · S') and aria-pressed. The remaining five live in a ⋯ 'More' menu with icon plus label rows and shortcut hints. One icon set, 1.5px stroke at 20px, in 32px targets.",
+      "why": [
+        "Labels make actions recognizable without recall.",
+        "Prioritizing by frequency reduces toolbar clutter (progressive disclosure).",
+        "Tooltips with shortcuts help experts learn accelerators."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Icon + label buttons",
+        "when": "Primary and frequent actions, first-run users",
+        "tradeoffs": "Most usable. Takes horizontal space."
+      },
+      {
+        "name": "Icon-only with tooltip + shortcut",
+        "when": "Dense pro tools with expert users (Figma, Linear)",
+        "tradeoffs": "Compact. Poor discoverability on touch and for new users."
+      },
+      {
+        "name": "Overflow menu (⋯) with labeled items",
+        "when": "Infrequent actions",
+        "tradeoffs": "Clean toolbar. Hidden actions get used less."
+      }
+    ],
+    "principles": [
+      "recognition-over-recall",
+      "fitts-law",
+      "consistency-standards",
+      "cognitive-load",
+      "discoverability"
+    ],
+    "sources": [
+      {
+        "title": "NN/g — Icon Usability",
+        "url": "https://www.nngroup.com/articles/icon-usability/"
+      },
+      {
+        "title": "Emil Kowalski — 7 practical animation tips (tooltip delay)",
+        "url": "https://emilkowal.ski/ui/7-practical-animation-tips"
+      }
+    ]
+  }
+]

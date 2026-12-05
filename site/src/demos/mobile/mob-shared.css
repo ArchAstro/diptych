@@ -1,0 +1,234 @@
+/* Shared mobile-demo helpers. Prefix: .mob- */
+
+/* ── Safari page inside the iphone frame ───────────────────── */
+.mob-safari {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+}
+.mob-safari__statusbg {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 47px;
+  background: rgb(255 255 255 / 0.96);
+  z-index: 30;
+}
+.mob-safari__page {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 47px;
+  height: 551px; /* the layout viewport: "100vh" */
+  overflow: hidden;
+}
+.mob-safari__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 78px;
+  z-index: 40;
+  padding: 8px 14px 30px;
+  background: rgb(245 245 247 / 0.96);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-top: 0.5px solid rgb(60 60 67 / 0.18);
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  cursor: pointer;
+}
+.mob-safari__bar[data-state="collapsed"] { transform: translateY(32px); }
+.mob-safari__bar[data-state="hidden"] { transform: translateY(100%); }
+.mob-safari__pill {
+  height: 38px;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #000;
+  transition: opacity 200ms ease, transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mob-safari__mini {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #000;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+.mob-safari__bar[data-state="collapsed"] .mob-safari__pill { opacity: 0; transform: scale(0.8); }
+.mob-safari__bar[data-state="collapsed"] .mob-safari__mini { opacity: 1; }
+
+/* ── Simulated iOS keyboard ─────────────────────────────────── */
+.mob-kb {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 245px;
+  z-index: 70;
+  display: grid;
+  grid-template-rows: 34px 1fr 28px;
+  background: #d1d4da;
+  font-family: -apple-system, "SF Pro Text", "Geist Variable", sans-serif;
+  color: #000;
+  user-select: none;
+  touch-action: manipulation;
+  animation: mob-kb-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes mob-kb-in { from { transform: translateY(100%); } }
+.mob-kb__quick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 6px;
+  font-size: 14px;
+}
+.mob-kb__words { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; text-align: center; color: #333; }
+.mob-kb__words span + span { border-left: 1px solid rgb(0 0 0 / 0.12); }
+.mob-kb__rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 2px 3px 4px;
+}
+.mob-kb__row { display: flex; gap: 5px; }
+.mob-kb__row--inset { padding: 0 11px; }
+.mob-kb__gap { width: 4px; flex: none; }
+.dk .mob-kb__key {
+  flex: 1;
+  height: 37px;
+  min-width: 0;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 1px 0 #898a8d;
+  font-size: 19px;
+  font-weight: 400;
+  display: grid;
+  place-items: center;
+  color: #000;
+}
+.dk .mob-kb__key:active { background: #b9bcc3; }
+.dk .mob-kb__key--fn { background: #abb0bc; }
+.dk .mob-kb__key--fn.is-on { background: #fff; }
+.dk .mob-kb__key--wide { flex: 1.5; }
+.dk .mob-kb__key--space { flex: 4.6; }
+.dk .mob-kb__key--small { font-size: 14px; }
+.dk .mob-kb__key--go { background: #007aff; color: #fff; }
+.dk .mob-kb__key--go:active { background: #0062cc; }
+.mob-kb__pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 6px;
+  padding: 2px 6px 4px;
+}
+.dk .mob-kb__padkey {
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  gap: 1px;
+}
+.dk .mob-kb__padkey--fn { background: transparent; box-shadow: none; }
+.mob-kb__padnum { font-size: 22px; }
+.mob-kb__padsub { font-size: 8.5px; font-weight: 600; letter-spacing: 0.12em; }
+.mob-kb__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 22px;
+  color: #50555c;
+}
+
+/* QuickType chip (e.g. SMS code suggestion) */
+.dk .mob-kb__chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  padding: 3px 14px;
+  border-radius: 6px;
+}
+.dk .mob-kb__chip:active { background: rgb(0 0 0 / 0.08); }
+.mob-kb__chip small { font-size: 10px; color: #555; }
+.mob-kb__chip b { font-size: 15px; font-weight: 600; letter-spacing: 0.06em; }
+
+/* Accessory bar above the keyboard */
+.mob-acc {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 245px;
+  height: 38px;
+  z-index: 70;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  background: #f1f2f4;
+  border-top: 0.5px solid rgb(0 0 0 / 0.15);
+  animation: mob-kb-in 260ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.dk .mob-acc__nav { width: 34px; height: 34px; display: grid; place-items: center; color: #007aff; }
+.dk .mob-acc__nav:disabled { color: #b5b8be; cursor: default; }
+.dk .mob-acc__done { color: #007aff; font-weight: 600; font-size: 16px; padding: 0 10px; height: 34px; }
+
+/* ── Fingertip dot ─────────────────────────────────────────── */
+.mob-finger {
+  position: absolute;
+  z-index: 85;
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgb(70 85 230 / 0.22);
+  border: 1.5px solid rgb(70 85 230 / 0.7);
+  animation: mob-finger 900ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.mob-finger--miss { background: rgb(217 58 43 / 0.22); border-color: rgb(217 58 43 / 0.8); }
+@keyframes mob-finger {
+  0% { opacity: 0; transform: scale(0.6); }
+  15% { opacity: 1; transform: scale(1); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.1); }
+}
+
+/* ── Demo control chip ─────────────────────────────────────── */
+.dk .mob-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  background: rgb(27 29 34 / 0.86);
+  color: #fff;
+  font-family: "Geist Variable", -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  outline: 1px dashed rgb(255 255 255 / 0.35);
+  outline-offset: -3px;
+  white-space: nowrap;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
+}
+.dk .mob-chip:active { transform: scale(0.96); }
+.dk .mob-chip[aria-pressed="true"] { background: #4655e6; }
+.mob-chip__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.8; }
+
+@media (prefers-reduced-motion: reduce) {
+  .mob-kb, .mob-acc { animation-name: dk-fade; }
+  .mob-safari__bar { transition: none; }
+}

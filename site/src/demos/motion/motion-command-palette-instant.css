@@ -1,0 +1,88 @@
+.mocp-root { outline: none; --slow: 1; }
+
+.mocp-head {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--dk-line);
+}
+.mocp-ws {
+  width: 22px; height: 22px; border-radius: 6px; flex: none;
+  display: grid; place-items: center;
+  background: oklch(0.55 0.17 263); color: #fff; font-weight: 600; font-size: 11px;
+}
+.mocp-title { font-weight: 600; min-width: 0; white-space: nowrap; }
+.dk .mocp-search {
+  margin-left: auto;
+  display: flex; align-items: center; gap: 8px;
+  height: 28px; width: min(230px, 50%); padding: 0 6px 0 9px;
+  border: 1px solid var(--dk-line-2) !important;
+  border-radius: 7px;
+  background: var(--dk-bg-2);
+  color: var(--dk-ink-3);
+  transition: transform 120ms var(--dk-ease), background-color 120ms ease;
+}
+.dk .mocp-search:hover { background: var(--dk-bg-3); }
+.dk .mocp-search:active { transform: scale(0.98); }
+.mocp-root kbd {
+  font: 500 10.5px/1 "Geist Mono Variable", ui-monospace, monospace;
+  padding: 3px 5px; border-radius: 4px; border: 1px solid var(--dk-line-2); background: #fff; color: var(--dk-ink-2);
+}
+
+.mocp-list { list-style: none; margin: 0; padding: 4px 0; }
+.mocp-list li { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); min-width: 0; }
+.mocp-key { color: var(--dk-ink-3); font-variant-numeric: tabular-nums; flex: none; width: 56px; }
+
+/* dashed instrumentation readout (not product UI) */
+.mocp-meter {
+  position: absolute; right: 8px; bottom: 8px; z-index: 5;
+  padding: 6px 8px;
+  border: 1px dashed #b9bec8; border-radius: 7px;
+  background: rgb(255 255 255 / 0.94);
+  font-size: 11px; line-height: 1.5; color: var(--dk-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.mocp-meter b { color: var(--dk-ink); font-weight: 600; }
+.mocp-meter--bad .mocp-meter__proj b { color: var(--dk-danger); }
+.mocp-meter--good .mocp-meter__proj b { color: var(--dk-success); }
+
+/* palette */
+.mocp-backdrop { position: absolute; inset: 0; z-index: 30; background: rgb(16 18 24 / 0.22); display: flex; justify-content: center; padding: 44px 16px 0; }
+.mocp-pal {
+  width: min(460px, 100%);
+  align-self: flex-start;
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid var(--dk-line);
+  box-shadow: var(--dk-shadow-lg);
+  overflow: hidden;
+}
+.mocp-inputrow { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); color: var(--dk-ink-3); }
+.mocp-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; font-size: 14px; color: var(--dk-ink); }
+.mocp-results { list-style: none; margin: 0; padding: 5px; max-height: 240px; overflow: auto; }
+.mocp-opt { display: flex; align-items: center; gap: 10px; height: 32px; padding: 0 9px; border-radius: 7px; color: var(--dk-ink-2); cursor: default; min-width: 0; }
+.mocp-opt[aria-selected="true"] { background: var(--dk-bg-3); color: var(--dk-ink); }
+.mocp-opt kbd { margin-left: auto; }
+.mocp-empty { padding: 18px; text-align: center; color: var(--dk-ink-3); }
+
+/* Bad: zoom + animated blur, keyframes (non-interruptible), stagger every open */
+.mocp-backdrop--bad { animation: mocp-blur-in calc(300ms * var(--slow)) ease both; backdrop-filter: blur(8px); }
+.mocp-backdrop--bad.is-closing { animation: mocp-blur-out calc(200ms * var(--slow)) ease both; }
+.mocp-pal--bad { animation: mocp-zoom-in calc(300ms * var(--slow)) ease both; }
+.mocp-pal--bad.is-closing { animation: mocp-zoom-out calc(200ms * var(--slow)) ease both; }
+.mocp-pal--bad .mocp-opt { animation: mocp-row-in calc(200ms * var(--slow)) ease both; animation-delay: calc(var(--i) * var(--st)); }
+.mocp-pal--bad.is-opening .mocp-input { caret-color: transparent; }
+@keyframes mocp-blur-in { from { backdrop-filter: blur(0); background: rgb(16 18 24 / 0); } }
+@keyframes mocp-blur-out { to { backdrop-filter: blur(0); background: rgb(16 18 24 / 0); } }
+@keyframes mocp-zoom-in { from { opacity: 0; transform: scale(0.9); } }
+@keyframes mocp-zoom-out { to { opacity: 0; transform: scale(0.9); } }
+@keyframes mocp-row-in { from { opacity: 0; transform: translateY(6px); } }
+
+/* Good: nothing on keyboard. Pointer-open = 100ms opacity only. Pick = 80ms accent blink. */
+.mocp-backdrop--good.is-fade,
+.mocp-pal--good.is-fade { animation: mocp-fade calc(100ms * var(--slow)) linear both; }
+@keyframes mocp-fade { from { opacity: 0; } }
+.mocp-pal--good .mocp-opt[data-blink] { background: var(--dk-accent); color: #fff; }
+.mocp-pal--good .mocp-opt[data-blink] kbd { background: transparent; color: #fff; border-color: rgb(255 255 255 / 0.5); }

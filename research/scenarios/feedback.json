@@ -1,0 +1,715 @@
+[
+  {
+    "id": "feedback-confirm-vs-undo",
+    "category": "feedback",
+    "title": "Archiving an item: confirm or undo?",
+    "platform": "desktop",
+    "problem": "Users archive 30+ issues a day. Should each archive ask 'Are you sure?'",
+    "bad": {
+      "title": "'Are you sure?' modal on every archive",
+      "description": "Clicking 'Archive' on ENG-142 opens a centered modal: 'Are you sure?' with [No] [Yes], and Yes is focused. After a few days users press Enter reflexively, and one day they archive the wrong issue. There's no undo.",
+      "why": [
+        "Overused confirmations train click-through (NN/g).",
+        "A generic title and Yes/No buttons give nothing to evaluate.",
+        "Apple HIG: avoid alerts 'for common, undoable actions, even when they're destructive'."
+      ]
+    },
+    "good": {
+      "title": "Act immediately + 'Undo' toast + Archive view",
+      "description": "Clicking 'Archive' removes the row with a 200 ms collapse. A toast appears bottom-left: 'Archived ENG-142 \"Fix login redirect\" · Undo' for 8 seconds, pausing while hovered or focused. Pressing ⌘Z also undoes. Clicking Undo restores the row in place with a highlight. Archived items remain in 'Archived' for 30 days.",
+      "why": [
+        "Forgiveness without friction: reversible actions don't need a confirmation.",
+        "Undo stays available elsewhere (⌘Z, Archive view), so the timed toast meets WCAG 2.2.1.",
+        "The specific name in the toast makes it easy to spot mistakes."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Undo toast/snackbar",
+        "when": "Frequent, reversible actions",
+        "tradeoffs": "Fastest. Toast can be missed; back it with ⌘Z and Trash."
+      },
+      {
+        "name": "Soft delete to Trash/Archive",
+        "when": "Any delete in multi-user apps",
+        "tradeoffs": "Recoverable for days. Needs storage and a findable Trash."
+      },
+      {
+        "name": "Specific confirmation dialog",
+        "when": "Rare, irreversible, costly",
+        "tradeoffs": "Prevents slips. Habituates if overused."
+      }
+    ],
+    "principles": [
+      "forgiveness",
+      "user-control-freedom",
+      "error-prevention"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Confirmation dialogs",
+        "url": "https://www.nngroup.com/articles/confirmation-dialog/"
+      },
+      {
+        "title": "Apple HIG – Alerts",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+      },
+      {
+        "title": "Google – Gmail Undo Send",
+        "url": "https://support.google.com/mail/answer/2819488"
+      }
+    ]
+  },
+  {
+    "id": "feedback-type-to-confirm",
+    "category": "feedback",
+    "title": "Deleting a whole workspace",
+    "platform": "desktop",
+    "problem": "An owner deletes workspace 'acme-prod' containing 42 projects used by 17 people. How do you stop slips without nagging?",
+    "bad": {
+      "title": "Same lightweight confirm as deleting a comment",
+      "description": "'Delete workspace' opens 'Delete?' with a red [Delete] button that is already focused. One Enter keystroke deletes everything for 17 people. The consequences aren't listed, and nothing says whether it can be recovered.",
+      "why": [
+        "The confirmation strength doesn't match the severity or blast radius.",
+        "The focused destructive default invites slips.",
+        "No consequences are listed, so there's no informed consent."
+      ]
+    },
+    "good": {
+      "title": "Consequence list + type the name + restore window",
+      "description": "Danger modal titled 'Delete workspace acme-prod'. The body lists: 'Permanently deletes 42 projects and 1,208 issues', 'Removes access for 17 members', 'Cancels billing at period end', and 'You can restore it within 30 days from Settings › Deleted workspaces'. A text field reads 'Type acme-prod to confirm'. The red [Delete workspace] button stays disabled until the text matches exactly. [Cancel] is on the left and has default focus.",
+      "why": [
+        "A nonstandard step for rare, severe actions (NN/g), as GitHub does when deleting a repo.",
+        "Concrete counts make the impact real.",
+        "The restore window adds forgiveness after the fact."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Type-to-confirm (resource name)",
+        "when": "Rare + irreversible + affects others",
+        "tradeoffs": "Strong guard. Annoying if used for small actions."
+      },
+      {
+        "name": "Multi-step acknowledgement (GitHub: 'I want to delete' → 'I understand' → type)",
+        "when": "Highest-stakes actions",
+        "tradeoffs": "Very safe. Slow; reserve for one or two actions in the product."
+      },
+      {
+        "name": "Scheduled deletion with grace period + email",
+        "when": "Accounts, orgs",
+        "tradeoffs": "Recoverable. Data lingers; needs a clear 'Scheduled for deletion' banner."
+      }
+    ],
+    "principles": [
+      "error-prevention",
+      "forgiveness",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "GitHub Docs – Deleting a repository",
+        "url": "https://docs.github.com/en/repositories/creating-and-managing-repositories/deleting-a-repository"
+      },
+      {
+        "title": "NN/g – Confirmation dialogs",
+        "url": "https://www.nngroup.com/articles/confirmation-dialog/"
+      },
+      {
+        "title": "Carbon – Modal (danger modal)",
+        "url": "https://carbondesignsystem.com/components/modal/usage/"
+      }
+    ]
+  },
+  {
+    "id": "feedback-confirm-ios",
+    "category": "feedback",
+    "title": "Confirming a destructive choice on iPhone",
+    "platform": "ios",
+    "problem": "On iPhone Safari, a user taps '⋯ › Remove from project' on a teammate. How should the confirmation look?",
+    "bad": {
+      "title": "Custom tiny centered desktop modal",
+      "description": "A 300 px centered web modal with grey title 'Confirm', body 'Are you sure?' and two 28 px-tall buttons [OK] [Cancel] side by side, with OK on the left in blue. Tapping the scrim dismisses it. The modal doesn't adapt from desktop.",
+      "why": [
+        "It breaks iOS conventions: choices about an intentional action belong in an action sheet (HIG).",
+        "Small targets are far from the thumb, and 'OK' doesn't describe the result.",
+        "No destructive styling or safe Cancel placement."
+      ]
+    },
+    "good": {
+      "title": "Bottom action sheet with red destructive button and separate Cancel",
+      "description": "A sheet slides up from the bottom. A small grey header reads 'Remove Dana Lee from Website Relaunch? She'll lose access to 12 docs.' Below it is a full-width red 'Remove Dana' row. A separate rounded block underneath holds bold 'Cancel'. Tapping outside the sheet also cancels. After removing, a bottom toast shows 'Dana removed · Undo'.",
+      "why": [
+        "It matches the iOS action-sheet idiom users already know.",
+        "Outcome-labelled destructive button plus an always-present Cancel (HIG: 'Always use Cancel').",
+        "Large full-width targets."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Action sheet (bottom)",
+        "when": "Choices related to an intentional action on iPhone",
+        "tradeoffs": "Native-feeling. On iPad it should become a popover anchored to the trigger."
+      },
+      {
+        "name": "Alert (centered, 2 buttons)",
+        "when": "Uncommon, irreversible, unexpected",
+        "tradeoffs": "Strong interruption. Overuse habituates."
+      },
+      {
+        "name": "Act + undo toast",
+        "when": "Reversible removals",
+        "tradeoffs": "No interruption. Undo must also exist elsewhere."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "error-prevention",
+      "user-control-freedom"
+    ],
+    "sources": [
+      {
+        "title": "Apple HIG – Action sheets",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+      },
+      {
+        "title": "Apple HIG – Alerts",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+      }
+    ]
+  },
+  {
+    "id": "feedback-snackbar-android",
+    "category": "feedback",
+    "title": "Deleting a comment on Android",
+    "platform": "android",
+    "problem": "A user deletes their own comment on Android Chrome. What feedback follows?",
+    "bad": {
+      "title": "Stacked toasts with two buttons covering the FAB",
+      "description": "Three toasts stack at the top of the screen: 'Deleted', 'Comment deleted successfully!', and 'Sync complete'. Each has [Dismiss] [Undo] buttons and an icon. They cover the composer and hide the floating '+' button.",
+      "why": [
+        "Material: 'Only one snackbar may be displayed at a time.'",
+        "A snackbar gets one action, never Dismiss.",
+        "Covers the FAB and composer (Material: move the FAB up instead)."
+      ]
+    },
+    "good": {
+      "title": "Single bottom snackbar with one Undo action",
+      "description": "One dark snackbar rises from the bottom above the nav bar: 'Comment deleted' with a text button 'UNDO' at the right. The FAB slides up by the snackbar's height. It stays about 8 s, then collapses. A new snackbar replaces it instead of stacking. Swiping it away dismisses it.",
+      "why": [
+        "Matches Material conventions: brief, one action, bottom placement.",
+        "Reversible action → undo, not a confirmation dialog.",
+        "Doesn't obscure primary controls."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Snackbar with Undo",
+        "when": "Reversible, user-initiated actions",
+        "tradeoffs": "Light. Timed; undo must exist elsewhere for accessibility."
+      },
+      {
+        "name": "Material dialog",
+        "when": "Irreversible or needs 2+ choices",
+        "tradeoffs": "Clear. Interrupts."
+      },
+      {
+        "name": "Inline placeholder ('Comment deleted · Undo') in place",
+        "when": "Lists and threads",
+        "tradeoffs": "Persistent and contextual. Takes list space until refresh."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "forgiveness",
+      "feedback"
+    ],
+    "sources": [
+      {
+        "title": "Material Design – Snackbars & toasts",
+        "url": "https://m1.material.io/components/snackbars-toasts.html"
+      },
+      {
+        "title": "Material Components Android – Snackbar",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/Snackbar.md"
+      }
+    ]
+  },
+  {
+    "id": "feedback-toast-error-timing",
+    "category": "feedback",
+    "title": "Toast timing for errors vs success",
+    "platform": "desktop",
+    "problem": "A bulk update to 50 issues partly fails: 47 succeed, 3 are blocked by permissions. How do you report it?",
+    "bad": {
+      "title": "Auto-dismissing red toast, top-right, 3 seconds",
+      "description": "A red toast in the top-right reads 'Error: 403' and fades after 3 s, covering the avatar stack. No details. The success count is never shown. The user can't tell which 3 failed.",
+      "why": [
+        "Atlassian: 'Never use auto dismiss flags for any critical warning or error messages.'",
+        "Timed content with no other way to get it fails WCAG 2.2.1.",
+        "Error codes instead of human language (HIG)."
+      ]
+    },
+    "good": {
+      "title": "Persistent partial-result message with details",
+      "description": "Bottom-left flag, not auto-dismissing: '47 of 50 issues updated. 3 couldn't be changed: you don't have edit access in Project Atlas. [View 3 issues] [Dismiss]'. 'View 3 issues' filters the list to those rows, each with a lock icon. Successful updates alone get a plain toast 'Updated 50 issues' that dismisses after 6 s and pauses on hover. Announced via aria-live.",
+      "why": [
+        "Errors persist until handled; success can fade.",
+        "Plain-language cause plus a next step (Atlassian error guidance).",
+        "Partial success is reported honestly."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Auto-dismiss toast (success only)",
+        "when": "Confirmation of user's own successful action",
+        "tradeoffs": "Unobtrusive. Info must exist elsewhere."
+      },
+      {
+        "name": "Persistent flag/notification",
+        "when": "Errors, partial failures, warnings",
+        "tradeoffs": "Can't be missed. Needs dismiss and stack management."
+      },
+      {
+        "name": "Inline error at the item",
+        "when": "Field or row-level failures",
+        "tradeoffs": "Precise. Not visible if the item is off-screen; pair with a summary."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "feedback",
+      "error-prevention"
+    ],
+    "sources": [
+      {
+        "title": "Atlassian Design – Flag",
+        "url": "https://atlassian.design/components/flag/usage"
+      },
+      {
+        "title": "W3C – Understanding 2.2.1 Timing Adjustable",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+      },
+      {
+        "title": "Apple HIG – Alerts (no 'Error 329347')",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/alerts"
+      },
+      {
+        "title": "Customer.io – Snackbar durations (secondary)",
+        "url": "https://design.customer.io/components/snackbar"
+      }
+    ]
+  },
+  {
+    "id": "feedback-toast-vs-inbox",
+    "category": "feedback",
+    "title": "Where events from other people appear",
+    "platform": "desktop",
+    "problem": "While Ana edits, teammates assign her two issues, mention her once and comment 14 times on her doc.",
+    "bad": {
+      "title": "Every event becomes a toast",
+      "description": "Toasts slide in top-right one after another: 'Ben commented', 'Ben commented', 'Cara assigned you ENG-9'. Each disappears after 4 seconds and covers the Share button. There is no place to find them later.",
+      "why": [
+        "Interrupts the user's current task for events they didn't trigger.",
+        "Auto-dismissing toasts are the only record, which fails WCAG 2.2.1's 'available elsewhere' condition.",
+        "No batching, so 14 toasts appear for one thread."
+      ]
+    },
+    "good": {
+      "title": "Inbox with badge, grouped by object; toasts only for my actions",
+      "description": "A bell icon in the sidebar shows a badge '3' (only items needing Ana). The inbox panel has tabs 'For you' and 'All'. Rows are grouped by object: 'Launch plan — 14 new comments from Ben, Cara', 'ENG-9 assigned to you by Cara', '@mention in Q3 Roadmap'. Each row has 'Mark done' and 'Snooze'. The doc itself shows a quiet '14 new comments' pill in the margin.",
+      "why": [
+        "Notifications not caused by the user are passive and should be 'less intrusive' (NN/g).",
+        "Grouping follows NN/g's batching advice.",
+        "The persistent inbox lets users process items on their own schedule."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "In-app inbox + badge",
+        "when": "Work that needs triage (assignments, mentions)",
+        "tradeoffs": "Calm and recoverable. Easy to ignore unless push or email backs it up."
+      },
+      {
+        "name": "Contextual indicators in place",
+        "when": "Activity on the object the user is viewing",
+        "tradeoffs": "Relevant. Invisible when elsewhere."
+      },
+      {
+        "name": "Email/push digest",
+        "when": "User is away",
+        "tradeoffs": "Reaches them. Delay; must dedupe with the inbox."
+      }
+    ],
+    "principles": [
+      "modelessness",
+      "visibility-of-system-status",
+      "user-control-freedom"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Indicators, validations, notifications",
+        "url": "https://www.nngroup.com/articles/indicators-validations-notifications/"
+      },
+      {
+        "title": "NN/g – Push notifications",
+        "url": "https://www.nngroup.com/articles/push-notification/"
+      },
+      {
+        "title": "W3C – Understanding 2.2.1 Timing Adjustable",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html"
+      }
+    ]
+  },
+  {
+    "id": "feedback-tooltip-touch",
+    "category": "feedback",
+    "title": "Explaining a setting on touch devices",
+    "platform": "mobile-web",
+    "problem": "A permissions screen has 'Can create guests' with a hover tooltip explaining guest billing. What happens on a phone?",
+    "bad": {
+      "title": "Hover-only tooltip holding required info",
+      "description": "A small grey ⓘ icon shows the tooltip 'Guests are billed at $8/mo each' only on mouse hover. On a phone, tapping the icon does nothing (or briefly flashes the tooltip and toggles the switch underneath). Keyboard focus doesn't show it either.",
+      "why": [
+        "Hover doesn't exist on touch (NN/g).",
+        "Hover-only tooltips are inaccessible to keyboard users.",
+        "Task-critical info like cost doesn't belong in a tooltip."
+      ]
+    },
+    "good": {
+      "title": "Visible helper text + tappable toggletip",
+      "description": "Under the switch, visible grey text reads 'Guests are billed at $8/month each.' A 24 px ⓘ button (44 px hit area) opens a popover on tap with 'Guests can only see projects shared with them. Learn more ›' and closes on outside tap or ×. On desktop the same button opens on click or focus.",
+      "why": [
+        "Critical info is always visible.",
+        "A tap-to-open toggletip works on touch and keyboard.",
+        "Large hit area and explicit close."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Inline helper text",
+        "when": "Info needed to decide",
+        "tradeoffs": "Always visible. Uses space."
+      },
+      {
+        "name": "Toggletip / info popover (tap or click)",
+        "when": "Optional detail, links",
+        "tradeoffs": "Works everywhere. Extra tap."
+      },
+      {
+        "name": "Hover + focus tooltip",
+        "when": "Desktop labels for icon-only buttons",
+        "tradeoffs": "Compact. Absent on touch, so pair with a visible label on mobile."
+      }
+    ],
+    "principles": [
+      "recognition-over-recall",
+      "consistency-standards",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Tooltip guidelines",
+        "url": "https://www.nngroup.com/articles/tooltip-guidelines/"
+      },
+      {
+        "title": "GitHub Primer – Degraded experiences (tooltips need focusable elements)",
+        "url": "https://primer.style/product/ui-patterns/degraded-experiences/"
+      }
+    ]
+  },
+  {
+    "id": "feedback-modal-vs-nonmodal",
+    "category": "feedback",
+    "title": "Writing a reply while referencing the thread",
+    "platform": "desktop",
+    "problem": "A user composes a long status update and needs to look at the issue list and incoming comments while writing.",
+    "bad": {
+      "title": "Blocking modal composer",
+      "description": "'New update' opens a centered modal with a dark scrim over the app. The issue list behind it can't be scrolled. Clicking the scrim to peek closes the modal and discards three paragraphs with no warning.",
+      "why": [
+        "Modals block background content needed to complete the task (NN/g).",
+        "Scrim-click discards work, so there's no forgiveness.",
+        "Live collaborator updates are hidden."
+      ]
+    },
+    "good": {
+      "title": "Non-modal docked composer (Gmail-style)",
+      "description": "'New update' opens a panel docked bottom-right, 520×420, with a header 'New update · — ⤢ ×'. The app behind stays fully interactive. The user can scroll, open issues and drag links into the composer. A draft saves automatically ('Draft saved'). Minimize collapses it to a tab. × on non-empty content asks 'Discard draft?' [Keep editing] [Discard].",
+      "why": [
+        "Modelessness keeps context; NN/g cites Gmail compose as a good nonmodal dialog.",
+        "Autosaved draft plus discard confirmation protect work.",
+        "Live data stays visible."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Docked non-modal panel",
+        "when": "Long input that needs reference",
+        "tradeoffs": "Flexible. Can overlap content; allow minimize and move."
+      },
+      {
+        "name": "Side panel / inspector",
+        "when": "Editing a selected item in a list",
+        "tradeoffs": "Keeps the list visible. Narrows the main area."
+      },
+      {
+        "name": "Modal dialog",
+        "when": "Short, blocking, critical decisions",
+        "tradeoffs": "Focuses attention. Hides context; overuse leads to reflexive dismissal."
+      }
+    ],
+    "principles": [
+      "modelessness",
+      "user-control-freedom",
+      "forgiveness"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Modal & nonmodal dialogs",
+        "url": "https://www.nngroup.com/articles/modal-nonmodal-dialog/"
+      },
+      {
+        "title": "Carbon – Modal usage",
+        "url": "https://carbondesignsystem.com/components/modal/usage/"
+      },
+      {
+        "title": "NN/g – Popups",
+        "url": "https://www.nngroup.com/articles/popups/"
+      }
+    ]
+  },
+  {
+    "id": "feedback-bottom-sheet-mobile",
+    "category": "feedback",
+    "title": "Item actions menu on a phone",
+    "platform": "mobile-web",
+    "problem": "Tapping '⋯' on an issue row on a phone must offer Assign, Move, Copy link and Delete.",
+    "bad": {
+      "title": "Desktop dropdown shrunk onto mobile",
+      "description": "A 160 px desktop dropdown opens next to the ⋯ icon with 28 px rows, partly off-screen on the right. Delete is directly under Copy link. There's no close button, and the browser Back button navigates away from the page instead of closing the menu.",
+      "why": [
+        "Tiny, clipped targets make Delete easy to hit by accident.",
+        "Back doesn't dismiss the overlay (NN/g: support Back).",
+        "No visible way to exit."
+      ]
+    },
+    "good": {
+      "title": "Modal bottom sheet with large rows and Back support",
+      "description": "A sheet slides up with a grab handle, title 'ENG-142 · Fix login redirect', and 56 px rows with icons: Assign…, Move to…, Copy link. A divider separates the red 'Delete issue' row at the bottom. There's an × in the header, a scrim tap closes it, and Android Back or swipe-down closes it. On desktop, the same menu renders as an anchored dropdown.",
+      "why": [
+        "A transient, short action list is the right use of a sheet (NN/g).",
+        "Several dismissal methods, not just the handle.",
+        "The destructive action is separated and colored."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Modal bottom sheet",
+        "when": "Short action lists on phones",
+        "tradeoffs": "Large targets. Don't stack sheets or use for long flows."
+      },
+      {
+        "name": "Non-modal/expandable sheet",
+        "when": "Map/list detail where background matters",
+        "tradeoffs": "Keeps context. Becomes modal when expanded; can confuse."
+      },
+      {
+        "name": "Full-screen page",
+        "when": "Multi-step or long content",
+        "tradeoffs": "Room to work. Feels like navigation; needs a clear Back."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "user-control-freedom",
+      "error-prevention"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Bottom sheets",
+        "url": "https://www.nngroup.com/articles/bottom-sheet/"
+      },
+      {
+        "title": "NN/g – User control and freedom",
+        "url": "https://www.nngroup.com/articles/user-control-and-freedom/"
+      }
+    ]
+  },
+  {
+    "id": "feedback-long-running-job",
+    "category": "feedback",
+    "title": "Exporting a large workspace",
+    "platform": "all",
+    "problem": "Exporting 12,400 rows to CSV takes about 2 minutes. What does the user see?",
+    "bad": {
+      "title": "Full-screen spinner that locks the app",
+      "description": "Clicking 'Export' covers the app with a scrim and a spinner labelled 'Loading…' with no percentage or cancel. After 90 s users reload, which kills the export. On mobile the screen sleeps and the job is lost.",
+      "why": [
+        "Looped spinners are for about 2–10 s. Beyond that, users think it has stalled (NN/g).",
+        "No cancel 'hijacks control' of the system.",
+        "Blocks all other work for a server job."
+      ]
+    },
+    "good": {
+      "title": "Backgrounded job with determinate progress and delivery",
+      "description": "Clicking 'Export' closes the dialog and shows a job chip in the bottom-left: 'Exporting Website Relaunch · 4,210 / 12,400 rows · 34% · Cancel'. The user keeps working. When done, a toast reads 'Export ready · Download' and an inbox item 'Your export is ready (expires in 7 days)' appears. If the tab is closed, an email arrives with the link. Failure shows a persistent 'Export failed at row 8,031 · Retry'.",
+      "why": [
+        "Percent-done for waits of 10 s or more; people wait about 3× longer with a progress bar (NN/g).",
+        "Cancel keeps the user in control.",
+        "Delivery doesn't depend on keeping the tab open."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Inline determinate progress",
+        "when": "10–60 s, user waits on the result",
+        "tradeoffs": "Simple. Ties up that screen."
+      },
+      {
+        "name": "Background job tray + notify when done",
+        "when": "Over 30 s, or server-side batch",
+        "tradeoffs": "Non-blocking. Needs job persistence and an inbox."
+      },
+      {
+        "name": "Skeleton/spinner with delayed appearance",
+        "when": "1–10 s fetches",
+        "tradeoffs": "Light. Never for long or unknown durations."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "user-control-freedom",
+      "modelessness",
+      "doherty-threshold"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Progress indicators",
+        "url": "https://www.nngroup.com/articles/progress-indicators/"
+      },
+      {
+        "title": "NN/g – Response times: 3 important limits",
+        "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+      }
+    ]
+  },
+  {
+    "id": "feedback-success-state",
+    "category": "feedback",
+    "title": "Confirming that something was created",
+    "platform": "all",
+    "problem": "A user creates a new project 'Mobile v3' from a dialog. How do you confirm success and show where it is?",
+    "bad": {
+      "title": "Celebration modal that hides the result",
+      "description": "A full-screen confetti modal says 'Success!!' with a single [OK] button. Dismissing it returns to the dashboard, where the new project is somewhere in a 60-item list sorted alphabetically. Saving a setting shows the same confetti.",
+      "why": [
+        "The feedback isn't proportional to the action, and confetti for routine saves loses meaning.",
+        "An extra dismiss step adds interaction cost.",
+        "It doesn't show where the created object went."
+      ]
+    },
+    "good": {
+      "title": "Proportional feedback that lands the user on the result",
+      "description": "Clicking 'Create project' disables the button with an inline spinner ('Creating…'). Within about 1 s, the user lands on the new 'Mobile v3' page with an empty state: 'Add your first issue · Invite teammates · Import from CSV'. Routine saves elsewhere show only an inline 'Saved ✓' next to the field. Creating from a list instead shows a toast 'Project Mobile v3 created · Open'.",
+      "why": [
+        "Atlassian success guidance: offer a way to view the result.",
+        "The next-step empty state turns success into momentum.",
+        "Calm inline feedback for small actions."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Navigate to the new object",
+        "when": "Creation flows",
+        "tradeoffs": "Clear. Interrupts batch creation."
+      },
+      {
+        "name": "Toast with 'Open' link",
+        "when": "Creating while staying in a list",
+        "tradeoffs": "Keeps flow. Link is timed; item must also highlight in the list."
+      },
+      {
+        "name": "Inline state change ('Saved ✓')",
+        "when": "Field edits, toggles",
+        "tradeoffs": "Minimal. Easy to miss for bigger actions."
+      }
+    ],
+    "principles": [
+      "feedback",
+      "visibility-of-system-status",
+      "doherty-threshold"
+    ],
+    "sources": [
+      {
+        "title": "Atlassian Design – Flag (success)",
+        "url": "https://atlassian.design/components/flag/usage"
+      },
+      {
+        "title": "NN/g – Response times",
+        "url": "https://www.nngroup.com/articles/response-times-3-important-limits/"
+      }
+    ]
+  },
+  {
+    "id": "feedback-permission-denied",
+    "category": "feedback",
+    "title": "Opening a link you can't access",
+    "platform": "all",
+    "problem": "Omar opens a link to 'Q3 Roadmap' from Slack but has no access.",
+    "bad": {
+      "title": "Dead-end 403",
+      "description": "A blank page shows '403 Forbidden' or 'You don't have permission.' with no account info, no owner and no action. Omar has to guess who owns it and ask in chat. If he's signed into his personal account by mistake, nothing tells him.",
+      "why": [
+        "No path forward, which is an emergency-exit failure.",
+        "Hides which account is signed in (the common root cause).",
+        "Pushes coordination out of the product."
+      ]
+    },
+    "good": {
+      "title": "'You need access' page with request flow",
+      "description": "Centered card with a lock icon: 'You need access to \"Q3 Roadmap\"'. Below it: 'Signed in as omar@acme.com · Switch account'. A message field ('Hi Dana, need this for planning') sits next to [Request access]. After sending: 'Request sent to Dana Lee (owner). We'll email you when it's approved.' Revisiting shows 'Request pending · sent 2h ago'. Dana gets an inbox item with [Approve as Viewer ▾] [Deny].",
+      "why": [
+        "Explains who can grant access and offers a one-click action (Notion/Google pattern).",
+        "Account-switch handles the wrong-identity cause.",
+        "Pending state gives visibility of system status."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Request access page",
+        "when": "Shared links to private items",
+        "tradeoffs": "Unblocks. Reveals the item exists; omit the title if that's sensitive."
+      },
+      {
+        "name": "Inline locked control + 'Ask an admin' popover",
+        "when": "Partial permissions inside the app (billing, settings)",
+        "tradeoffs": "In context. Needs an admin list."
+      },
+      {
+        "name": "404-style 'Not found or no access' + switch account",
+        "when": "Existence itself is sensitive",
+        "tradeoffs": "Secure. Less helpful; still offer account switch."
+      }
+    ],
+    "principles": [
+      "user-control-freedom",
+      "visibility-of-system-status",
+      "recognition-over-recall"
+    ],
+    "sources": [
+      {
+        "title": "Notion Help – Request access",
+        "url": "https://www.notion.com/help/sharing-and-permissions"
+      },
+      {
+        "title": "GitHub Primer – Degraded experiences",
+        "url": "https://primer.style/product/ui-patterns/degraded-experiences/"
+      },
+      {
+        "title": "NN/g – User control and freedom",
+        "url": "https://www.nngroup.com/articles/user-control-and-freedom/"
+      }
+    ]
+  }
+]

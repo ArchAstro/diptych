@@ -1,0 +1,73 @@
+.sae-shell { display: flex; height: 100%; }
+.sae-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sae-side { width: 172px; flex: none; border-left: 1px solid var(--dk-line); background: var(--dk-bg-2); display: flex; flex-direction: column; }
+.sae-phead { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid var(--dk-line); }
+.sae-phead__crumb { display: inline-flex; align-items: center; gap: 6px; color: var(--dk-ink-2); font-size: 12px; }
+.sae-side__title { font-weight: 600; font-size: 12px; }
+.sae-save { height: 28px; }
+.sae-scroll { flex: 1; min-height: 0; overflow: auto; padding-bottom: 32px; }
+.sae-crumb { font-size: 12px; color: var(--dk-ink-3); }
+.sae-title { font-size: 19px; letter-spacing: -0.015em; }
+.sae-h { font-size: 13px; font-weight: 600; }
+.sae-label { display: inline-block; font-weight: 500; }
+.sae-input { height: 30px; max-width: 240px; }
+.sae-input--short { max-width: 80px; font-family: "Geist Mono Variable", ui-monospace, monospace; }
+.sae-table { border-collapse: collapse; width: 100%; }
+.sae-table td { height: 36px; border-top: 1px solid var(--dk-line); white-space: nowrap; }
+.sae-table tr:last-child td { border-bottom: 1px solid var(--dk-line); }
+.sae-who { display: inline-flex; align-items: center; gap: 8px; vertical-align: middle; }
+.sae-role { color: var(--dk-ink-2); }
+.sae-danger { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid rgb(217 58 43 / 0.3); border-radius: 10px; background: var(--dk-danger-2); }
+.sae-danger__h { font-weight: 600; color: var(--dk-danger); }
+.dk .sae-danger__btn { color: var(--dk-danger); flex: none; }
+.sae-feed { list-style: none; margin: 0; padding: 12px 16px; display: flex; flex-direction: column; gap: 12px; font-size: 12px; color: var(--dk-ink-2); }
+.sae-feed li { display: flex; gap: 8px; align-items: flex-start; }
+
+/* Bad: every block picks its own indent, headers disagree */
+.sae-bad .sae-main .sae-phead { height: 48px; padding: 0 20px 0 32px; }
+.sae-bad .sae-side .sae-phead { height: 52px; padding: 0 14px; }
+.sae-bad .sae-crumb { padding: 20px 0 0 36px; }
+.sae-bad .sae-title { padding: 6px 0 0 32px; }
+.sae-bad .sae-h { padding: 24px 0 10px 24px; }
+.sae-bad .sae-fields { padding-left: 40px; padding-right: 20px; display: flex; flex-direction: column; gap: 12px; }
+.sae-bad .sae-field { display: flex; flex-direction: column; gap: 6px; }
+.sae-bad .sae-table { margin: 0 32px; width: calc(100% - 64px); }
+.sae-bad .sae-table td { padding: 0 16px; }
+.sae-bad .sae-danger { margin: 24px 20px 0 32px; padding: 16px 24px; }
+.sae-bad .sae-feed { padding: 16px 12px; }
+
+/* Good: one content edge (32), one control edge (32+128), one header line (48) */
+.sae-good { --edge: 32px; --col: 128px; }
+.sae-good .sae-phead { height: 48px; padding: 0 16px 0 var(--edge); }
+.sae-good .sae-side .sae-phead { padding: 0 16px; }
+.sae-good .sae-crumb { padding: 20px var(--edge) 0; }
+.sae-good .sae-title { padding: 4px var(--edge) 0; }
+.sae-good .sae-h { padding: 32px var(--edge) 12px; }
+.sae-good .sae-fields { padding: 0 var(--edge); display: flex; flex-direction: column; gap: 12px; }
+.sae-good .sae-field { display: grid; grid-template-columns: var(--col) 1fr; align-items: center; }
+.sae-good .sae-table td { padding: 0; }
+.sae-good .sae-table td.sae-td1 { padding-left: var(--edge); width: calc(var(--edge) + var(--col)); }
+.sae-good .sae-table tr:hover td { background: var(--dk-bg-2); }
+.sae-good .sae-danger { margin: 32px 16px 0; padding: 16px 16px 16px 15px; } /* 16 bleed + 1 border + 15 = 32 */
+
+/* overlay */
+.sae-vline { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px solid; }
+.sae-vline.is-bad { border-color: rgb(220 38 38 / 0.85); }
+.sae-vline.is-ok { border-color: rgb(22 163 74 / 0.9); }
+.sae-vline span, .sae-hline span {
+  position: absolute;
+  font: 600 9.5px/1 "Geist Mono Variable", ui-monospace, monospace;
+  color: #fff;
+  padding: 2px 3px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.sae-vline span { bottom: calc(6px + var(--lvl, 0) * 14px); left: 0; transform: translateX(-50%); }
+.sae-vline.is-bad span { background: #dc2626; }
+.sae-vline.is-ok span { background: #16a34a; }
+.sae-hline { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed; }
+.sae-hline.is-bad { border-color: #dc2626; }
+.sae-hline.is-ok { border-color: #16a34a; }
+.sae-hline span { right: 4px; top: 2px; }
+.sae-hline.is-bad span { background: #dc2626; }
+.sae-hline.is-ok span { background: #16a34a; }

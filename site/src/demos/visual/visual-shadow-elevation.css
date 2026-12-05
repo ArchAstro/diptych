@@ -1,0 +1,74 @@
+.vse-root { height: 100%; position: relative; background: oklch(0.9 0.045 245); user-select: none; }
+.vse-board { height: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 14px; overflow: auto; }
+.vse-col { display: flex; flex-direction: column; min-width: 0; }
+.vse-col__head { font-size: 12px; font-weight: 600; color: oklch(0.35 0.06 245); padding: 0 4px 8px; display: flex; gap: 6px; }
+.vse-col__head span { color: oklch(0.5 0.05 245); font-weight: 500; }
+.vse-col__list { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.vse-card {
+  position: relative;
+  background: #fff;
+  border-radius: 9px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: grab;
+  touch-action: none;
+}
+.vse-card.is-dragging { z-index: 30; cursor: grabbing; }
+.vse-card__top { display: flex; align-items: center; justify-content: space-between; }
+.vse-key { font-size: 11px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.dk .vse-more { width: 22px; height: 18px; border-radius: 4px; display: grid; place-items: center; color: var(--dk-ink-3); opacity: 0; transition: opacity 120ms ease; }
+.vse-card:hover .vse-more, .dk .vse-more:focus-visible { opacity: 1; }
+.dk .vse-more:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.vse-card__title { font-size: 12.5px; font-weight: 500; line-height: 1.35; }
+.vse-card__foot { display: flex; align-items: center; justify-content: space-between; }
+.vse-label { font-size: 10.5px; padding: 1px 6px; border-radius: 999px; background: var(--dk-bg-3); color: var(--dk-ink-2); }
+.vse-menu { position: absolute; z-index: 40; width: 180px; padding: 4px; background: #fff; border-radius: 9px; }
+.dk .vse-menu__item { display: flex; align-items: center; gap: 8px; width: 100%; height: 28px; padding: 0 8px; border-radius: 5px; font-size: 12.5px; text-align: left; }
+.dk .vse-menu__item:hover { background: var(--dk-bg-3); }
+.vse-menu__sep { height: 1px; background: var(--dk-line); margin: 4px -4px; }
+
+/* ── Bad: one gloomy halo for everything, menu lit from the other side ── */
+.vse-bad .vse-card { box-shadow: 0 0 15px rgba(0, 0, 0, 0.5); }
+.vse-bad .vse-menu { box-shadow: -6px -6px 16px rgba(0, 0, 0, 0.5); }
+
+/* ── Good: layered, hue-tinted, light from above; elevation tracks state ── */
+.vse-good { --sh: 225deg 45% 30%; }
+.vse-good .vse-card {
+  box-shadow:
+    0 1px 1px hsl(var(--sh) / 0.06),
+    0 2px 2px hsl(var(--sh) / 0.06);
+}
+/* Hover adds one layer: fade a pre-rendered shadow (opacity), never animate box-shadow itself. */
+.vse-good .vse-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 4px 4px hsl(var(--sh) / 0.07);
+  opacity: 0;
+  transition: opacity 180ms var(--dk-ease);
+  pointer-events: none;
+}
+.vse-good .vse-card:hover::after { opacity: 1; }
+.vse-good .vse-card.is-dragging {
+  box-shadow:
+    0 1px 1px hsl(var(--sh) / 0.07),
+    0 2px 2px hsl(var(--sh) / 0.07),
+    0 4px 4px hsl(var(--sh) / 0.07),
+    0 8px 8px hsl(var(--sh) / 0.07),
+    0 16px 16px hsl(var(--sh) / 0.07);
+}
+.vse-good .vse-menu {
+  box-shadow:
+    0 0 0 1px hsl(var(--sh) / 0.08),
+    0 1px 1px hsl(var(--sh) / 0.08),
+    0 2px 2px hsl(var(--sh) / 0.08),
+    0 4px 4px hsl(var(--sh) / 0.08),
+    0 8px 8px hsl(var(--sh) / 0.08),
+    0 16px 16px hsl(var(--sh) / 0.08),
+    0 24px 32px hsl(var(--sh) / 0.1);
+  animation: dk-pop 150ms var(--dk-ease) both;
+  transform-origin: top left;
+}

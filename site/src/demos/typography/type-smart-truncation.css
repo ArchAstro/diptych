@@ -1,0 +1,56 @@
+.tst-root { height: 100%; display: flex; flex-direction: column; position: relative; }
+.tst-target { font-family: "Geist Mono Variable", monospace; font-size: 11px; font-weight: 500; color: var(--dk-ink); }
+.tst-result { font-weight: 600; padding: 1px 7px; border-radius: 999px; font-size: 11px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tst-result.is-ok { background: var(--dk-success-2); color: #13774a; }
+.tst-result.is-bad { background: var(--dk-danger-2); color: #b42318; }
+
+.tst-body { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; }
+.tst-head { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: var(--dk-ink-2); }
+.tst-head h3 { font-size: 15px; color: var(--dk-ink); }
+
+.tst-table { table-layout: fixed; border: 1px solid var(--dk-line); border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
+.tst-table tr:last-child td { border-bottom: 0; }
+.tst-c-file { width: 170px; }
+.tst-c-id { width: 140px; }
+.tst-table td { overflow: hidden; }
+.tst-by { display: inline-flex; align-items: center; gap: 6px; color: var(--dk-ink-2); }
+.tst-mono { font-family: "Geist Mono Variable", monospace; font-size: 12px; }
+
+/* Bad: plain end ellipsis, no reveal */
+.tst-bad tbody tr { cursor: pointer; }
+.tst-endcut { display: flex; align-items: center; gap: 6px; min-width: 0; color: var(--dk-ink); }
+.tst-endcut span, .tst-endcut.tst-mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+.tst-endcut.tst-mono { display: block; font-weight: 400; color: var(--dk-ink-2); }
+.tst-endcut svg { flex: none; color: var(--dk-ink-3); }
+
+/* Good: middle ellipsis, tooltip, copy */
+.dk .tst-file { display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; margin-left: -6px; border-radius: 6px; font-weight: 500; white-space: nowrap; max-width: calc(100% + 6px); transition: background-color 120ms ease; }
+.dk .tst-file:hover { background: var(--dk-bg-3); }
+.dk .tst-file:active { transform: scale(0.98); }
+.tst-file svg { flex: none; color: var(--dk-ink-3); }
+.tst-id { display: inline-flex; align-items: center; gap: 2px; color: var(--dk-ink-2); }
+.tst-id .tst-mono { padding: 2px 4px; margin-left: -4px; border-radius: 4px; cursor: default; }
+.tst-id .tst-mono:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.dk .tst-copy { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 5px; color: var(--dk-ink-3); opacity: 0; transition: opacity 120ms ease, background-color 120ms ease; }
+.tst-good tr:hover .tst-copy, .dk .tst-copy:focus-visible { opacity: 1; }
+.dk .tst-copy:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.dk .tst-copy:active { transform: scale(0.92); }
+
+.tst-tip {
+  position: absolute;
+  z-index: 70;
+  max-width: 300px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  background: #1b1d22;
+  color: #fff;
+  font: 500 11.5px/1.35 "Geist Mono Variable", monospace;
+  box-shadow: var(--dk-shadow);
+  pointer-events: none;
+  animation: tst-tip 140ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  word-break: break-all;
+}
+@keyframes tst-tip { from { opacity: 0; transform: translateY(-2px); } }
+.tst-c-id--bad { width: 104px; }
+.tst-table th.dk-num { text-align: right; }
+.tst-root .dk-note { top: auto; bottom: 10px; }

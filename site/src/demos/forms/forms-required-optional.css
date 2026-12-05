@@ -1,0 +1,42 @@
+.freq-root {
+  height: 100%;
+  overflow: auto;
+  background: var(--dk-bg-2);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 18px 16px;
+}
+.freq-card {
+  width: 100%;
+  max-width: 400px;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.freq-title { font-size: 16px; }
+.freq-field { display: flex; flex-direction: column; gap: 5px; }
+.freq-submit { height: 36px; margin-top: 4px; }
+
+.freq-bad-banner { font-size: 11px; color: var(--dk-ink-3); margin-top: 2px; }
+.freq-bad-err { font-size: 12px; color: var(--dk-danger); }
+
+.freq-legend { font-size: 12px; color: var(--dk-ink-2); margin-top: 2px; }
+.freq-star { color: var(--dk-danger); font-weight: 600; }
+.freq-opt { font-weight: 400; color: var(--dk-ink-2); }
+.freq-narrow { max-width: 200px; }
+.freq-err {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--dk-danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+.freq-err svg { flex: none; margin-top: 1px; }
+.freq-field.is-error { border-left: 3px solid var(--dk-danger); padding-left: 10px; margin-left: -13px; }

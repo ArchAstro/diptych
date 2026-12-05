@@ -1,0 +1,43 @@
+.tlb-root { height: 100%; display: flex; flex-direction: column; }
+.tlb-scroll { flex: 1; min-height: 0; overflow: auto; }
+.tlb-doc { padding: 22px 24px 28px; max-width: 640px; color: var(--dk-ink); }
+.tlb-doc h1 { margin: 0; }
+.tlb-meta { display: flex; align-items: center; gap: 6px; }
+.tlb-crumb, .tlb-meta { color: var(--dk-ink-3); }
+
+/* Bad: one global line-height inherited by everything */
+.tlb-bad--loose { line-height: 1.6; }
+.tlb-bad--tight { line-height: 1.1; }
+.tlb-bad .tlb-crumb { font-size: 12px; margin-bottom: 8px; }
+.dk .tlb-bad h1 { font-size: 36px; font-weight: 600; line-height: inherit; letter-spacing: 0; margin-bottom: 8px; }
+.tlb-bad .tlb-sub { font-size: 20px; color: var(--dk-ink-2); margin-bottom: 10px; }
+.tlb-bad .tlb-meta { font-size: 12px; margin-bottom: 16px; }
+.tlb-bad .tlb-body { font-size: 15px; margin-bottom: 12px; color: #2a2d33; }
+
+/* Good: leading tightens as size grows, snapped to a 4px grid */
+.tlb-good .tlb-crumb { font-size: 12px; line-height: 16px; margin-bottom: 8px; }
+.dk .tlb-good h1 { font-size: 36px; line-height: 40px; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 8px; }
+.tlb-good .tlb-sub { font-size: 20px; line-height: 28px; color: var(--dk-ink-2); text-wrap: pretty; margin-bottom: 12px; }
+.tlb-good .tlb-meta { font-size: 12px; line-height: 16px; margin-bottom: 20px; }
+.tlb-good .tlb-body { font-size: 15px; line-height: 24px; max-inline-size: 65ch; margin-bottom: 12px; color: #2a2d33; text-wrap: pretty; }
+
+/* line-box overlay: alternating bands, one per line, plus the computed size/leading */
+.tlb-doc.is-lines [data-lh] {
+  position: relative;
+  background-image: repeating-linear-gradient(to bottom, rgb(70 85 230 / 0.13) 0 1lh, rgb(70 85 230 / 0.04) 1lh 2lh);
+}
+.tlb-bad.is-lines [data-lh] { background-image: repeating-linear-gradient(to bottom, rgb(217 58 43 / 0.13) 0 1lh, rgb(217 58 43 / 0.04) 1lh 2lh); }
+.tlb-doc.is-lines [data-lh]::after {
+  content: attr(data-lh);
+  position: absolute;
+  right: 0;
+  top: 0;
+  font: 500 9.5px/14px "Geist Mono Variable", monospace;
+  letter-spacing: 0;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: #4655e6;
+  color: #fff;
+  pointer-events: none;
+}
+.tlb-bad.is-lines [data-lh]::after { background: #b42318; }

@@ -1,0 +1,114 @@
+.mdx-root { --slow: 1; --fade: 120ms; --collapse: 200ms; }
+.mdx-root .mob-stage { display: flex; flex-direction: column; background: #fff; }
+
+.mdx-top { flex: none; display: flex; align-items: baseline; justify-content: space-between; padding: 12px 16px 8px; border-bottom: 0.5px solid var(--ios-sep, var(--dk-line)); }
+.mdx-top h1 { font-size: 22px; font-weight: 700; }
+.mdx-count { font-size: 13px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+
+.mdx-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+
+.mdx-row__inner { position: relative; overflow: hidden; min-height: 0; }
+.mdx-row__fg {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 56px;
+  padding: 0 4px 0 16px;
+  background: #fff;
+  border-bottom: 0.5px solid var(--ios-sep, var(--dk-line));
+  touch-action: pan-y;
+  user-select: none;
+}
+.mdx-row__main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; }
+.mdx-row__text { min-width: 0; display: flex; flex-direction: column; }
+.mdx-row__title { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mdx-row__key { font-size: 12px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.mdx-row__err { font-size: 12px; color: var(--dk-danger); }
+.dk .mdx-row__err button { color: var(--dk-danger); font-weight: 600; text-decoration: underline; }
+.dk .mdx-del { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border-radius: 10px; color: var(--dk-ink-3); transition: transform 120ms var(--dk-ease); }
+.dk .mdx-del:active { transform: scale(0.92); background: var(--dk-bg-3); }
+
+.mdx-row__under {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: flex-end; padding-right: 22px;
+  background: var(--dk-danger); color: #fff;
+  opacity: var(--reveal, 0);
+}
+
+/* Good: two-phase exit. 1) fade + slide (transform/opacity)  2) grid-template-rows 1fr→0fr closes the gap */
+.mdx-row--good {
+  --reveal: 0;
+  display: grid;
+  grid-template-rows: 1fr;
+  /* entering: open the gap first, then fade the row in */
+  transition: grid-template-rows var(--collapse) cubic-bezier(0.2, 0, 0, 1);
+}
+.mdx-row--good .mdx-row__fg {
+  transition: opacity var(--fade) linear var(--collapse), transform var(--fade) cubic-bezier(0.23, 1, 0.32, 1) var(--collapse);
+}
+.mdx-row--good[data-phase="removing"] {
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--collapse) cubic-bezier(0.2, 0, 0, 1) var(--fade);
+  pointer-events: none;
+}
+.mdx-row--good[data-phase="removing"] .mdx-row__fg {
+  opacity: 0;
+  transform: translateX(var(--exit-x));
+  transition: opacity var(--fade) linear, transform var(--fade) cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mdx-row--good[data-phase="removing"] .mdx-row__under { opacity: 0; transition: opacity var(--fade) linear; }
+.mdx-row--good[data-phase="entering"],
+.mdx-row--good[data-phase="entering"] .mdx-row__fg { transition: none; }
+.mdx-row--good[data-phase="entering"] { grid-template-rows: 0fr; }
+.mdx-row--good[data-phase="entering"] .mdx-row__fg { opacity: 0; transform: translateX(-16px); }
+.mdx-row--good[data-error] .mdx-row__fg { background: var(--dk-danger-2); }
+
+/* reduced: fade only, the gap closes/opens in one frame */
+.is-reduced .mdx-row--good,
+.is-reduced .mdx-row--good[data-phase="removing"] { transition-duration: 0ms; }
+.is-reduced .mdx-row--good[data-phase="removing"] .mdx-row__fg,
+.is-reduced .mdx-row--good[data-phase="entering"] .mdx-row__fg { transform: none; }
+.is-reduced .mdx-row--good .mdx-row__fg { transition: opacity var(--fade) linear; }
+
+/* undo toast: enters from and leaves by the bottom edge */
+.mdx-toast {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; z-index: 40;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 14px; border-radius: 12px;
+  background: #1b1d22; color: #fff; font-size: 14px;
+  box-shadow: var(--dk-shadow-lg);
+  opacity: 0;
+  transform: translateY(calc(100% + 16px));
+  pointer-events: none;
+  transition: transform calc(160ms * var(--slow)) cubic-bezier(0.3, 0, 1, 1), opacity calc(160ms * var(--slow)) linear;
+}
+.mdx-toast.is-open {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition: transform calc(260ms * var(--slow)) cubic-bezier(0.23, 1, 0.32, 1), opacity calc(160ms * var(--slow)) linear;
+}
+.is-reduced .mdx-toast { transform: none; }
+.dk .mdx-toast button { color: #a8b1ff; font-weight: 600; min-height: 32px; padding: 0 4px; }
+
+/* Bad */
+.mdx-backdrop { animation: none; }
+.mdx-dialog { animation: none; gap: 10px; padding: 18px; }
+.mdx-dialog h3 { font-size: 17px; }
+.mdx-dialog p { font-size: 14px; }
+.mdx-dialog__btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 4px; }
+.mdx-dialog__btns .dk-btn { height: 38px; flex: 1; font-size: 14px; }
+.mdx-readout {
+  position: absolute; right: 8px; bottom: 8px; z-index: 5;
+  padding: 2px 7px; border: 1px dashed #b9bec8; border-radius: 6px;
+  font-size: 11px; color: var(--dk-ink-2); background: rgb(255 255 255 / 0.92);
+}
+
+.mdx-tap {
+  position: absolute; z-index: 60; width: 34px; height: 34px; margin: -17px 0 0 -17px;
+  border-radius: 50%; background: rgb(27 29 34 / 0.18); border: 2px solid rgb(27 29 34 / 0.6); pointer-events: none;
+  animation: mdx-tap 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes mdx-tap { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.2); opacity: 0; } }

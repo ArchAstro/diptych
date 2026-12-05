@@ -1,0 +1,14 @@
+/* Shared helpers for foundations demos (prefix .fnd-) */
+.fnd-spin {
+  display: inline-block;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: fnd-spin 700ms linear infinite;
+  flex: none;
+}
+@keyframes fnd-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .fnd-spin { animation-duration: 1400ms; }
+}
+.fnd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

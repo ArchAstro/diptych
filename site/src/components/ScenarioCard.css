@@ -1,0 +1,115 @@
+.scard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-4);
+}
+.scard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  text-decoration: none;
+  transition:
+    border-color var(--dur-fast) ease,
+    transform var(--dur-base) var(--ease-out);
+}
+.scard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-base) var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .scard:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+  .scard:hover::after {
+    opacity: 1;
+  }
+}
+.scard:active {
+  transform: scale(0.99);
+}
+@media (prefers-reduced-motion: reduce) {
+  .scard:hover,
+  .scard:active {
+    transform: none;
+  }
+}
+.scard__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.scard__platform {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.scard__live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--good-text);
+}
+.scard__live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--good);
+}
+.scard__title {
+  font-size: var(--step-1);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.scard__problem {
+  color: var(--ink-2);
+  font-size: var(--step--1);
+  line-height: 1.5;
+  flex: 1;
+}
+.scard__vs {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--line);
+}
+.scard__side {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.scard__glyph {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.scard__glyph--bad { color: var(--bad-text); }
+.scard__glyph--good { color: var(--good-text); }
+.scard__side--bad {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in oklch, var(--bad) 55%, transparent);
+  color: var(--ink-3);
+}

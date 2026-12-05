@@ -1,0 +1,65 @@
+.cvu-h { font-size: 14px; }
+.cvu-kbdhint { margin-left: auto; }
+.cvu-count { margin-left: auto; height: 18px; }
+.cvu-list { list-style: none; margin: 0; padding: 4px 0; }
+.cvu-rowwrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  transition: grid-template-rows 200ms var(--dk-ease), opacity 160ms ease, transform 200ms var(--dk-ease);
+}
+.cvu-clip { min-height: 0; overflow: hidden; }
+.cvu-rowwrap.is-leaving { grid-template-rows: 0fr; opacity: 0; transform: translateX(-12px); }
+.cvu-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  padding: 0 10px 0 16px;
+  border-bottom: 1px solid var(--dk-line);
+  transition: background-color 600ms ease;
+}
+.cvu-row:hover { background: var(--dk-bg-2); }
+.cvu-row.is-flash { background: var(--dk-accent-2); transition: none; }
+.cvu-key { width: 58px; flex: none; }
+.cvu-archive { height: 26px; padding: 0 8px; opacity: 0; color: var(--dk-ink-2); font-size: 12px; }
+.cvu-row:hover .cvu-archive,
+.cvu-archive:focus-visible { opacity: 1; }
+.cvu-empty { display: flex; align-items: center; gap: 8px; padding: 40px 16px; justify-content: center; color: var(--dk-ink-2); }
+.cvu-archnote { padding: 10px 16px 4px; }
+.cvu-baddlg { width: min(300px, 100%); }
+
+.cvu-toast {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 60;
+  max-width: calc(100% - 32px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 10px 10px 14px;
+  background: #1b1d22;
+  color: #fff;
+  border-radius: 10px;
+  box-shadow: var(--dk-shadow-lg);
+  overflow: hidden;
+  animation: cvu-toast-in 240ms var(--dk-ease) both;
+}
+@keyframes cvu-toast-in { from { opacity: 0; transform: translateY(10px); } }
+.cvu-toast__msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cvu-toast__title { color: #c9ccd4; }
+.cvu-toast__undo {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  color: #a8b1ff !important;
+  font-weight: 600;
+  transition: background-color 150ms ease, transform 140ms var(--dk-ease);
+}
+.cvu-toast__undo:hover { background: rgb(255 255 255 / 0.1); }
+.cvu-toast__undo:active { transform: scale(0.97); }
+.cvu-toast__undo kbd { font: inherit; font-size: 11px; font-weight: 500; color: #8a909b; }

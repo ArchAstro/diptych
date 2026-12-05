@@ -1,0 +1,45 @@
+.va-root { height: 100%; display: flex; flex-direction: column; position: relative; }
+.va-loading { height: 100%; display: grid; place-items: center; }
+.va-spinner { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--dk-line-2); border-top-color: var(--dk-accent); animation: va-spin 700ms linear infinite; }
+@keyframes va-spin { to { transform: rotate(360deg); } }
+
+/* console */
+.va-console { height: 100%; display: flex; flex-direction: column; background: #f4f5f8; }
+.va-console__head { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #1b1d22; color: #fff; }
+.va-console__head .dk-muted { color: #b8bcc6; }
+.va-console__body { padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.va-console__lbl { padding: 0 2px; }
+.va-cust { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #fff; border: 1px solid var(--dk-line); border-radius: 10px; }
+
+/* customer app */
+.va-framed { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; box-shadow: inset 0 0 0 3px #c0267a; }
+.va-app { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.va-app__head { height: 42px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--dk-line); }
+.va-ws { width: 20px; height: 20px; border-radius: 5px; background: oklch(0.6 0.16 263); color: #fff; font-weight: 700; font-size: 10px; display: grid; place-items: center; }
+.va-new { height: 26px; padding: 0 8px; }
+.va-new.is-ro, .va-card.is-ro { opacity: 0.55; cursor: not-allowed; }
+.va-new.is-ro:active { transform: none; }
+.va-board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; background: var(--dk-bg-2); overflow: auto; }
+.va-col { display: flex; flex-direction: column; gap: 6px; padding: 6px; border-radius: 9px; transition: background-color 150ms ease; min-width: 0; }
+.va-col.is-over { background: var(--dk-accent-2); }
+.va-col__head { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; padding: 2px 2px 4px; }
+.va-card { background: #fff; border: 1px solid var(--dk-line); border-radius: 8px; padding: 7px 9px; cursor: grab; box-shadow: 0 1px 1px rgb(16 24 40 / 0.04); transition: box-shadow 150ms ease, transform 140ms var(--dk-ease); }
+.va-card:not(.is-ro):hover { box-shadow: var(--dk-shadow); }
+.va-card:not(.is-ro):active { cursor: grabbing; transform: scale(0.98); }
+.va-card__t { font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.va-activity { flex: none; padding: 8px 12px; border-top: 1px solid var(--dk-line); display: flex; flex-direction: column; gap: 4px; min-height: 76px; }
+.va-activity__h { text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; }
+.va-act { display: flex; align-items: center; gap: 5px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: dk-pop 200ms var(--dk-ease) both; }
+.va-act--support { color: #8e1b5a; }
+.va-footer { flex: none; height: 22px; display: flex; align-items: center; padding: 0 10px; font-size: 10px; color: var(--dk-ink-3); border-top: 1px solid var(--dk-line); }
+.va-imp { font-size: 9px; color: #b3b7bf; padding: 0 3px; border-radius: 3px; background: var(--dk-bg-3) !important; }
+
+/* banner */
+.va-banner { flex: none; height: 38px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 12px; background: #c0267a; color: #fff; font-size: 12.5px; z-index: 3; }
+.va-banner__btn { height: 26px; padding: 0 10px; border-radius: 6px; border: 1px solid rgb(255 255 255 / 0.55) !important; color: #fff !important; font-weight: 500; white-space: nowrap; transition: background-color 150ms ease, transform 140ms var(--dk-ease); }
+.va-banner__btn:hover { background: rgb(255 255 255 / 0.14) !important; }
+.va-banner__btn:active { transform: scale(0.97); }
+.va-banner__btn--solid { background: #fff !important; color: #8e1b5a !important; border-color: #fff !important; }
+.va-banner__btn--solid:hover { background: #fbe7f1 !important; }
+.va-pop { position: absolute; z-index: 30; transform: translate(-50%, calc(-100% - 10px)); display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; background: #1b1d22; color: #fff; font-size: 12px; white-space: nowrap; box-shadow: var(--dk-shadow); animation: va-pop 180ms var(--dk-ease) both; pointer-events: none; }
+@keyframes va-pop { from { opacity: 0; transform: translate(-50%, calc(-100% - 4px)) scale(0.96); } }

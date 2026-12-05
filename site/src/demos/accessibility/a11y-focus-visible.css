@@ -1,0 +1,109 @@
+.fv-root { height: 100%; display: flex; flex-direction: column; outline: none; }
+.fv-stage { flex: 1; min-height: 0; position: relative; }
+.fv-app { display: flex; height: 100%; }
+.fv-side {
+  width: 132px;
+  flex: none;
+  background: var(--dk-bg-2);
+  border-right: 1px solid var(--dk-line);
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fv-scroll { flex: 1; min-width: 0; overflow: auto; position: relative; }
+.fv-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  background: rgb(255 255 255 / 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--dk-line);
+}
+.fv-content { padding: 14px 16px 24px; display: flex; flex-direction: column; gap: 12px; max-width: 460px; }
+.fv-h { font-size: 13px; }
+.fv-check { display: flex; align-items: center; gap: 8px; }
+.fv-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--dk-accent); }
+.fv-link { color: var(--dk-accent); text-decoration: none; margin-left: 6px; font-weight: 500; }
+.fv-link:hover { text-decoration: underline; }
+.fv-list { display: flex; flex-direction: column; border: 1px solid var(--dk-line); border-radius: 10px; padding: 4px; }
+.fv-issue { display: flex; gap: 10px; align-items: center; height: 32px; padding: 0 8px; border-radius: 6px; color: var(--dk-ink); text-decoration: none; min-width: 0; }
+.fv-issue:hover { background: var(--dk-bg-2); }
+
+.fv-strip {
+  flex: none;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: #15171c;
+  color: #e9ebf0;
+  font-size: 12.5px;
+  position: relative;
+  z-index: 70;
+}
+.fv-strip strong { color: #fff; font-weight: 600; }
+.fv-strip .a11y-kbd { background: #2a2e37; color: #fff; border-color: #444a56; }
+.fv-strip__count { display: inline-flex; gap: 4px; }
+.fv-strip__count i { width: 8px; height: 8px; border-radius: 50%; background: #3a3f4a; transition: background-color 150ms ease; }
+.fv-strip__count i.is-on { background: #8ea2ff; }
+.fv-strip__ask { color: #ffd9a3; }
+.fv-strip__miss strong { color: #ffb4a8; }
+
+/* ── Bad: the global reset that ships everywhere ── */
+.dk .fv-bad *:focus,
+.dk .fv-bad *:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+.dk .fv-bad .dk-input:focus { border-color: var(--dk-line-2) !important; }
+.fv-guess-veil { position: absolute; inset: 0; z-index: 5; cursor: crosshair; background: rgb(255 207 138 / 0.06); pointer-events: none; }
+.fv-bad .fv-stage:has(.fv-guess-veil) * { cursor: crosshair !important; }
+.fv-box {
+  position: absolute;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: 8px;
+  animation: dk-pop 200ms var(--dk-ease) both;
+}
+.fv-box span {
+  position: absolute;
+  left: -2px;
+  bottom: calc(100% + 4px);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #fff;
+}
+.fv-box--actual { outline: 3px solid #13774a; outline-offset: 2px; background: rgb(19 119 74 / 0.08); }
+.fv-box--actual span { background: #13774a; }
+.fv-box--guess { outline: 2px dashed #b42318; outline-offset: 2px; }
+.fv-box--guess span { background: #b42318; }
+
+/* ── Good: keyboard-only ring, 2px + 2px offset, follows each radius ── */
+.fv-good { --fv-focus: #4655e6; }
+.fv-good .fv-scroll { scroll-padding-top: 52px; }
+.dk .fv-good :focus:not(:focus-visible) { outline: none; }
+.dk .fv-good :focus-visible {
+  outline: 2px solid var(--fv-focus);
+  outline-offset: 2px;
+}
+.dk .fv-good .dk-btn:focus-visible { border-radius: 7px; }
+.dk .fv-good .dk-navitem:focus-visible,
+.dk .fv-good .fv-issue:focus-visible { border-radius: 6px; outline-offset: -2px; }
+.dk .fv-good .dk-input:focus-visible { border-radius: 7px; box-shadow: none; outline-offset: 2px; }
+.dk .fv-good .fv-check input:focus-visible { border-radius: 3px; }
+.dk .fv-good .fv-link:focus-visible { border-radius: 3px; }
+@media (forced-colors: active) {
+  .dk .fv-good :focus-visible { outline-color: Highlight; }
+}
+.fv-ring-chip { width: 16px; height: 16px; border-radius: 5px; flex: none; outline: 2px solid #8ea2ff; outline-offset: 2px; background: #2a2e37; margin: 0 4px; }
+.fv-ratio { flex: none; font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11px; color: #9fe3bf; }

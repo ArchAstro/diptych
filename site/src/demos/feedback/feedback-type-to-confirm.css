@@ -1,0 +1,28 @@
+.ttc-h { font-size: 14px; }
+.ttc-page { padding: 18px; display: flex; flex-direction: column; gap: 12px; max-width: 620px; }
+.ttc-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ttc-stats > div { border: 1px solid var(--dk-line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; }
+.ttc-stats b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.ttc-stats span { color: var(--dk-ink-2); font-size: 12px; }
+.ttc-zone { display: flex; align-items: center; gap: 12px; padding: 14px; border: 1px solid var(--dk-line); border-radius: 10px; }
+.ttc-zone:first-of-type { border-color: rgb(217 58 43 / 0.35); }
+.ttc-zone h4 { font-size: 13px; margin-bottom: 2px; }
+.ttc .ttc-redoutline { color: var(--dk-danger) !important; border-color: rgb(217 58 43 / 0.45) !important; }
+.ttc .ttc-redoutline:hover { background: var(--dk-danger-2) !important; }
+.ttc-bad { width: min(320px, 100%); }
+
+.ttc-dlg { width: min(440px, 100%); gap: 14px; }
+.ttc-dlg__head h3 { font-size: 15px; }
+.ttc-dlg__icon { width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center; background: var(--dk-danger-2); color: var(--dk-danger); flex: none; }
+.ttc-list { list-style: none; margin: 0; padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; background: var(--dk-bg-2); border-radius: 9px; font-size: 12.5px; }
+.ttc-list li { display: flex; gap: 8px; align-items: flex-start; }
+.ttc-list svg { flex: none; margin-top: 1px; color: var(--dk-ink-3); }
+.ttc-list__ok { color: var(--dk-success); }
+.ttc-list__ok svg { color: var(--dk-success); }
+.ttc-code { background: var(--dk-bg-3); padding: 1px 5px; border-radius: 4px; }
+.ttc-actions { justify-content: flex-end; }
+.ttc-actions .dk-btn:first-child { margin-right: auto; }
+
+.ttc-gone { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; padding: 24px; max-width: 440px; margin: 0 auto; }
+.ttc-gone__icon { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--dk-warn-2); color: var(--dk-warn); }
+.ttc-gone h3 { font-size: 16px; }

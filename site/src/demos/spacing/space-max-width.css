@@ -1,0 +1,56 @@
+.smw-stage { background: #fff; }
+.smw-viewport { position: absolute; left: 0; top: 0; transform-origin: 0 0; overflow: hidden; background: #fff; font-size: 14px; }
+.smw-top { height: 48px; display: flex; align-items: center; gap: 12px; border-bottom: 1px solid var(--dk-line); }
+.smw-logo { width: 24px; height: 24px; border-radius: 7px; background: var(--dk-accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.smw-crumbs { color: var(--dk-ink-2); }
+.smw-crumbs i { font-style: normal; color: var(--dk-ink-3); margin: 0 4px; }
+.smw-top__sp { flex: 1; }
+.smw-key { font: 500 13px/1 "Geist Mono Variable", ui-monospace, monospace; color: var(--dk-ink-3); }
+.smw-h1 { font-size: 24px; letter-spacing: -0.02em; margin-top: 8px; }
+.smw-prose { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.6; }
+.smw-comments { margin-top: 32px; border-top: 1px solid var(--dk-line); padding-top: 24px; }
+.smw-comment { display: flex; gap: 12px; font-size: 15px; line-height: 1.6; }
+.smw-c-who { font-weight: 600; font-size: 14px; }
+.smw-c-who span { font-weight: 400; color: var(--dk-ink-3); margin-left: 6px; }
+.smw-form { margin-top: 32px; }
+.smw-h2 { font-size: 15px; }
+.smw-fields { display: flex; flex-direction: column; gap: 16px; margin-top: 16px; }
+.smw-field { display: flex; flex-direction: column; gap: 6px; }
+.smw-field span { font-weight: 500; }
+.smw-field input { height: 36px; font-size: 14px; }
+.smw-form__foot { display: flex; align-items: center; margin-top: 20px; }
+.smw-help { color: var(--dk-ink-2); }
+.smw-table { margin-top: 40px; font-size: 14px; }
+.smw-side { display: flex; flex-direction: column; gap: 4px; border-left: 1px solid var(--dk-line); padding-left: 24px; }
+.smw-prop { display: grid; grid-template-columns: 96px 1fr; align-items: center; height: 36px; }
+.smw-prop > span:first-child { color: var(--dk-ink-2); }
+.smw-prop > span:last-child { display: inline-flex; align-items: center; gap: 8px; }
+
+/* Bad: everything stretches to the viewport */
+.smw-bad .smw-top { padding: 0 8px; }
+.smw-bad .smw-page { padding: 24px 8px; }
+.smw-bad .smw-form__foot { justify-content: space-between; }
+
+/* Good: 32px gutters, capped measure, sized inputs; only the table goes wide */
+.smw-good .smw-top { padding: 0 32px; }
+.smw-good .smw-page { padding: 32px; }
+.smw-good .smw-split.has-side { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; }
+.smw-good .smw-main > * { max-inline-size: 68ch; }
+/* 68ch is measured in "0" widths; Geist's average glyph is narrower, so 68ch ≈ 93 characters.
+   Cap prose by em so the real line length lands at ~70 characters. */
+.smw-good .smw-prose, .smw-good .smw-comments { max-inline-size: 34em; }
+.smw-good .smw-prose, .smw-good .smw-comments { font-size: 15px; }
+.smw-good .smw-form { max-inline-size: 560px; }
+.smw-good .smw-field--email input { width: 32ch; }
+.smw-good .smw-field--zip input { width: 10ch; }
+.smw-good .smw-form__foot { gap: 12px; }
+
+/* overlay */
+.smw-wbox { position: absolute; outline: 1px dashed; }
+.smw-wbox span { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); font: 600 9.5px/1 "Geist Mono Variable", ui-monospace, monospace; padding: 2px 4px; border-radius: 3px; color: #fff; white-space: nowrap; }
+.smw-wbox--text { outline-color: #db2777; background: rgb(219 39 119 / 0.06); }
+.smw-wbox--text span { background: #db2777; }
+.smw-wbox--form { outline-color: #7c3aed; background: rgb(124 58 237 / 0.06); }
+.smw-wbox--form span { background: #7c3aed; }
+.smw-wbox--table { outline-color: #2563eb; background: rgb(37 99 235 / 0.05); }
+.smw-wbox--table span { background: #2563eb; }

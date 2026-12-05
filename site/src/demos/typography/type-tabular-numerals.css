@@ -1,0 +1,29 @@
+.ttn-root { height: 100%; display: flex; flex-direction: column; }
+.ttn-body { flex: 1; min-height: 0; overflow: auto; padding: 14px 16px; }
+.ttn-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ttn-head h3 { font-size: 15px; }
+.ttn-live { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 500; color: var(--dk-success); background: var(--dk-success-2); padding: 1px 7px 1px 6px; border-radius: 999px; }
+.ttn-live__dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: ttn-pulse 1.6s ease-in-out infinite; }
+@keyframes ttn-pulse { 50% { opacity: 0.35; } }
+.ttn-table { border: 1px solid var(--dk-line); border-radius: 10px; border-collapse: separate; border-spacing: 0; overflow: hidden; font-size: 14px; }
+.ttn-table tr:last-child td { border-bottom: 0; }
+.ttn-svc { font-weight: 500; font-size: 13px; }
+.dk .ttn-trend { display: inline-block; vertical-align: -1px; margin-left: 3px; }
+
+/* Bad: proportional figures, left aligned, raw decimals */
+.ttn-bad td { font-variant-numeric: proportional-nums; height: 44px; }
+.ttn-bad .ttn-trend { color: var(--dk-ink-3); }
+
+/* Good: tabular, right aligned, fixed decimals, soft flash */
+.ttn-good td { height: 44px; }
+.ttn-good th.ttn-r { text-align: right; }
+.ttn-good td.ttn-r { text-align: right; font-variant-numeric: tabular-nums; padding-left: 14px; }
+.ttn-region { font-size: 11.5px; color: var(--dk-ink-3); line-height: 1.2; }
+.ttn-unit { color: var(--dk-ink-3); margin-left: 2px; font-size: 12px; }
+.ttn-good .ttn-trend.is-up { color: var(--dk-success); }
+.ttn-good .ttn-trend.is-down { color: var(--dk-ink-3); }
+.ttn-flash { border-radius: 4px; padding: 1px 3px; margin: 0 -3px; animation: ttn-flash 600ms ease-out; }
+@keyframes ttn-flash { from { background-color: rgb(70 85 230 / 0.16); } to { background-color: rgb(70 85 230 / 0); } }
+@media (prefers-reduced-motion: reduce) { .ttn-flash { animation: none; } }
+.ttn-good { table-layout: fixed; }
+.ttn-col { width: 22%; }

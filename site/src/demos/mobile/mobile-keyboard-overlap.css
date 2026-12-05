@@ -1,0 +1,78 @@
+.ko-page { position: relative; background: #fff; font-size: 15px; overflow: hidden; }
+.ko-doc { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.ko-head {
+  flex: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2px;
+  border-bottom: 0.5px solid rgb(60 60 67 / 0.18);
+  background: rgb(255 255 255 / 0.96);
+}
+.ko-head b { font-size: 16px; }
+.dk .ko-icon { width: 44px; height: 44px; display: grid; place-items: center; color: #007aff; }
+.ko-list { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.ko-task { padding: 14px 16px 12px; border-bottom: 0.5px solid rgb(60 60 67 / 0.12); }
+.ko-task h2 { font-size: 19px; line-height: 1.25; font-weight: 700; }
+.ko-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; font-size: 13px; color: #3a3a3c; }
+.ko-meta span { display: inline-flex; align-items: center; gap: 5px; }
+.ko-pill { padding: 1px 8px; border-radius: 10px; background: #fdeeec; color: #d93a2b; font-weight: 500; }
+.ko-sub { font-size: 13px; color: #8e8e93; font-weight: 600; padding: 14px 16px 4px; text-transform: uppercase; letter-spacing: 0.03em; }
+.ko-c { display: flex; gap: 10px; padding: 8px 16px; }
+.ko-c__m { font-size: 13px; }
+.ko-c__m span { color: #8e8e93; font-size: 12px; }
+.ko-c p { font-size: 14.5px; line-height: 1.38; color: #1c1c1e; }
+
+.ko-composer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 12px;
+  background: rgb(249 249 249 / 0.97);
+  border-top: 0.5px solid rgb(60 60 67 / 0.2);
+  z-index: 20;
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Bad: position:fixed; bottom:0 snaps around with no regard for the keyboard */
+.ko-composer--bad { transition: none; }
+.ko-composer--bad.is-float { box-shadow: 0 6px 20px rgb(0 0 0 / 0.18); }
+.ko-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 8px 14px;
+  border-radius: 19px;
+  border: 1px solid #d1d1d6;
+  font-size: 16px;
+  line-height: 20px;
+  resize: none;
+  outline: none;
+  background: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ko-input:focus { border-color: #007aff; }
+.dk .ko-send {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #007aff;
+  flex: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 150ms ease;
+}
+.dk .ko-send:disabled { opacity: 0.35; cursor: default; }
+.dk .ko-send:not(:disabled):active { transform: scale(0.92); }
+.ko-note .dk-note { top: 56px; left: 10px; right: 10px; max-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ko-composer { transition: none; }
+}

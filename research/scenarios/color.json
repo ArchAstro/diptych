@@ -1,0 +1,647 @@
+[
+  {
+    "id": "color-hsl-vs-oklch-scale",
+    "category": "color",
+    "title": "Building a multi-hue button palette: HSL vs OKLCH",
+    "platform": "all",
+    "problem": "A project tool needs nine colored 'project color' buttons with white labels (red, orange, yellow, green, teal, blue, indigo, purple, pink). How do you generate the fills so every label is readable?",
+    "bad": {
+      "title": "Same HSL lightness for every hue",
+      "description": "Nine solid buttons labelled 'Open project' in white 14px/500 text. Fills are hsl(H 70% 50%): #d92626, #d98026, #d9ca26, #26d944, #26d9ca, #2662d9, #3526d9, #9d26d9, #d92680. Each button shows a contrast chip: 4.93, 2.97, 1.69, 1.89, 1.77, 5.48, 8.64, 5.66, 4.63. A toggle 'Show in grayscale' reveals wildly different gray values, so yellow, green, and teal look nearly white.",
+      "why": [
+        "HSL lightness ignores how bright each hue looks. At 'l:50%' OKLCH L ranges from 0.44 to 0.83.",
+        "White-text contrast spans 1.69–8.64:1, so four of the nine buttons fail WCAG AA.",
+        "Visual weight is uneven: indigo looks heavy and yellow looks washed out, even though they're meant to be peers."
+      ]
+    },
+    "good": {
+      "title": "Fixed OKLCH L, hue-specific chroma",
+      "description": "The same nine buttons with fills oklch(0.55 C H), with chroma clamped into the sRGB gamut: #b94642, #ac5701, #867003, #278733, #058379, #2971c6, #5a66c7, #8656b7, #af467e. Contrast chips read 4.57–5.25 and all pass. The grayscale toggle shows nine nearly identical grays. A slider moves the shared L from 0.45 to 0.75 and every chip updates together, flipping to black text above about L 0.68.",
+      "why": [
+        "Equal OKLCH L gives about equal perceived lightness and contrast across hues.",
+        "Contrast becomes a single knob (L) rather than nine hand-tuned exceptions.",
+        "Chroma clamping keeps colors inside the sRGB gamut without shifting hue."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Fixed-L OKLCH scale generator",
+        "when": "Custom design systems that need many matched hues",
+        "tradeoffs": "Predictable contrast. Yellows go olive at mid L and need hand-tuning or dark text."
+      },
+      {
+        "name": "Contrast-targeted generation (Adobe Leonardo)",
+        "when": "You must guarantee specific ratios against several backgrounds or modes",
+        "tradeoffs": "Hits exact ratios. Less direct control over the look of each swatch."
+      },
+      {
+        "name": "Off-the-shelf tuned scales (Radix, Tailwind v4 OKLCH)",
+        "when": "Teams without a color specialist",
+        "tradeoffs": "Proven and fast. Sky, mint, lime, yellow, and amber need dark text, and brand fit is limited."
+      }
+    ],
+    "principles": [
+      "perceptual-lightness",
+      "contrast-by-step-distance",
+      "consistency-standards",
+      "aesthetic-usability"
+    ],
+    "sources": [
+      {
+        "title": "Evil Martians – OKLCH in CSS",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      },
+      {
+        "title": "Stripe – Designing accessible color systems",
+        "url": "https://stripe.com/blog/accessible-color-systems"
+      },
+      {
+        "title": "Björn Ottosson – Oklab",
+        "url": "https://bottosson.github.io/posts/oklab/"
+      },
+      {
+        "title": "Radix – Composing a palette",
+        "url": "https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette"
+      }
+    ]
+  },
+  {
+    "id": "color-tinted-neutrals",
+    "category": "color",
+    "title": "Neutrals for an app shell: pure gray vs tinted",
+    "platform": "desktop",
+    "problem": "An issue-tracker shell has a sidebar, toolbar, table, borders, and muted text around a blue accent (oklch(0.56 0.17 255) #1a73d5). Which grays do you use?",
+    "bad": {
+      "title": "Pure #808080-family grays",
+      "description": "Page #fafafa, sidebar #f2f2f2, borders #e4e4e4, muted text #717171, and primary text #181818, all with chroma 0. The blue 'New issue' button and blue selected row sit on these dead grays. A side-by-side toggle compares the warm and cool variants.",
+      "why": [
+        "Next to a saturated accent, zero-chroma grays look dirty or slightly complementary (simultaneous contrast).",
+        "The shell and the accent feel like two unrelated systems.",
+        "Nothing is technically wrong, but the result reads as 'unstyled default'."
+      ]
+    },
+    "good": {
+      "title": "Neutrals tinted toward the accent hue",
+      "description": "The same layout using cool neutrals at OKLCH H 255 and C about 0.012: page #f7fafe, sidebar #edf2fa, borders #dfe5ed, muted text #6d7279, and text #15191e. A 'Tint' segmented control switches among None, Cool (H 255), and Warm (H 70: #fff9f3, #f6f1eb, #e9e4de, #75716b, #1b1813) so you can compare. Contrast values are unchanged between versions.",
+      "why": [
+        "The neutrals share the accent's hue family, so the UI reads as one palette.",
+        "The chroma is small enough that grays still read as neutral, so status colors keep their meaning.",
+        "Lightness is identical, so accessibility doesn't change, only the feel."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Accent-matched gray family (Radix slate/sage/mauve/sand/olive)",
+        "when": "Single-brand apps with a clear accent hue",
+        "tradeoffs": "Cohesive. Saturated grays can clash with colorful badges, especially in dark mode."
+      },
+      {
+        "name": "Pure neutral (Radix gray, Tailwind neutral/zinc)",
+        "when": "Multi-tenant or highly colorful content such as charts and labels",
+        "tradeoffs": "Never clashes. Can feel sterile."
+      },
+      {
+        "name": "Parametric tint (neutral H = brand H, C 0.005–0.015)",
+        "when": "Themeable products",
+        "tradeoffs": "Follows any brand automatically. Needs a C ceiling so it doesn't turn into a color."
+      }
+    ],
+    "principles": [
+      "tinted-neutrals",
+      "color-is-relative",
+      "aesthetic-usability",
+      "gestalt-similarity"
+    ],
+    "sources": [
+      {
+        "title": "Radix – Composing a palette",
+        "url": "https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette"
+      },
+      {
+        "title": "Refactoring UI – Building your color palette",
+        "url": "https://www.refactoringui.com/previews/building-your-color-palette"
+      },
+      {
+        "title": "Tailwind CSS – Colors",
+        "url": "https://tailwindcss.com/docs/colors"
+      }
+    ]
+  },
+  {
+    "id": "color-accent-restraint",
+    "category": "color",
+    "title": "Accent restraint on a busy project dashboard",
+    "platform": "desktop",
+    "problem": "A project dashboard has a 'New task' primary action, filters, nav icons, links, tags, and a chart. How much of the brand violet (oklch(0.52 0.18 295)) should appear?",
+    "bad": {
+      "title": "Brand violet everywhere",
+      "description": "Violet appears on the 'New task' solid button, plus solid violet 'Export', 'Filter', and 'Share' buttons, violet nav icons, violet H2 headings, violet tag pills, violet links, and a violet chart line. A counter in the corner reads 'Accent pixels: 31%'.",
+      "why": [
+        "Isolation is lost: nothing stands out when everything is accented (von Restorff).",
+        "Headings and links share a color, so users can't tell which text is clickable.",
+        "Users can't find the main action at a glance, and the brand feels loud rather than confident."
+      ]
+    },
+    "good": {
+      "title": "One accent, neutral rest",
+      "description": "Only 'New task' is a solid violet button. Export, Filter, and Share are neutral ghost buttons (gray-11 text, gray-7 border). Nav icons are gray-11, and the active nav item uses a violet-3 background, violet-12 text, and a 2px violet-9 left bar. Headings are gray-12, links are violet-11 underlined on hover, tags are neutral gray pills, and the chart uses the categorical palette. The counter reads 'Accent pixels: 6%'. A toggle switches between the two versions.",
+      "why": [
+        "A single isolated accent creates a focal point for the primary action.",
+        "Accent text is reserved for interactive elements, so color itself signals 'clickable'.",
+        "Neutral tags and charts stop competing with the action layer."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "One solid accent per region plus ghost secondary buttons",
+        "when": "Most product screens",
+        "tradeoffs": "Clear hierarchy. Secondary actions are less discoverable."
+      },
+      {
+        "name": "Accent only for selection and links; primary uses neutral-12 solid",
+        "when": "Monochrome or tool-like UIs (Linear, Vercel)",
+        "tradeoffs": "Very calm. The brand has a weaker presence."
+      },
+      {
+        "name": "Meaningless decorative palette (Atlassian accent.*) at subtle emphasis",
+        "when": "Tags, categories, or user content that needs variety",
+        "tradeoffs": "Gives variety without diluting the accent. Needs a clear rule that it never means status."
+      }
+    ],
+    "principles": [
+      "accent-scarcity",
+      "von-restorff",
+      "gestalt-focal-point",
+      "one-meaning-per-hue",
+      "minimalist-design"
+    ],
+    "sources": [
+      {
+        "title": "Linear – How we redesigned the Linear UI",
+        "url": "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      },
+      {
+        "title": "Atlassian Design – Color",
+        "url": "https://atlassian.design/foundations/color"
+      },
+      {
+        "title": "60-30-10 rule critique",
+        "url": "https://bootcamp.uxdesign.cc/problems-with-the-60-30-10-rule-25206d02bbfd"
+      }
+    ]
+  },
+  {
+    "id": "color-label-auto-contrast",
+    "category": "color",
+    "title": "User-picked label colors with readable text",
+    "platform": "all",
+    "problem": "Users create issue labels and pick any color with a hex picker. How do you render the label text so it's always readable, in light and dark mode?",
+    "bad": {
+      "title": "Fixed white text on any user color",
+      "description": "Eight labels with white 12px/500 text on user hexes: 'bug' #d73a4a (4.57), 'good first issue' #7057ff (4.67), 'help wanted' #0e8a16 (4.50), 'docs' #fbca04 (1.55), 'question' #d876e3 (2.76), 'triage' #a2eeef (1.31), 'wontfix' #e4e669 (1.33), and 'infra' #2b8786 (4.27). The light labels are unreadable. A variant shows the naive 'lightness switch' producing gray text #929292 on #2b8786.",
+      "why": [
+        "Four of the eight labels fail badly. Yellow and cyan with white text are illegible.",
+        "A crude RGB-sum threshold produces gray text near midtones, which fails both ways.",
+        "Light labels such as #a2eeef also vanish against a white page because they have no border."
+      ]
+    },
+    "good": {
+      "title": "Keep the user's hue, normalize lightness and chroma",
+      "description": "Each label stores the hue only. It renders with background oklch(0.92 0.05 H) and text oklch(0.42 0.12 H), for example bug bg #fedbd7 with text #822b2a (7.0:1), docs bg #f4e3bf with text #624800 (6.8:1), and infra bg #c0f0e9 with text #005a52 (6.5:1). In dark mode the bg is the hue at alpha 0.18 and the text is oklch(0.82 0.10 H). A mode toggle switches to 'Solid fill' with auto text via OKLCH L threshold 0.623, and #2b8786 is then flagged with a warning to adjust. The picker shows a live preview chip at real size with a pass/fail badge.",
+      "why": [
+        "Every label lands at about 6.5–7:1 regardless of the color picked, so contrast is constant by construction.",
+        "Users still recognize 'their' color because hue is what people remember.",
+        "Dark mode works without per-label tuning, and midtone failures can't occur."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Normalized tint (hue in, fixed L/C out)",
+        "when": "Labels, tags, and categories where the exact hex doesn't matter",
+        "tradeoffs": "Always accessible. The exact brand hex isn't honored."
+      },
+      {
+        "name": "Solid user fill + auto black/white text (OKLCH L threshold, contrast-color())",
+        "when": "Users expect the exact hex (GitHub style)",
+        "tradeoffs": "Faithful to the picked color. Midtones (#0e8a16, #2b8786) sit near 4.5:1 with either text color."
+      },
+      {
+        "name": "Curated swatch set (12–16 pre-validated pairs) + optional custom",
+        "when": "Most SaaS apps",
+        "tradeoffs": "Simple and consistent. Custom colors still need one of the two approaches above."
+      }
+    ],
+    "principles": [
+      "constrained-user-color",
+      "perceptual-lightness",
+      "smart-defaults",
+      "error-prevention"
+    ],
+    "sources": [
+      {
+        "title": "Firsching – Why some GitHub labels are illegible",
+        "url": "https://firsching.ch/github_labels"
+      },
+      {
+        "title": "Lea Verou – Emulating contrast-color()",
+        "url": "https://lea.verou.me/blog/2024/contrast-color/"
+      },
+      {
+        "title": "Evil Martians – OKLCH in CSS",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      },
+      {
+        "title": "GitHub community – colorblind modes don't adjust label colors",
+        "url": "https://github.com/orgs/community/discussions/65557"
+      }
+    ]
+  },
+  {
+    "id": "color-tenant-brand-theming",
+    "category": "color",
+    "title": "Applying a customer's brand color in a white-label app",
+    "platform": "all",
+    "problem": "Each tenant uploads a brand color that themes their workspace. Tenant Sunbeam picks #ffd400 (yellow). How do you apply it without breaking buttons, links, and focus?",
+    "bad": {
+      "title": "Brand hex piped straight into --accent",
+      "description": "The 'Create invoice' button is #ffd400 with white text (1.43:1). Links are #ffd400 on white (unreadable). The focus ring is #ffd400 (invisible), the selected row is a yellow tint indistinguishable from the warning banner, and the dark-mode accent is unchanged. A dropdown switches tenants: neon green #00e676 (1.67), orange #ff6f00 (2.79), sky #00b2ff (2.38), and red #ff0000, which collides with the 'Delete' danger button.",
+      "why": [
+        "Most bright brand colors fail white-text contrast badly (1.4–2.8:1).",
+        "Tenant color leaks into focus and selection, so keyboard users lose their place.",
+        "A brand red or yellow collides with the danger and warning semantics."
+      ]
+    },
+    "good": {
+      "title": "Keep the brand hue, derive role lightness, validate at save",
+      "description": "The raw #ffd400 appears only as a 4px top bar and the logo tile. The button uses the derived accent oklch(0.52 0.107 94) #7d6700 with white text (5.51:1). Links use accent-11 and the selected row uses accent-3 plus a left bar. Focus stays the system blue two-tone ring. The theme settings page shows the input swatch, the derived light and dark swatches, and pass/fail chips for button, link, focus, and badge. Picking #ff0000 shows a note: 'Close to our error color, so we'll use it for headers and charts only.' The tenant dropdown cycles all brands, and every one passes.",
+      "why": [
+        "Hue carries brand recognition, and fixed L per role guarantees contrast.",
+        "Focus, status, and neutral tokens are not tenant-controllable, so meaning and accessibility hold.",
+        "Validation and preview at save time prevent broken themes from ever shipping."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Hue-preserving role derivation (fixed L per role, clamped C)",
+        "when": "White-label SaaS where tenants give one color",
+        "tradeoffs": "Robust. Brand teams may say the button 'isn't our yellow'."
+      },
+      {
+        "name": "Seed-based scheme (Material HCT SchemeFidelity / SchemeContent)",
+        "when": "Teams on Material, or wanting full tonal palettes from one seed",
+        "tradeoffs": "Complete role set with accessible on-colors. Ties you to the MCU library."
+      },
+      {
+        "name": "Tenant picks from curated themes + raw brand in logo zone only",
+        "when": "Enterprise with strict accessibility, few tenants care",
+        "tradeoffs": "Zero risk. Low brand expression."
+      }
+    ],
+    "principles": [
+      "constrained-user-color",
+      "one-meaning-per-hue",
+      "error-prevention",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "Material Color Utilities – schemes",
+        "url": "https://www.github.com/material-foundation/material-color-utilities/blob/main/make_schemes.md"
+      },
+      {
+        "title": "Adobe Leonardo",
+        "url": "https://leonardocolor.io/"
+      },
+      {
+        "title": "Linear – How we redesigned the Linear UI",
+        "url": "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      },
+      {
+        "title": "Brad Frost – The many faces of themeable design systems",
+        "url": "https://bradfrost.com/blog/post/the-many-faces-of-themeable-design-systems/"
+      }
+    ]
+  },
+  {
+    "id": "color-status-colorblind",
+    "category": "color",
+    "title": "Deployment status that works for color-blind users",
+    "platform": "all",
+    "problem": "A deployments table shows status per row: Failed, Building, Queued, Ready, Canceled. How do you encode status so the roughly 8% of men with red-green CVD can read it?",
+    "bad": {
+      "title": "Hue-only dots",
+      "description": "Each row starts with an 8px dot: red #ef4444 (Failed), amber #f59e0b (Building), gray #9ca3af (Queued), green #22c55e (Ready), and a lighter red #f87171 (Canceled), with no text. A 'Simulate' segmented control (Normal, Deuteranopia, Protanopia, Grayscale) shows Failed and Ready becoming near-identical olive dots.",
+      "why": [
+        "Red and green differ mainly in hue at similar lightness, and deutan/protan users lose that axis.",
+        "The dots are below 3:1 against white (green #22c55e is 2.28:1), so they are hard to see for everyone.",
+        "There is no text or shape, so screen readers and grayscale prints get nothing."
+      ]
+    },
+    "good": {
+      "title": "Hue + lightness + icon shape + word",
+      "description": "Each row has a pill with an icon and a word: ✕ in a circle with 'Failed' (red-11 text on red-3, about L 0.50), a spinning ◐ with 'Building' (amber-11 on amber-3, about L 0.48), ◷ with 'Queued' (gray-11 on gray-3), ✓ in a circle with 'Ready' (green-11 on green-3, about L 0.45), and ⊘ with 'Canceled' (gray). The simulate control shows every pill still distinguishable by shape and text. An option swaps Ready and Failed to blue and orange.",
+      "why": [
+        "Shape and text carry the meaning, so color only reinforces it (WCAG 1.4.1).",
+        "Status hues are also separated in lightness, so they stay distinct in grayscale.",
+        "Text pills meet 4.5:1, and the icons meet the 3:1 non-text minimum."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Icon + word pill (tinted bg)",
+        "when": "Tables and lists with room for a word",
+        "tradeoffs": "Most robust. Takes width on mobile."
+      },
+      {
+        "name": "Distinct icon shapes only + accessible name / tooltip",
+        "when": "Dense grids and narrow columns",
+        "tradeoffs": "Compact. Relies on users learning the shapes, and tooltips don't work on touch."
+      },
+      {
+        "name": "CVD theme (blue/orange swap) as user setting",
+        "when": "Diffs, up/down metrics, finance",
+        "tradeoffs": "Helps red-green CVD users. GitHub users reported new collisions, so it doesn't replace shape and text."
+      }
+    ],
+    "principles": [
+      "color-not-sole-cue",
+      "lightness-separates-status",
+      "universal-usability",
+      "recognition-over-recall"
+    ],
+    "sources": [
+      {
+        "title": "Wikipedia – Color blindness (epidemiology)",
+        "url": "https://en.wikipedia.org/wiki/Color_blindness"
+      },
+      {
+        "title": "Okabe & Ito – Color Universal Design",
+        "url": "https://jfly.uni-koeln.de/color/"
+      },
+      {
+        "title": "GitHub changelog – Protanopia & deuteranopia themes",
+        "url": "https://github.blog/changelog/2022-04-19-protanopia-deuteranopia-colorblind-themes-beta/"
+      },
+      {
+        "title": "IBM Carbon – Data viz alert palette",
+        "url": "https://carbondesignsystem.com/data-visualization/color-palettes/"
+      }
+    ]
+  },
+  {
+    "id": "color-disabled-state",
+    "category": "color",
+    "title": "Disabled buttons that are visible but clearly inactive",
+    "platform": "all",
+    "problem": "On a team settings page, 'Invite member' is unavailable to non-admins. How should the disabled button look next to an enabled 'Save' button?",
+    "bad": {
+      "title": "Too faint, or too similar",
+      "description": "Variant A (too faint): the label is #d1d5db on white (1.47:1) with a #f3f4f6 fill (1.10:1 against the page), so it is nearly invisible. Variant B (too similar): the button keeps the accent fill #1a73d5 at 85% opacity with white text, so it looks enabled, and clicking does nothing. A toggle flips between A and B, and neither explains why it's disabled.",
+      "why": [
+        "At 1.5:1 users don't see the action exists, and they assume the feature is missing.",
+        "Keeping the accent hue makes 'disabled' indistinguishable from 'enabled', so users click and get no feedback.",
+        "A native disabled button can't take focus, so keyboard and screen-reader users never learn the reason."
+      ]
+    },
+    "good": {
+      "title": "Gray, flat, readable, explained",
+      "description": "The disabled 'Invite member' has text #8b8f96 on fill #eceef1 (2.79:1, about APCA Lc 30+), with no accent hue, no shadow, and a not-allowed cursor. It uses aria-disabled='true' so it stays focusable, and focus or hover shows a tooltip: 'Only admins can invite. Ask Dana (Owner).' Next to it, 'Save' uses the accent #1a73d5 at 4.71:1. A slider compares disabled text contrast from 1.2 to 4.8:1 with a 'sweet spot' band around 2.5–3:1.",
+      "why": [
+        "Readable but clearly subdued: users see the action and know it's unavailable.",
+        "Dropping the hue and elevation distinguishes it from enabled by more than lightness.",
+        "An explanation turns a dead end into a next step."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Solid gray disabled tokens (Carbon/Primer)",
+        "when": "Default for buttons and inputs",
+        "tradeoffs": "Predictable across backgrounds. One more token set to maintain."
+      },
+      {
+        "name": "Opacity-based disabled (Material 38% content / 12% container)",
+        "when": "Simple systems on plain surfaces",
+        "tradeoffs": "Easy. Turns muddy on colored or image backgrounds."
+      },
+      {
+        "name": "Keep enabled, validate on click with an inline reason",
+        "when": "Permission or precondition gating",
+        "tradeoffs": "Most discoverable. Users may try something they can't do."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "states-as-lightness-steps",
+      "help-documentation",
+      "signifier"
+    ],
+    "sources": [
+      {
+        "title": "IBM Carbon – Color (disabled, interaction states)",
+        "url": "https://carbondesignsystem.com/elements/color/overview/"
+      },
+      {
+        "title": "APCA – Why APCA (Lc 30 for disabled)",
+        "url": "https://git.apcacontrast.com/documentation/WhyAPCA"
+      },
+      {
+        "title": "W3C – Understanding 1.4.3 Contrast (incidental/inactive exemption)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+      }
+    ]
+  },
+  {
+    "id": "color-dataviz-categorical",
+    "category": "color",
+    "title": "Coloring a multi-series chart",
+    "platform": "desktop",
+    "problem": "A usage chart shows requests per team for 6 teams, plus a latency heatmap by hour. Which palettes?",
+    "bad": {
+      "title": "Rainbow for everything",
+      "description": "The 6 lines use HSL rainbow hues (#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff) with a separate legend box. Yellow and cyan lines are about 1.1–1.3:1 against white. The heatmap uses a jet colormap (blue→cyan→green→yellow→red) with bright yellow bands in the middle. A CVD simulator toggle shows the red and green lines merging.",
+      "why": [
+        "Lightness isn't monotonic, so jet creates false boundaries where the data has none (Borland & Taylor).",
+        "Light rainbow hues fail 3:1 against the background, and red and green merge for CVD users.",
+        "A separate legend forces back-and-forth lookups."
+      ]
+    },
+    "good": {
+      "title": "Categorical in fixed order, sequential by lightness",
+      "description": "The lines use Okabe-Ito colors in order (#0072B2, #E69F00, #009E73, #CC79A7, #D55E00, #56B4E9), each 2px with a distinct marker (●▲■◆▼✚) and a direct label at the line end. Hovering a team dims the others to 20%. The heatmap uses a single-hue sequential blue (#edf5ff → #001141) with a legend bar, reversed in dark mode so lightest means highest. The CVD toggle shows lines still separable by marker and label.",
+      "why": [
+        "Okabe-Ito stays distinguishable under the common forms of CVD, and markers add redundancy.",
+        "Monotonic lightness makes 'more' read as 'darker' without consulting the legend.",
+        "Direct labels remove legend lookups."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Fixed-order categorical palette (Carbon 14 / Okabe-Ito 8)",
+        "when": "Up to about 6–8 nominal series",
+        "tradeoffs": "Consistent and CVD-aware. Past 8 series, group into 'Other' or use small multiples."
+      },
+      {
+        "name": "Highlight one + gray the rest",
+        "when": "One series matters (e.g., 'your team')",
+        "tradeoffs": "Strongest focus. Loses comparison among the others."
+      },
+      {
+        "name": "Perceptual sequential/diverging (viridis, cividis, Carbon purple↔teal)",
+        "when": "Heatmaps, magnitudes, deltas around zero",
+        "tradeoffs": "Accurate reading. Diverging needs a meaningful midpoint."
+      }
+    ],
+    "principles": [
+      "palette-matches-data-type",
+      "color-not-sole-cue",
+      "lightness-separates-status",
+      "cognitive-load"
+    ],
+    "sources": [
+      {
+        "title": "IBM Carbon – Data visualization color palettes",
+        "url": "https://carbondesignsystem.com/data-visualization/color-palettes/"
+      },
+      {
+        "title": "ColorBrewer – Scheme types",
+        "url": "https://colorbrewer2.org/learnmore/schemes_full.html"
+      },
+      {
+        "title": "Borland & Taylor – Rainbow color map (still) considered harmful",
+        "url": "https://sci.utah.edu/~kpotter/Library/Papers/borland:2007:RCCH/index.html"
+      },
+      {
+        "title": "Kenneth Moreland – Color advice",
+        "url": "https://www.kennethmoreland.com/color-advice/"
+      }
+    ]
+  },
+  {
+    "id": "color-perceptual-gradient",
+    "category": "color",
+    "title": "A hero/onboarding gradient that isn't muddy",
+    "platform": "all",
+    "problem": "The workspace welcome banner uses a brand gradient behind a heading and a 'Get started' button. How do you build it?",
+    "bad": {
+      "title": "sRGB complementary gradient with banding",
+      "description": "A full-width banner from #0000ff to #ffff00 in default sRGB interpolation passes through flat gray #7f7f7f at the middle. White heading text sits over the yellow end (about 1.1:1), and a large dark navy-to-black radial gradient shows visible 8-bit banding steps. A 'Color space' toggle switches among srgb, oklab, and oklch.",
+      "why": [
+        "sRGB mixing of complements drops into a gray dead zone and looks muddy.",
+        "Text contrast varies across the gradient and fails at the light end.",
+        "Long, low-contrast dark gradients band visibly on 8-bit displays."
+      ]
+    },
+    "good": {
+      "title": "Analogous stops, Oklab interpolation, text on a stable zone",
+      "description": "The banner uses linear-gradient(in oklab 135deg, oklch(0.55 0.2 290), oklch(0.62 0.19 340)), from violet to magenta with a lightness change of only 0.07. The white heading sits on the left two-thirds: the left stop #7552db gives 5.27:1, while the right stop #cc4da9 gives only 4.04:1, so text stays off the right third. A 3% noise texture overlay removes banding, and the 'Get started' button is a solid white fill with dark text. The toggle shows that the oklab version keeps color through the midpoint.",
+      "why": [
+        "Perceptual interpolation avoids the gray dead zone and keeps the hue path even.",
+        "A small lightness range keeps text contrast stable across the whole surface.",
+        "Grain or dithering hides banding, and the gradient stays decorative rather than meaningful."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Analogous 2-stop Oklab gradient",
+        "when": "Brand surfaces, hero areas, empty states",
+        "tradeoffs": "Rich and safe. Less dramatic than complementary pairs."
+      },
+      {
+        "name": "OKLCH hue-path gradient (in oklch shorter/longer hue)",
+        "when": "Deliberately vivid, multi-hue brand moments",
+        "tradeoffs": "Vibrant. Easy to tip into rainbow kitsch, and it can leave the sRGB gamut."
+      },
+      {
+        "name": "Flat color + subtle mesh/noise",
+        "when": "Product UI chrome, dense apps",
+        "tradeoffs": "Calmest and cheapest. Less 'wow'."
+      }
+    ],
+    "principles": [
+      "perceptual-interpolation",
+      "aesthetic-usability",
+      "color-is-relative",
+      "minimalist-design"
+    ],
+    "sources": [
+      {
+        "title": "MDN – color-interpolation-method",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/color-interpolation-method"
+      },
+      {
+        "title": "Evil Martians – OKLCH in CSS",
+        "url": "https://evilmartians.com/chronicles/oklch-in-css-why-quit-rgb-hsl"
+      },
+      {
+        "title": "Björn Ottosson – Oklab",
+        "url": "https://bottosson.github.io/posts/oklab/"
+      },
+      {
+        "title": "IBM Carbon – gradients guidance",
+        "url": "https://carbondesignsystem.com/data-visualization/color-palettes/"
+      }
+    ]
+  },
+  {
+    "id": "color-avatar-palette",
+    "category": "color",
+    "title": "Default avatar colors for hundreds of users",
+    "platform": "all",
+    "problem": "Users without photos get initials avatars in comments, assignee pickers, and live-presence stacks. How do you color them?",
+    "bad": {
+      "title": "Random hue per page load",
+      "description": "Each avatar gets hsl(random 80% 60%) with white initials. Some are yellow-green (white initials at about 1.6:1), some are pure red next to the red 'Overdue' badge, and colors change on refresh. Two people in the presence stack share near-identical teal, and nothing else tells them apart.",
+      "why": [
+        "Raw random hues ignore lightness, so many fail contrast.",
+        "Unstable colors break recognition, because users learn 'Ana is teal'.",
+        "Saturated red and green avatars read as status, and near-duplicates make color useless for identity."
+      ]
+    },
+    "good": {
+      "title": "Hashed stable ID → curated 12-pair palette + name",
+      "description": "hash(user.id) % 12 picks from 12 pre-validated tinted pairs at background oklch(0.92 0.05 H) and initials oklch(0.42 0.12 H), for example red #fedbd7/#822b2a, amber #f4e3bf/#624800, teal #c0f0e9/#005a52, blue #d4e6fe/#154d8c, and violet #e9dffe/#583a84, all 6.5–7.0:1. A toggle switches to the solid set at oklch(0.52 0.13 H) with white initials (5.2–5.9:1). The presence stack shows a name on hover, and live cursors carry a name tag. A 'Seed' input lets you type user IDs and watch them stay stable across reloads.",
+      "why": [
+        "Stable hashing builds recognition across sessions and devices.",
+        "Pre-checked pairs guarantee contrast whatever the hash returns.",
+        "Color stays secondary to initials and names, because 12 hues collide past about 5 users (birthday problem)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Hash → curated tinted pairs",
+        "when": "Comment threads, pickers, light-mode-heavy apps",
+        "tradeoffs": "Calm and accessible. Lower contrast against the page, so add a 1px ring."
+      },
+      {
+        "name": "Hash → curated solid fills + white initials",
+        "when": "Presence stacks, cursors, small sizes",
+        "tradeoffs": "Strong identity. Can compete with status colors, so keep chroma below status chroma."
+      },
+      {
+        "name": "User-chosen color from the curated set (Figma-style)",
+        "when": "Real-time multiplayer where users want their own identity",
+        "tradeoffs": "Personal and memorable. Duplicates in a room need a fallback such as name tags."
+      }
+    ],
+    "principles": [
+      "constrained-user-color",
+      "one-meaning-per-hue",
+      "recognition-over-recall",
+      "color-not-sole-cue"
+    ],
+    "sources": [
+      {
+        "title": "Dialpad Dialtone – Avatar",
+        "url": "https://dialtone.dialpad.com/components/avatar.html"
+      },
+      {
+        "title": "Radix – Composing a palette (multiplayer user colors)",
+        "url": "https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette"
+      },
+      {
+        "title": "Redmine – avatar colors by user id proposal",
+        "url": "https://redmine.org/issues/29824"
+      }
+    ]
+  }
+]

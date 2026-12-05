@@ -1,0 +1,87 @@
+.most-root { --slow: 1; --dur: 200ms; }
+.most-stage { display: flex; flex-direction: column; background: var(--dk-bg-2); }
+
+.most-head { display: flex; align-items: center; gap: 10px; height: 44px; flex: none; padding: 0 12px; background: #fff; border-bottom: 1px solid var(--dk-line); min-width: 0; }
+.most-opened { flex: 1; min-width: 0; font-size: 12px; }
+.most-tabs { display: flex; gap: 2px; padding: 2px; border-radius: 8px; background: var(--dk-bg-3); flex: none; }
+.dk .most-tabs button { height: 24px; padding: 0 8px; border-radius: 6px; font-size: 12px; color: var(--dk-ink-2); font-weight: 500; white-space: nowrap; }
+.dk .most-tabs button[aria-selected="true"] { background: #fff; color: var(--dk-ink); box-shadow: 0 1px 2px rgb(16 24 40 / 0.08); }
+
+.most-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-auto-rows: 62px;
+  align-content: start;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+.dk .most-w {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr;
+  align-items: end;
+  gap: 2px 8px;
+  padding: 8px 10px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 9px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
+  transition: box-shadow 150ms ease;
+}
+.dk .most-w:hover { box-shadow: 0 0 0 1px var(--dk-line-2), 0 2px 6px rgb(16 24 40 / 0.06); }
+.dk .most-w[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--dk-accent); }
+.most-w__label { grid-column: 1 / -1; align-self: start; display: flex; gap: 6px; align-items: center; font-size: 11.5px; color: var(--dk-ink-2); white-space: nowrap; overflow: hidden; }
+.most-w__n { font: 500 9.5px/1 "Geist Mono Variable", ui-monospace, monospace; color: var(--dk-ink-3); width: 14px; height: 14px; border-radius: 4px; background: var(--dk-bg-3); display: grid; place-items: center; flex: none; }
+.most-w__val { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; line-height: 1; }
+.most-w__val small { font-size: 11px; font-weight: 500; color: var(--dk-ink-3); margin-left: 2px; letter-spacing: 0; }
+.most-w__bars { display: flex; align-items: flex-end; gap: 2px; height: 22px; }
+.most-w__bars span { width: 4px; height: 100%; border-radius: 1px; background: oklch(0.72 0.1 263); transform-origin: bottom; }
+
+/* Bad: big, slow, blocking, replays on every key change */
+.most-w--bad { animation: most-bad-in calc(400ms * var(--slow)) ease both; pointer-events: none; }
+.most-w--bad.is-ready { pointer-events: auto; }
+@keyframes most-bad-in { from { opacity: 0; transform: translateY(40px); } }
+
+/* Good: 8px, strong ease-out, capped, interactive throughout */
+.most-w--good { animation: most-good-in calc(var(--dur) * var(--slow)) cubic-bezier(0.23, 1, 0.32, 1) both; }
+@keyframes most-good-in { from { opacity: 0; transform: translateY(8px); } }
+.is-reduced .most-w--good { animation-name: most-fade; }
+@keyframes most-fade { from { opacity: 0; } }
+/* in-place updates on filter change: values crossfade, bars retarget */
+.most-w--good .most-w__val { animation: most-fade calc(150ms * var(--slow)) linear both; }
+.most-w--good .most-w__bars span { transition: transform calc(300ms * var(--slow)) cubic-bezier(0.2, 0, 0, 1); }
+
+.most-readout {
+  flex: none;
+  margin: 0 12px 8px;
+  padding: 4px 8px;
+  border: 1px dashed #b9bec8;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--dk-ink-2);
+  background: rgb(255 255 255 / 0.8);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.most-readout b { color: var(--dk-ink); }
+.most-readout b.is-bad { color: var(--dk-danger); }
+.most-readout b.is-good { color: var(--dk-success); }
+
+.most-slider { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; }
+.most-slider input { width: 72px; accent-color: #1b1d22; }
+.most-slider span { font-variant-numeric: tabular-nums; min-width: 38px; }
+
+/* synthetic "visitor tap" marker */
+.most-tap {
+  position: absolute; z-index: 20; width: 28px; height: 28px; margin: -14px 0 0 -14px;
+  border-radius: 50%; border: 2px solid #1b1d22; pointer-events: none;
+  animation: most-tap 600ms cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+@keyframes most-tap { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.3); opacity: 0; } }

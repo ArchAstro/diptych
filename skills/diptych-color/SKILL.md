@@ -1,0 +1,38 @@
+---
+name: diptych-color
+description: Apply Diptych color systems, oklch & contrast standards (10 Bad vs Good scenarios). Use when building color palettes, OKLCH ramps, tinted neutrals, perceptual gradients, color-blind-safe status/dataviz palettes, auto-contrast badges/labels, disabled state contrast, avatar palettes, accent restraint, or multi-tenant brand theming. Not for dark-mode elevation architecture (pair with diptych-visual) or design token naming (pair with diptych-systems).
+---
+
+You are applying Diptych's **Color Systems, OKLCH & Contrast** standards.
+
+## Core Rules (non-negotiable)
+
+1. Author palettes and gradients in OKLCH so lightness steps are perceptually uniform across hues.
+2. Tint neutrals subtly (chroma 0.004–0.015) instead of lifeless pure greys.
+3. Spend one sharp accent color; let neutrals carry 90%+ of the surface.
+4. Verify categorical data-viz and status palettes under deuteranopia/protanopia/tritanopia + pair with patterns/labels.
+5. Compute foreground ink contrast dynamically (WCAG / APCA) for user-generated or tenant brand colors.
+6. Never place grey text on colored surfaces — use a hue-matched low-chroma tint or verified high-contrast white/ink.
+
+## Don't → Do Quick Reference (10 scenarios)
+
+| Scenario ID | Platform | ✕ Don't | ✓ Do |
+|---|---|---|---|
+| `color-hsl-vs-oklch-scale` | all | Same HSL lightness for every hue | Fixed OKLCH L, hue-specific chroma |
+| `color-tinted-neutrals` | desktop | Pure #808080-family grays | Neutrals tinted toward the accent hue |
+| `color-accent-restraint` | desktop | Brand violet everywhere | One accent, neutral rest |
+| `color-label-auto-contrast` | all | Fixed white text on any user color | Keep the user's hue, normalize lightness and chroma |
+| `color-tenant-brand-theming` | all | Brand hex piped straight into --accent | Keep the brand hue, derive role lightness, validate at save |
+| `color-status-colorblind` | all | Hue-only dots | Hue + lightness + icon shape + word |
+| `color-disabled-state` | all | Too faint, or too similar | Gray, flat, readable, explained |
+| `color-dataviz-categorical` | desktop | Rainbow for everything | Categorical in fixed order, sequential by lightness |
+| `color-perceptual-gradient` | all | sRGB complementary gradient with banding | Analogous stops, Oklab interpolation, text on a stable zone |
+| `color-avatar-palette` | all | Random hue per page load | Hashed stable ID → curated 12-pair palette + name |
+
+## Progressive Disclosure (load on demand)
+
+- **Full worked scenarios + 3 proven approaches + live demo pointers**: read `references/scenarios.md`
+- **Underlying HCI principles for color**: read `references/principles.md`
+- **Deep research notes & citations**: read `references/guide.md`
+
+**Reminder:** You will drift toward HSL lightness ramps (where yellow looks neon and blue looks mud), grey text on colored banners, and 5 competing accent colors. Don't.

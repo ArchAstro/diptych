@@ -1,0 +1,58 @@
+.cio { position: relative; height: 100%; background: #fff; }
+/* the visitor's pointer is a fingertip inside phone mocks */
+.cio--touch,
+.cio--touch * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Ccircle cx='14' cy='14' r='11' fill='rgba(0,0,0,0.18)' stroke='white' stroke-width='2'/%3E%3C/svg%3E") 14 14, pointer !important;
+}
+.cio-page { height: 100%; overflow: auto; }
+.cio-top { padding: 10px 16px 8px; border-bottom: 0.5px solid var(--ios-sep); }
+.cio-back { display: inline-flex; align-items: center; gap: 2px; color: var(--ios-blue); font-size: 15px; margin-left: -6px; }
+.cio-top h1 { font-size: 26px; font-weight: 700; margin-top: 4px; }
+.cio-top p { color: var(--ios-gray); font-size: 13px; }
+.cio-list { list-style: none; margin: 0; padding: 0; }
+.cio-row { position: relative; display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 6px 0 16px; }
+.cio-row + .cio-row::before { content: ""; position: absolute; top: 0; left: 62px; right: 0; height: 0.5px; background: var(--ios-sep); }
+.cio-name { font-size: 15px; font-weight: 500; }
+.cio-sub { font-size: 13px; color: var(--ios-gray); }
+.cio .cio-more { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 22px; color: var(--ios-gray); }
+.cio .cio-more:active { background: var(--ios-fill); }
+.cio-menuscrim { position: absolute; inset: 0; z-index: 30; background: rgb(0 0 0 / 0.08); }
+.cio-menu { right: 10px; top: 46px; width: 220px; z-index: 31; transform-origin: top right; }
+.cio-menu--up { top: auto; bottom: 46px; transform-origin: bottom right; }
+.cio-menu .cio-red { color: var(--ios-red); }
+
+/* Bad: shrunken desktop modal */
+.cio-badscrim { position: absolute; inset: 0; z-index: 50; background: rgb(0 0 0 / 0.5); display: grid; place-items: center; }
+.cio-baddlg { width: 214px; background: #fff; border-radius: 4px; box-shadow: 0 4px 20px rgb(0 0 0 / 0.3); font-family: Arial, Helvetica, sans-serif; padding: 10px 12px; }
+.cio-baddlg__title { font-size: 11px; color: #888; font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+.cio-baddlg__body { font-size: 12px; padding: 10px 0 12px; color: #333; }
+.cio-baddlg__btns { display: flex; gap: 6px; }
+.cio .cio-baddlg__btns button { height: 28px; padding: 0 12px; font-size: 12px; border-radius: 3px; }
+.cio .cio-baddlg__ok { background: #2d6cdf; color: #fff; }
+.cio .cio-baddlg__cancel { border: 1px solid #ccc; color: #333; }
+
+/* Good */
+.cio-sheet .ios-action-sheet__title b { color: #3c3c43; font-weight: 600; }
+.cio-sheet .ios-action-sheet__btn { font-size: 18px; }
+.cio-toast {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 12px;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 16px;
+  height: 50px;
+  border-radius: 14px;
+  background: rgb(30 30 32 / 0.94);
+  backdrop-filter: blur(20px);
+  color: #fff;
+  font-size: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+  animation: cio-toast-in 300ms var(--dk-ease) both;
+}
+@keyframes cio-toast-in { from { opacity: 0; transform: translateY(16px); } }
+.cio .cio-toast button { height: 44px; padding: 0 12px; color: #4ea1ff; font-weight: 600; font-size: 15px; }

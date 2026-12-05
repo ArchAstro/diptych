@@ -1,0 +1,35 @@
+.tag-root { height: 100%; display: flex; flex-direction: column; }
+.tag-page { flex: 1; min-height: 0; overflow: auto; padding: 20px 22px; display: flex; flex-direction: column; gap: 14px; }
+.tag-head { display: flex; gap: 12px; align-items: flex-start; }
+.tag-head h3 { font-size: 16px; margin-bottom: 2px; }
+.tag-ws { width: 32px; height: 32px; border-radius: 8px; flex: none; display: grid; place-items: center; background: oklch(0.55 0.17 263); color: #fff; font-weight: 600; }
+.tag-people { display: flex; align-items: center; gap: 4px; }
+.tag-people .dk-avatar + .dk-avatar { margin-left: -5px; box-shadow: 0 0 0 2px #fff; }
+.tag-people .dk-small { margin-left: 6px; }
+
+/* Bad: Helvetica-like sans, 14px, ambiguous alphabet */
+.tag-bad__card { border: 1px solid var(--dk-line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.tag-bad__code { font-family: Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 400; color: var(--dk-ink); user-select: all; }
+
+/* Good: Geist Mono 20/500, grouped, safe alphabet, copy + link */
+.tag-good__card { border: 1px solid var(--dk-line); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; background: linear-gradient(#fff, #fcfcfd); }
+.tag-good__label { font-size: 12px; font-weight: 500; color: var(--dk-ink-2); }
+.tag-good__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.tag-good__code { display: flex; gap: 10px; font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 20px; font-weight: 500; letter-spacing: 0.05em; font-variant-numeric: slashed-zero; color: var(--dk-ink); }
+.tag-good__grp { padding: 3px 8px; border-radius: 6px; background: var(--dk-bg-2); box-shadow: inset 0 0 0 1px var(--dk-line); }
+.tag-copy { margin-left: auto; min-width: 84px; }
+.tag-copy.is-done { color: var(--dk-success) !important; }
+.tag-good__hint { font-size: 12px; color: var(--dk-ink-3); }
+.tag-good__link { display: flex; align-items: center; gap: 8px; border-top: 1px solid var(--dk-line); padding-top: 10px; margin-top: 2px; color: var(--dk-ink-2); font-size: 12.5px; }
+.tag-good__link .dk-truncate { font-family: "Geist Mono Variable", monospace; font-size: 12px; }
+.tag-good__link .tag-copy { min-width: 0; }
+
+/* teammate device (demo control) */
+.tag-device { flex: none; padding: 10px 14px 12px; background: #fafbfc; border-top: 1px dashed var(--dk-line-2); display: flex; flex-direction: column; gap: 6px; }
+.tag-device__tag { font-size: 9.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dk-ink-3); }
+.tag-join { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.tag-join__input { flex: 1; min-width: 160px; font-family: "Geist Mono Variable", monospace; letter-spacing: 0.04em; }
+.tag-join__input::placeholder { font-family: "Geist Variable", sans-serif; letter-spacing: 0; }
+.tag-join__msg { flex-basis: 100%; display: flex; align-items: center; gap: 6px; font-size: 12px; }
+.tag-join__msg.is-bad { color: var(--dk-danger); }
+.tag-join__msg.is-ok { color: var(--dk-success); }

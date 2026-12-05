@@ -1,0 +1,86 @@
+[
+  {
+    "id": "motion-needs-purpose",
+    "name": "Motion needs a named purpose",
+    "summary": "Animate only to give feedback, preserve spatial continuity, show a state change, direct attention, or (rarely) delight. If you cannot name which one, delete the animation. Several simultaneous animations compete and overwhelm.",
+    "category": "motion",
+    "source": { "title": "NN/g – The role of animation and motion in UX", "url": "https://www.nngroup.com/articles/animation-purpose-ux/" }
+  },
+  {
+    "id": "frequency-inverse-motion",
+    "name": "Motion inversely proportional to frequency",
+    "summary": "The more often an interaction happens, the less it should animate. Actions used 100+ times a day or triggered from the keyboard (command palette, context menu, J/K navigation) get no animation; rare moments may carry delight.",
+    "category": "motion",
+    "source": { "title": "Emil Kowalski – You don't need animations", "url": "https://emilkowal.ski/ui/you-dont-need-animations" }
+  },
+  {
+    "id": "ease-out-responds",
+    "name": "Ease-out for response",
+    "summary": "Anything entering or responding to input starts fast and decelerates (strong custom ease-out such as cubic-bezier(0.23, 1, 0.32, 1)). Ease-in delays the moment the user is watching, so reserve it for short exits to off-screen.",
+    "category": "motion",
+    "source": { "title": "Microsoft Fluent – Timing and easing", "url": "https://learn.microsoft.com/en-us/windows/apps/design/motion/timing-and-easing" }
+  },
+  {
+    "id": "duration-scales-with-distance",
+    "name": "Duration scales with distance and size",
+    "summary": "Small feedback runs about 100ms, menus 150–200ms, modals 200–300ms, large movements up to 400ms; 500ms and up feels like a drag. Scale non-linearly so perceived speed stays constant.",
+    "category": "motion",
+    "source": { "title": "IBM Carbon – Motion", "url": "https://carbondesignsystem.com/elements/motion/overview/" }
+  },
+  {
+    "id": "asymmetric-enter-exit",
+    "name": "Asymmetric enter and exit",
+    "summary": "Exits run 20–40% faster than enters (e.g. 300ms in, 200ms out; M3 fade 150 in, 75 out). Deliberate user actions like hold-to-confirm can be slow; system responses and releases snap back.",
+    "category": "motion",
+    "source": { "title": "NN/g – Animation duration", "url": "https://www.nngroup.com/articles/animation-duration/" }
+  },
+  {
+    "id": "origin-aware-motion",
+    "name": "Origin-aware motion",
+    "summary": "Elements grow from, and return to, their source: popovers from the trigger, detail views from the card, toasts in and out of the same edge. Start at scale 0.9–0.97 with opacity 0, never scale(0); keep scale proportional to the element.",
+    "category": "motion",
+    "source": { "title": "Emil Kowalski – 7 practical animation tips", "url": "https://emilkowal.ski/ui/7-practical-animation-tips" }
+  },
+  {
+    "id": "interruptible-motion",
+    "name": "Interruptible, velocity-preserving motion",
+    "summary": "Users can change their mind mid-animation and the motion retargets from its current position (and velocity) instead of restarting or blocking input. Use CSS transitions or springs, not keyframes, for anything re-triggered quickly.",
+    "category": "motion",
+    "source": { "title": "Apple WWDC23 – Animate with springs", "url": "https://developer.apple.com/videos/play/wwdc2023/10158/" }
+  },
+  {
+    "id": "object-constancy",
+    "name": "Object constancy",
+    "summary": "When an item changes position, size or screen, it should travel there visibly (FLIP, layout animation, shared-element / container transform) so the eye can track identity. Teleporting items force the user to re-find them and cause misclicks, especially when other people move them.",
+    "category": "motion",
+    "source": { "title": "Paul Lewis – FLIP your animations", "url": "https://aerotwist.com/blog/flip-your-animations/" }
+  },
+  {
+    "id": "compositor-only-motion",
+    "name": "Compositor-only motion",
+    "summary": "Animate transform and opacity (cheap on the compositor); avoid width, height, top, left, margin and box-shadow, which trigger layout or paint on every frame. Prefer CSS, then WAAPI, then JS libraries, and never transition: all.",
+    "category": "motion",
+    "source": { "title": "web.dev – High-performance CSS animations", "url": "https://web.dev/articles/animations-guide" }
+  },
+  {
+    "id": "reduce-not-remove-motion",
+    "name": "Reduce motion, don't remove feedback",
+    "summary": "Under prefers-reduced-motion, replace movement, zoom and parallax with opacity or colour changes and keep the state cues. Removing every transition also removes feedback; vestibular users said they did not want all animation eliminated.",
+    "category": "motion",
+    "source": { "title": "Val Head (A List Apart) – Designing safer web animation for motion sensitivity", "url": "https://alistapart.com/article/designing-safer-web-animation-for-motion-sensitivity/" }
+  },
+  {
+    "id": "gesture-velocity-handoff",
+    "name": "Gestures track 1:1 and hand off velocity",
+    "summary": "During a drag the object follows the finger exactly, resists with rubber-banding past its bounds, and on release continues with the finger's velocity. Fast flicks dismiss even below the distance threshold; destructive outcomes commit only at gesture end.",
+    "category": "motion",
+    "source": { "title": "Emil Kowalski – Building a drawer component", "url": "https://emilkowal.ski/ui/building-a-drawer-component" }
+  },
+  {
+    "id": "honest-progress",
+    "name": "Honest progress motion",
+    "summary": "Loaders appear only after about 150–300ms, stay at least 300–500ms once shown, are looped for 2–10s waits, and show percent-done only when progress is real. Fake or stalled bars erode trust.",
+    "category": "motion",
+    "source": { "title": "NN/g – Progress indicators", "url": "https://www.nngroup.com/articles/progress-indicators/" }
+  }
+]

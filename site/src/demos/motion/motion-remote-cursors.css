@@ -1,0 +1,61 @@
+.morc-board {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: #fbfbfc;
+  background-image: radial-gradient(circle, #d9dce2 1px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+.morc-note {
+  position: absolute;
+  padding: 10px 10px 26px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #2b2d33;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.08), 0 6px 14px -6px rgb(16 24 40 / 0.18);
+  line-height: 1.3;
+}
+.morc-cur { position: absolute; left: 0; top: 0; z-index: 10; pointer-events: none; }
+.morc-cur svg { display: block; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.25)); }
+.morc-name {
+  position: absolute;
+  left: 15px;
+  top: 14px;
+  padding: 1px 6px;
+  border-radius: 5px 5px 5px 5px;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.morc-cur--good { will-change: transform; }
+.morc-cur__in { display: block; }
+/* opacity lives on the inner node: the outer one's inline transition is owned by the interpolator */
+.morc-cur--good > .morc-cur__in { transition: opacity 400ms linear; }
+.morc-cur--good[data-idle="true"] > .morc-cur__in { opacity: 0.4; }
+.morc-dots { position: absolute; inset: 0; pointer-events: none; z-index: 5; }
+.morc-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1.5px #fff;
+  animation: morc-dot 1.2s linear both;
+}
+@keyframes morc-dot { 0%, 50% { opacity: 0.9; } to { opacity: 0; } }
+.morc-readout {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  z-index: 20;
+  padding: 2px 7px;
+  border: 1px dashed #b9bec8;
+  border-radius: 6px;
+  font-size: 11px;
+  color: var(--dk-ink-2);
+  background: rgb(255 255 255 / 0.92);
+  font-variant-numeric: tabular-nums;
+}

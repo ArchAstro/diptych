@@ -1,0 +1,30 @@
+.srl-stage { background: var(--dk-bg-2); display: grid; place-items: start center; padding: 24px 16px; }
+.srl-panel { width: min(440px, 100%); background: #fff; border-radius: 12px; box-shadow: 0 0 0 1px var(--dk-line), var(--dk-shadow); overflow: hidden; }
+.srl-head { display: flex; align-items: center; justify-content: space-between; height: 48px; padding-inline: 16px 8px; border-bottom: 1px solid var(--dk-line); }
+.srl-title { font-size: 14px; }
+.srl-mark { font-size: 12px; height: 28px; color: var(--dk-ink-2); }
+.srl-list { list-style: none; margin: 0; padding: 0; }
+.srl-list li + li { border-top: 1px solid var(--dk-line); }
+.dk .srl-row { position: relative; display: flex; align-items: center; width: 100%; min-height: 60px; transition: background-color 120ms ease; }
+.dk .srl-row:hover { background: var(--dk-bg-2); }
+.srl-av { position: relative; display: inline-flex; flex: none; }
+.srl-dot { position: absolute; top: 12px; width: 8px; height: 8px; border-radius: 50%; background: var(--dk-accent); }
+.srl-text { display: flex; flex-direction: column; min-width: 0; }
+.srl-t { display: inline-flex; align-items: center; gap: 2px; font-weight: 500; }
+.srl-chev { display: inline-flex; color: var(--dk-ink-3); }
+.srl-sub { font-size: 12px; color: var(--dk-ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srl-time { flex: none; font-size: 12px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Bad: physical properties written for LTR only */
+.dk .srl-bad .srl-row { padding-left: 24px; padding-right: 16px; text-align: left; }
+.srl-bad .srl-av { margin-right: 12px; }
+.srl-bad .srl-dot { left: -14px; }
+.srl-bad .srl-time { margin-left: auto; text-align: right; padding-left: 12px; }
+.srl-bad .srl-text { text-align: left; }
+
+/* Good: flow-relative spacing, gap instead of margins, selective mirroring */
+.dk .srl-good .srl-row { padding-inline: 24px 16px; gap: 12px; text-align: start; }
+.srl-good .srl-dot { inset-inline-start: -14px; }
+.srl-good .srl-time { margin-inline-start: auto; text-align: end; }
+.srl-good .srl-text { text-align: start; }
+.srl-good .srl-chev:dir(rtl) { transform: scaleX(-1); }

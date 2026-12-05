@@ -1,0 +1,774 @@
+[
+  {
+    "id": "craft-ai-slop-hero",
+    "category": "craft",
+    "title": "A hero that doesn't look AI-generated",
+    "platform": "desktop",
+    "problem": "Relay is a multi-user project tracker: who is on what, as it changes. The marketing page has one job: get a visitor to start a workspace. What makes the first viewport read as this product rather than generic SaaS?",
+    "bad": {
+      "title": "Purple gradient, Inter, three identical cards",
+      "description": "The background is a centered linear-gradient(135deg,#667eea,#764ba2) with two blurred orbs. A pill badge reads '✨ Powered by AI'. The H1 in Inter 700 reads 'Elevate your workflow with seamless automation', with 'seamless' in gradient text. Below are two equal CTAs ('Get started' and 'Learn more') and three identical white cards with rounded-square icon tiles: 'Fast', 'Secure', 'Scalable'. Mock toggle: 'Hide nav (brand test)'. With the nav hidden, nothing on screen names the product.",
+      "why": [
+        "Every element is the training-data average: indigo/violet gradient, Inter, gradient-text accent word, icon-tile card trio. Visitors recognize the template and discount the claims.",
+        "The copy fails the swap test: any competitor could ship 'Elevate your workflow' unchanged, and it says nothing about payouts or QuickBooks.",
+        "Two equal CTAs and three equal cards leave no focal point, so the eye has nowhere to land."
+      ]
+    },
+    "good": {
+      "title": "Art-directed from the subject: index cards on a planning wall",
+      "description": "Plain off-white page. The left-aligned H1 is Instrument Serif at 80px: 'See who's on what, as it changes.' The Geist subhead is concrete and names a real moment (Tomás picking up REL-142). There is one signal-red 'Start a workspace' button and an underlined text link. The signature element is a live REL-142 index card (red margin rule, blue ruled lines) whose status stamp cycles In progress → In review → Done, with a one-line activity feed under it. Mock toggles: 'Hide nav (brand test)' and 'Show token plan', which overlays the 5 named colors, 2 type roles, the one signature element and the subject.",
+      "why": [
+        "Palette, type and texture come from the product's own world (planning walls, index cards, status stamps), so the page could only be Relay's.",
+        "Boldness is spent once, on the live card. Everything else is quiet, so the eye goes headline, then card, then CTA.",
+        "The copy is concrete and falsifiable (a named person, a real issue, a status change), and it passes both the brand test and the swap test."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Subject-world art direction",
+        "when": "Greenfield marketing page with no brand system",
+        "tradeoffs": "Most distinctive. Needs a token plan and a review pass before building, and is easy to overdo without the one-signature rule."
+      },
+      {
+        "name": "Product-as-hero (live demo)",
+        "when": "Products whose value is visible in a few seconds of UI",
+        "tradeoffs": "Highest credibility. The demo must be real UI, not a fake screenshot, so it costs engineering time."
+      },
+      {
+        "name": "Full-bleed real image + brand-name H1",
+        "when": "Places, physical products, hospitality",
+        "tradeoffs": "Strong first impression. Needs real photography, and stock-like or dark blurred imagery brings back the generic feel."
+      }
+    ],
+    "principles": [
+      "escape-the-default",
+      "subject-grounded-direction",
+      "spend-boldness-once",
+      "plan-before-pixels",
+      "accent-scarcity",
+      "gestalt-focal-point",
+      "aesthetic-usability"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic – frontend-design skill",
+        "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+      },
+      {
+        "title": "Anthropic Cookbook – Prompting for frontend aesthetics",
+        "url": "https://platform.claude.com/cookbook/coding-prompting-for-frontend-aesthetics"
+      },
+      {
+        "title": "OpenAI – Designing delightful frontends with GPT-5.4",
+        "url": "https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4"
+      },
+      {
+        "title": "prg.sh – Why your AI keeps building the same purple gradient website",
+        "url": "https://prg.sh/ramblings/Why-Your-AI-Keeps-Building-the-Same-Purple-Gradient-Website"
+      }
+    ]
+  },
+  {
+    "id": "craft-structure-not-decoration",
+    "category": "craft",
+    "title": "Section structure that carries information",
+    "platform": "desktop",
+    "problem": "A features section must explain how Ledgerline works: connect Stripe, connect QuickBooks, then review exceptions. Most payouts match automatically, and a few need a human. How should the section be structured?",
+    "bad": {
+      "title": "Eyebrows, fake numbering, nested cards",
+      "description": "Each section opens with an accent eyebrow 'FEATURES' (11px, tracked caps) above 'Everything you need to ship faster'. Three equal floating cards follow, each with a 48px rounded icon tile, a big '01 / 02 / 03', an H3 and two lines. Each card holds an inner card with a stat ('99.9%'). The section itself is a rounded card with a shadow on a grey page. Mock toggle: 'Highlight decoration' outlines in red every element that carries no information (eyebrow, numbers, outer card, inner stat cards, icon tiles).",
+      "why": [
+        "The eyebrow repeats the heading's job, and the numbers imply an order the content doesn't have.",
+        "Cards inside cards inside a card build three nested borders and shadows. Depth stops meaning anything.",
+        "Equal cards say the three ideas are peers, yet 'review exceptions' is the step that matters most to buyers."
+      ]
+    },
+    "good": {
+      "title": "Full-width band, content-shaped layout",
+      "description": "A full-width band (no outer card, padding-block 96px, inner max-width 1120px). The H2 states a claim: 'Most payouts match themselves. You review the rest.' On the left (7 cols) is a real exceptions queue with 3 unmatched rows and reasons ('Partial refund', 'FX fee'). On the right (5 cols) is a short ordered list, using real 1–2–3 because setup is a true sequence: 'Connect Stripe', 'Connect QuickBooks', 'Review exceptions'. Each step is one line with a plain-text time ('2 min'). The same 'Highlight decoration' toggle outlines nothing.",
+      "why": [
+        "Numbering appears only where order is real (setup steps), so it carries information.",
+        "The layout follows the content's weight: the exceptions queue, which sells the product, gets the most space.",
+        "A single surface level (the band) leaves cards and borders free to mean 'repeated item' (the queue rows)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Asymmetric demo + list",
+        "when": "One idea dominates and the others support it",
+        "tradeoffs": "Clear hierarchy. Needs a real demo asset."
+      },
+      {
+        "name": "Ordered steps (true sequence)",
+        "when": "Setup or a process with a real order",
+        "tradeoffs": "Numbers are earned. Only works if the order matters."
+      },
+      {
+        "name": "Plain prose band with inline links",
+        "when": "Docs-like or Read-mode pages",
+        "tradeoffs": "Calmest and fastest to read. Less visual punch on marketing pages."
+      }
+    ],
+    "principles": [
+      "structure-carries-meaning",
+      "gestalt-common-region",
+      "minimalist-design",
+      "signifier",
+      "occams-razor",
+      "gestalt-focal-point"
+    ],
+    "sources": [
+      {
+        "title": "Impeccable – craft floor (refuse list)",
+        "url": "https://github.com/pbakaus/impeccable"
+      },
+      {
+        "title": "OpenAI – Frontend prompt instructions",
+        "url": "https://developers.openai.com/api/docs/guides/frontend-prompt"
+      },
+      {
+        "title": "Anthropic – frontend-design skill",
+        "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+      }
+    ]
+  },
+  {
+    "id": "craft-spinner-delay",
+    "category": "craft",
+    "title": "Loading indicators that don't flash",
+    "platform": "all",
+    "problem": "Clicking 'Save draft' on an invoice usually takes 80–150ms but sometimes 2s. A spinner on every click flickers. No feedback leaves slow saves looking broken. When should the spinner appear, and how long should it stay?",
+    "bad": {
+      "title": "Instant spinner, label swapped, width jumps",
+      "description": "On click, the 'Save draft' button's label is replaced by a 16px spinner, so the button shrinks from 104px to 40px and the 'Send invoice' button next to it slides left. On a fast 90ms save, the spinner flashes for 90ms and the label snaps back. Mock control: a latency slider (50ms / 150ms / 600ms / 2000ms) plus a 'Click 5×' auto-runner that shows the flicker.",
+      "why": [
+        "A sub-200ms flash reads as a glitch, and repeated flicker makes a fast app feel unstable.",
+        "Removing the label hides what is happening, and the width change shifts neighboring controls.",
+        "Snap-back after a tiny flash gives users no confirmation the save happened."
+      ]
+    },
+    "good": {
+      "title": "200ms show-delay, 400ms minimum, label kept",
+      "description": "The button keeps a fixed min-width of 104px. If the save takes over 200ms, the label changes to 'Saving…' with a 12px spinner before it, and that state stays at least 400ms. On completion the label reads 'Saved' with a check for 1.2s, then reverts. Fast saves (<200ms) skip the spinner and go straight to 'Saved'. The button is disabled only while the request is in flight, and requests carry an idempotency key. The same latency slider shows that 50ms and 150ms never flash, while 600ms and 2000ms show a steady 'Saving…'.",
+      "why": [
+        "The show-delay hides indicators for work users would never notice. The minimum duration stops a 210ms flash.",
+        "Keeping the label (with the … glyph) and a fixed width means no layout shift and no lost meaning.",
+        "The verb carries through: 'Save draft' → 'Saving…' → 'Saved'."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Delayed + minimum-duration indicator",
+        "when": "Most button actions with variable latency",
+        "tradeoffs": "Cheap and robust. Needs a small timing utility (React Suspense transitions do this natively)."
+      },
+      {
+        "name": "Optimistic update with rollback",
+        "when": "Success is very likely (toggles, reorder, rename)",
+        "tradeoffs": "Feels instant. Needs a rollback path and an inline error such as 'Couldn't save. Retry'."
+      },
+      {
+        "name": "Progress with stages",
+        "when": "Over ~2s or multi-step work (exports, imports)",
+        "tradeoffs": "Honest about long waits. Overkill for sub-second actions."
+      }
+    ],
+    "principles": [
+      "intent-before-commit",
+      "perceived-performance",
+      "doherty-threshold",
+      "visibility-of-system-status",
+      "stable-text-metrics",
+      "feedback"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (Interactions)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Rauno Freiberg – Web Interface Guidelines",
+        "url": "https://interfaces.rauno.me/"
+      },
+      {
+        "title": "Impeccable – polish reference",
+        "url": "https://github.com/pbakaus/impeccable"
+      }
+    ]
+  },
+  {
+    "id": "craft-focus-after-delete",
+    "category": "craft",
+    "title": "Where keyboard focus goes after an action",
+    "platform": "desktop",
+    "problem": "A keyboard user is clearing a list of 8 saved filters by pressing Delete on each row. Where should focus land after each deletion, and after a form submit fails?",
+    "bad": {
+      "title": "Focus falls to <body>",
+      "description": "Each row has a trash icon button. After a deletion the row unmounts and focus drops to <body>. The next Tab starts at the top of the page (logo, nav: 14 stops) before reaching the list again. On the 'New filter' form, a failed submit shows red text under two fields while focus stays on the Submit button. Mock: a visible focus ring, a Tab-stop counter, and 'Delete' pressed via keyboard.",
+      "why": [
+        "Losing focus throws keyboard and screen-reader users back to the start of the page after every action.",
+        "Users can't chain repeated actions (delete, delete, delete) without re-navigating each time.",
+        "A screen reader announces nothing after the failed submit, so the errors go unnoticed."
+      ]
+    },
+    "good": {
+      "title": "Focus moves to the logical next target",
+      "description": "After deleting row 3, focus moves to the new row 3, or to the previous row if the last row was deleted. When the list empties, focus goes to the 'New filter' button in the empty state. The rows support ↑/↓ to move and ⌘⌫ to delete, shown as a hint in the row's overflow menu ('Delete  ⌘⌫'). A polite live region announces 'Filter “Overdue > 30d” deleted. Undo'. On a failed submit, focus moves to the first invalid field, and its error is linked with aria-describedby. Tab-stop counter: 1 keystroke per deletion.",
+      "why": [
+        "Focus stays where the user's attention is, so repeated actions take one keystroke each.",
+        "The live region and focused error make the result audible as well as visible.",
+        "Shortcut hints in menus teach the faster path in context."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Next-item focus",
+        "when": "Deleting or archiving in lists and tables",
+        "tradeoffs": "Fast for repeated actions. Needs index bookkeeping when items reorder."
+      },
+      {
+        "name": "Return to trigger",
+        "when": "Closing dialogs, menus and popovers",
+        "tradeoffs": "Predictable. Needs a fallback when the trigger itself was removed."
+      },
+      {
+        "name": "First-error focus",
+        "when": "Form submission failures",
+        "tradeoffs": "Users land on the fix. Pair it with an error summary for long forms."
+      }
+    ],
+    "principles": [
+      "preserve-state",
+      "locus-of-attention",
+      "flexibility-efficiency",
+      "craft-floor",
+      "easy-reversal",
+      "error-recovery"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (focus, forms)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Rauno Freiberg – Web Interface Guidelines (list navigation)",
+        "url": "https://interfaces.rauno.me/"
+      },
+      {
+        "title": "W3C WAI-ARIA APG – Developing a keyboard interface",
+        "url": "https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/"
+      }
+    ]
+  },
+  {
+    "id": "craft-scroll-restoration",
+    "category": "craft",
+    "title": "Returning to a long list on Back",
+    "platform": "mobile-web",
+    "problem": "On a phone, a user scrolls 140 items down an infinite 'Transactions' feed, taps one to see details, then hits Back. Where should they land?",
+    "bad": {
+      "title": "Back to the top, list refetched",
+      "description": "The feed is client-rendered with state in memory only. On Back, the list re-mounts with a skeleton, fetches page 1 again, and lands at scrollTop 0. The 140th item is now 3 'Load more' taps away. Mock: a 375×812 phone frame with a scroll-position readout and a Back button. The toggle 'Restore scroll' is off.",
+      "why": [
+        "Users lose their place, and browsing becomes punishing ('pogo-sticking' costs a full re-scroll each time).",
+        "The refetch flashes a skeleton for data the user has already seen.",
+        "People learn to avoid opening details, or open them in new tabs, which mobile makes awkward."
+      ]
+    },
+    "good": {
+      "title": "Same offset, cached pages, last item marked",
+      "description": "Loaded pages and the scroll offset are stored per history entry (history.state or a route cache keyed by URL). On Back, the feed renders from cache with no skeleton, at the exact offset, and the last-opened row gets a 1s #FFF4D6 highlight that fades. The filter ('Last 30 days · Refunds') is in the URL, so a refresh rebuilds the same view. Same mock with 'Restore scroll' on: the readout returns to 18,420px.",
+      "why": [
+        "Back behaves like the browser promises, so exploring details becomes cheap.",
+        "Rendering from cache feels instant and avoids refetch flicker.",
+        "The highlight answers 'where was I?' without a search."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Native restoration (server-rendered or framework router)",
+        "when": "Lists rendered on navigation with stable heights",
+        "tradeoffs": "Free when it works. Breaks with client-only fetching or variable-height virtualization."
+      },
+      {
+        "name": "Cache + offset per history entry",
+        "when": "SPAs with infinite scroll",
+        "tradeoffs": "Reliable. Needs cache eviction and handling for items that changed meanwhile."
+      },
+      {
+        "name": "Detail as overlay/sheet over the list",
+        "when": "Quick peeks on mobile",
+        "tradeoffs": "The list never unmounts. The overlay needs its own URL to stay shareable."
+      }
+    ],
+    "principles": [
+      "preserve-state",
+      "intent-before-commit",
+      "spatial-memory",
+      "user-control-freedom",
+      "perceived-performance"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (restore scroll on Back/Forward)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "MDN – History API scrollRestoration",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/History/scrollRestoration"
+      },
+      {
+        "title": "Chrome for Developers – Preserve scroll position (bfcache)",
+        "url": "https://web.dev/articles/bfcache"
+      }
+    ]
+  },
+  {
+    "id": "craft-prefetch-intent",
+    "category": "craft",
+    "title": "Prefetch on intent so navigation feels instant",
+    "platform": "desktop",
+    "problem": "In an invoices table, opening an invoice detail fetches about 40KB of JSON and takes about 350ms. Users open many invoices in a row. How do you make each open feel instant without prefetching everything?",
+    "bad": {
+      "title": "Fetch starts on click",
+      "description": "Each row is a div with onClick. The click navigates, shows a full-panel skeleton, and fetches. The skeleton is visible for 350ms on every open. Mock: a network timeline under the table shows the request starting at the 'click' marker, with a 'time to content' readout of about 380ms.",
+      "why": [
+        "Users wait the full round trip on every navigation, even though they signalled intent about 200–300ms earlier by hovering.",
+        "A div with onClick also blocks ⌘-click and middle-click to open in a new tab.",
+        "A skeleton on every open makes a fast app feel slow."
+      ]
+    },
+    "good": {
+      "title": "Prefetch on hover dwell, focus, or pointerdown",
+      "description": "Each row's invoice number is a real <a href='/invoices/INV-1042'>. A prefetch fires after 65ms of hover dwell, on keyboard focus, or on pointerdown for touch, and the response is cached for 30s. Clicking renders from cache with no skeleton. The timeline shows the request starting at the 'hover' marker and finishing before the click, and 'time to content' reads about 16ms. A toggle 'Prefetch on intent' switches between the two behaviors. Only one prefetch is in flight at a time, and none runs when Save-Data is on.",
+      "why": [
+        "The 200–400ms between hover and click is enough to hide most of the request.",
+        "The dwell threshold avoids firing on every row the cursor passes over.",
+        "Real links keep new-tab, copy-link and keyboard behavior working."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Hover/focus-dwell prefetch",
+        "when": "Desktop lists and navigation with predictable next steps",
+        "tradeoffs": "Large perceived win. Wastes some bandwidth, so cap concurrency and respect Save-Data."
+      },
+      {
+        "name": "Viewport prefetch (links in view)",
+        "when": "Small pages with few links (docs nav)",
+        "tradeoffs": "Zero-wait for likely targets. Costly on long tables."
+      },
+      {
+        "name": "Speculation Rules (prerender)",
+        "when": "Multi-page sites on Chromium",
+        "tradeoffs": "Near-instant full pages. Browser support varies and prerender has side-effect risks."
+      }
+    ],
+    "principles": [
+      "intent-before-commit",
+      "anticipation",
+      "latency-reduction",
+      "perceived-performance",
+      "doherty-threshold"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (performance, links)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Next.js – Link prefetching",
+        "url": "https://nextjs.org/docs/app/api-reference/components/link#prefetch"
+      },
+      {
+        "title": "MDN – Speculation Rules API",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Speculation_Rules_API"
+      }
+    ]
+  },
+  {
+    "id": "craft-touch-sticky-hover",
+    "category": "craft",
+    "title": "Hover styles that don't stick on touch",
+    "platform": "mobile-web",
+    "problem": "A card grid lifts and highlights each card on hover. On a phone, tapping a card to open it leaves the card stuck highlighted on Back, flashes a grey box, and sometimes zooms. How do you make the same UI feel native on touch?",
+    "bad": {
+      "title": "Ungated :hover, default tap behavior",
+      "description": "The CSS is .card:hover{transform:translateY(-4px);background:#EEF2FF} with no media query. On tap: a grey -webkit-tap-highlight flashes, the hover state sticks after Back, and double-tapping the small 'Save' button zooms the page. The search input is 14px, so iOS zooms on focus. Mock: a phone frame with a 'Tap' cursor; the stuck hover persists after the simulated Back.",
+      "why": [
+        "Touch devices emulate hover on tap, so hover styles stick until the user taps elsewhere.",
+        "The default tap flash and double-tap zoom make the web app feel like a page, not an app.",
+        "Inputs under 16px trigger iOS zoom, which breaks the layout mid-task."
+      ]
+    },
+    "good": {
+      "title": "Hover gated to fine pointers, press feedback for touch",
+      "description": "Hover lives inside @media (hover:hover) and (pointer:fine). Touch gets :active{transform:scale(.98)} for 100ms ease-out. The CSS sets -webkit-tap-highlight-color:transparent, touch-action:manipulation on cards and buttons, font-size:16px on inputs, and user-select:none only on controls. The 'Save' button's hit area is expanded to 44×44 with a ::after inset. Same phone mock: tap gives a brief press, nothing sticks after Back, and there is no zoom.",
+      "why": [
+        "Feedback matches the input: hover for pointers, press for fingers.",
+        "touch-action: manipulation removes double-tap zoom on controls while pinch-zoom still works.",
+        "A 16px input and a 44px target remove the two most common mobile-web annoyances."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Media-query gating (hover + pointer)",
+        "when": "All hover effects",
+        "tradeoffs": "One-line fix. Hybrid touch laptops need testing."
+      },
+      {
+        "name": "Press (:active) feedback for touch",
+        "when": "Tappable cards, buttons, rows",
+        "tradeoffs": "Feels native. Keep it subtle (scale .97–.98) and brief."
+      },
+      {
+        "name": "Mobile-native polish pass",
+        "when": "Before shipping a mobile web app",
+        "tradeoffs": "Fixes tap flash, zoom, dvh and safe areas together. Must be verified on real hardware, since emulators miss sticky hover."
+      }
+    ],
+    "principles": [
+      "craft-floor",
+      "fitts-law",
+      "feedback",
+      "consistency-standards",
+      "affordance"
+    ],
+    "sources": [
+      {
+        "title": "Emil Kowalski – mobile-native skill",
+        "url": "https://github.com/emilkowalski/skills"
+      },
+      {
+        "title": "Rauno Freiberg – Web Interface Guidelines (Touch)",
+        "url": "https://interfaces.rauno.me/"
+      },
+      {
+        "title": "Vercel – Web Interface Guidelines (touch-action, hit targets)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      }
+    ]
+  },
+  {
+    "id": "craft-details-pass",
+    "category": "craft",
+    "title": "The details polish pass",
+    "platform": "desktop",
+    "problem": "A billing settings page is functionally done but feels unfinished. Which small, mechanical details separate it from a polished product, and can each be shown on its own?",
+    "bad": {
+      "title": "Browser defaults everywhere",
+      "description": "The H1 'Update your billing details and payment method' breaks with one orphan word ('method'). The usage counter '1,118 → 1,121 API calls' jitters as digits change. Buttons read 'Loading...' with three periods, and the copy has straight quotes. '10 MB' wraps between the number and the unit. The 16px close icon has a 16px hit area. Opening the plan modal shifts the page 15px horizontally as the scrollbar disappears. Text selection is default blue, and the screenshot image has no edge on the white page.",
+      "why": [
+        "Each default is small, but together they signal an unfinished product.",
+        "Jittering numbers and the scrollbar shift are visible motion nobody designed.",
+        "Tiny hit areas cause misses, which users experience as 'the app ignored me'."
+      ]
+    },
+    "good": {
+      "title": "One toggle per technique",
+      "description": "A plate with eight switches, each applying one fix live. (1) text-wrap: balance on headings. (2) font-variant-numeric: tabular-nums on counters. (3) the … glyph and curly quotes. (4) &nbsp; in '10 MB' and '⌘ K'. (5) hit-area expansion with ::after{inset:-8px} so the close icon is 32px. (6) scrollbar-gutter: stable on html. (7) ::selection in an accent at 25% and caret-color set to the accent. (8) an image outline of 1px rgb(0 0 0/.1) at offset −1px. A master 'All' switch compares before and after, and each switch shows its CSS line.",
+      "why": [
+        "Every fix is mechanical and checkable, so it belongs in a craft floor, not a taste debate.",
+        "Toggling one at a time shows each fix's contribution, which teaches the checklist.",
+        "Together they remove unintended motion, misclicks and default chrome."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Global base stylesheet",
+        "when": "New projects",
+        "tradeoffs": "Fixes most items once. Some (tabular-nums, hit areas) still need per-component use."
+      },
+      {
+        "name": "Lint/detector rules",
+        "when": "Teams and agent-generated code",
+        "tradeoffs": "Catches regressions (e.g. '...' or outline-none). Can't judge visual balance."
+      },
+      {
+        "name": "Pre-ship polish checklist",
+        "when": "Before release reviews",
+        "tradeoffs": "Catches the rest. Depends on discipline unless paired with lint."
+      }
+    ],
+    "principles": [
+      "finish-browser-defaults",
+      "tabular-figures",
+      "fitts-law",
+      "stable-text-metrics",
+      "craft-floor",
+      "aesthetic-usability"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (content, layout, command.md)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Jakub Krehel – Details that make interfaces feel better",
+        "url": "https://jakub.kr/writing/details-that-make-interfaces-feel-better"
+      },
+      {
+        "title": "Impeccable – craft floor (browser surfaces)",
+        "url": "https://github.com/pbakaus/impeccable"
+      },
+      {
+        "title": "Rauno Freiberg – Web Interface Guidelines",
+        "url": "https://interfaces.rauno.me/"
+      }
+    ]
+  },
+  {
+    "id": "craft-real-links",
+    "category": "craft",
+    "title": "Navigation built from real links",
+    "platform": "desktop",
+    "problem": "A projects table lets users open a project by clicking its row. Power users want to open five projects in background tabs, copy a project's link, or open one with the keyboard. What markup makes that work?",
+    "bad": {
+      "title": "Clickable divs that call router.push",
+      "description": "Rows are <div onClick={() => router.push('/p/' + id)}> with cursor:pointer. ⌘-click and middle-click do nothing (or navigate the current tab). Right-click has no 'Open link in new tab' or 'Copy link address'. Tab skips the rows entirely. The status bar shows no URL on hover. Mock: a right-click menu simulator, a ⌘-click counter ('tabs opened: 0'), and a Tab-order overlay.",
+      "why": [
+        "This breaks behaviors users learned from every other site: new tab, copy link, open in a split.",
+        "The rows are invisible to keyboard and screen-reader users.",
+        "Users can't tell where a click goes before committing."
+      ]
+    },
+    "good": {
+      "title": "An <a> per row with a stretched hit area",
+      "description": "Each row's name cell holds <a href='/p/atlas-redesign'>Atlas redesign</a>. A ::after{position:absolute;inset:0} on the link makes the whole row clickable, while secondary row buttons (star, ⋯) sit above it with position:relative and z-index:1. ⌘-click opens background tabs ('tabs opened: 5'). The context menu offers the native link items, the status bar previews the URL, and Tab/Enter open rows. Focus shows a :focus-visible ring on the row.",
+      "why": [
+        "Native links get new-tab, copy, drag-to-tab, history and accessibility for free.",
+        "The stretched-link pattern keeps a big hit area without nesting interactive elements.",
+        "The URL preview builds trust and supports quick comparisons across tabs."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Stretched link in the primary cell",
+        "when": "Tables and card lists that navigate",
+        "tradeoffs": "Best semantics. Secondary actions need z-index layering."
+      },
+      {
+        "name": "Framework Link component",
+        "when": "Next.js, Remix, SvelteKit apps",
+        "tradeoffs": "Adds prefetch and client transitions. It must still render an <a>."
+      },
+      {
+        "name": "Button for actions, link for places",
+        "when": "Mixed rows (navigate vs mutate)",
+        "tradeoffs": "Clear rule for teams: if it changes the URL it's a link, otherwise a button."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "jakobs-law",
+      "affordance",
+      "flexibility-efficiency",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (use <a>/<Link> for navigation)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Impeccable – audit and harden references",
+        "url": "https://github.com/pbakaus/impeccable"
+      },
+      {
+        "title": "Inclusive Components – Cards (stretched link pattern)",
+        "url": "https://inclusive-components.design/cards/"
+      }
+    ]
+  },
+  {
+    "id": "craft-tooltip-warmup",
+    "category": "craft",
+    "title": "Toolbar tooltips with warm-up",
+    "platform": "desktop",
+    "problem": "An editor toolbar has 9 icon buttons (Bold, Italic, Link, Comment…). Users scan them with the mouse to find the one they want. How should tooltips time and behave?",
+    "bad": {
+      "title": "Same delay for every tooltip, plus traps",
+      "description": "Every tooltip waits 700ms and fades in over 300ms. Sweeping across the toolbar shows nothing until the cursor stops, then each neighbor waits another 700ms. Disabled buttons show tooltips nobody can reach by keyboard. The 'Link' tooltip contains a clickable 'Learn more' link that vanishes when the cursor moves toward it. Mock: a delay readout and a 'sweep' auto-cursor.",
+      "why": [
+        "Scanning a group of icons forces a wait at every icon, which feels sluggish.",
+        "Interactive content in hover tooltips can't be reached by pointer, keyboard or touch.",
+        "Tooltips on disabled buttons are skipped in the tab order, so keyboard users never get the explanation."
+      ]
+    },
+    "good": {
+      "title": "First tooltip delayed, the rest instant",
+      "description": "The first tooltip in the toolbar opens after 500ms with no fade-in animation. Once one is open, moving to a neighbor shows its tooltip instantly, and the 'warm' window lasts 300ms after the pointer leaves the toolbar. Each tooltip names the action plus its shortcut ('Bold  ⌘B'). Tooltips open on keyboard focus too. Disabled 'Comment' gets an inline reason in the toolbar overflow ('Comments are off for this doc') instead of a tooltip. Mock: the same sweep cursor with the readout showing 500ms, 0, 0, 0.",
+      "why": [
+        "The first delay avoids accidental popups. The instant follow-ups match scanning behavior.",
+        "Shortcut hints in tooltips teach the faster path at the moment of use.",
+        "Keeping tooltips non-interactive, and explaining disabled states elsewhere, keeps them accessible."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Delay group (warm-up / cool-down)",
+        "when": "Toolbars and icon rows",
+        "tradeoffs": "Best scanning feel. Needs a shared provider (Radix Tooltip.Provider skipDelayDuration)."
+      },
+      {
+        "name": "Visible labels instead of tooltips",
+        "when": "Fewer than ~5 actions or novice users",
+        "tradeoffs": "No discovery cost. Uses more space."
+      },
+      {
+        "name": "Toggletip (click to open)",
+        "when": "Explanations or anything interactive",
+        "tradeoffs": "Works on touch and keyboard. Needs a click."
+      }
+    ],
+    "principles": [
+      "recognition-over-recall",
+      "flexibility-efficiency",
+      "discoverability",
+      "help-documentation",
+      "flow"
+    ],
+    "sources": [
+      {
+        "title": "Vercel – Web Interface Guidelines (tooltip delay groups)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Emil Kowalski – emil-design-eng skill",
+        "url": "https://github.com/emilkowalski/skills"
+      },
+      {
+        "title": "Rauno Freiberg – Web Interface Guidelines (disabled buttons, tooltips)",
+        "url": "https://interfaces.rauno.me/"
+      }
+    ]
+  },
+  {
+    "id": "craft-worst-case-content",
+    "category": "craft",
+    "title": "Designing against worst-case data",
+    "platform": "all",
+    "problem": "A team member card shows avatar, name, role, email, open tasks and last active. It looks perfect with 'Jane Doe · Designer · 3 tasks'. What happens with real data?",
+    "bad": {
+      "title": "Built for the demo row only",
+      "description": "With the toggle set to 'Worst case', the card shows: 'Maximiliano Fernández-Castellanos de la Vega' overflowing past the card edge. 'devops-oncall-escalations@internal.example-corp.com' pushes the layout to 520px wide on a 375px screen. '1 tasks' is pluralized wrong. '12847 tasks' is unformatted. A broken avatar shows the alt text in a 40px circle, and 'last active: null' is printed. The 'Empty' toggle shows a blank grid with no message.",
+      "why": [
+        "Demo data hides every overflow, pluralization and missing-data bug until users find them.",
+        "Unbroken strings (emails, URLs, IDs) are the most common cause of horizontal scroll on mobile.",
+        "An unhandled empty state looks like a failure to load."
+      ]
+    },
+    "good": {
+      "title": "Toggle-tested: Demo, Worst, Empty, One, Huge",
+      "description": "A dev-only segmented control switches Demo / Worst / Empty / One / Huge on the same component. With Worst: the name is clamped to 2 lines with the full name in a title attribute. The email uses overflow-wrap:anywhere and a middle-ellipsis with a Copy button. Counts read '1 task' and '12,847 tasks' (Intl.NumberFormat). A broken avatar falls back to initials on a color derived from the user id. A missing last-active date reads 'Never signed in'. Empty shows 'No teammates yet' with 'Invite teammates'. Huge (1,000 members) is virtualized. All of this is checked at 320px, 1440px and 200% zoom.",
+      "why": [
+        "Testing every value at its real limit turns surprises into design decisions.",
+        "One toggle per state makes the review fast and repeatable.",
+        "Each break is classified (Broken, Ugly or Fragile) so fixes are prioritized."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Fixture toggle in dev/Storybook",
+        "when": "Any data-driven component",
+        "tradeoffs": "Cheap and repeatable. Fixtures must track the real schema limits."
+      },
+      {
+        "name": "Property-based / fuzz rendering",
+        "when": "Design systems with many consumers",
+        "tradeoffs": "Finds unknown unknowns. Noisy without visual diffing."
+      },
+      {
+        "name": "Pseudo-localization",
+        "when": "Products shipping in several languages",
+        "tradeoffs": "Catches expansion and RTL. Doesn't cover numbers or missing data."
+      }
+    ],
+    "principles": [
+      "worst-case-content",
+      "recoverable-truncation",
+      "design-for-expansion",
+      "postels-law",
+      "graceful-degradation",
+      "intrinsic-layout"
+    ],
+    "sources": [
+      {
+        "title": "Emil Kowalski – break-ui skill",
+        "url": "https://github.com/emilkowalski/skills"
+      },
+      {
+        "title": "Vercel – Web Interface Guidelines (short, average, very long content)",
+        "url": "https://github.com/vercel-labs/web-interface-guidelines"
+      },
+      {
+        "title": "Impeccable – harden reference",
+        "url": "https://github.com/pbakaus/impeccable"
+      }
+    ]
+  },
+  {
+    "id": "craft-remove-one-accessory",
+    "category": "craft",
+    "title": "Self-critique: remove one accessory",
+    "platform": "desktop",
+    "problem": "A pricing card for the 'Team' plan is 'done', but it feels busy. How does a designer or agent decide what to take away?",
+    "bad": {
+      "title": "Every accessory kept",
+      "description": "The 'Team' card has a 'MOST POPULAR' eyebrow ribbon, a glowing 2px gradient border, a sparkle emoji in the title, a '🔥 Save 20%' badge, $24 in gradient text, 9 feature bullets each with a colored check icon, a 'Compare all features →' link, plus two buttons: 'Start free trial' (filled) and 'Talk to sales' (outlined, the same size). Mock: an 'Accessory count: 9' readout and a squint-test blur toggle that shows nothing clearly winning.",
+      "why": [
+        "Competing ornaments cancel out, so the price and primary action no longer win the squint test.",
+        "Gradient text, glows, emoji and ribbons are on most anti-slop refuse lists, and stacking them reads as template output.",
+        "Two equal CTAs split the decision at the moment of commitment."
+      ]
+    },
+    "good": {
+      "title": "Subtract, re-squint, repeat",
+      "description": "A step-through control removes one accessory per click, each step with a reason. 1: drop the glow border (elevation comes from the 1px ring shadow). 2: drop the emoji and the 🔥 badge, and show 'Save 20%' as plain text under the price. 3: the price goes to solid ink at 48px with tabular numerals. 4: cut the bullets to the 4 that differ from the Starter plan. 5: 'Talk to sales' becomes a text link. One signature stays: a quiet 'Most popular' label in the accent. The squint toggle now shows the price, then 'Start free trial'. Accessory count: 3.",
+      "why": [
+        "Subtraction gives back focus. The squint test now shows a clear first and second read.",
+        "Each removal is justified, so the review teaches rather than imposes taste.",
+        "Keeping one signature preserves character without the clutter."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Chanel rule (remove one before shipping)",
+        "when": "Every visual deliverable",
+        "tradeoffs": "Fast and repeatable. Can strip real information if applied blindly."
+      },
+      {
+        "name": "Squint/blur test",
+        "when": "Checking hierarchy",
+        "tradeoffs": "Shows what wins visually. Says nothing about copy quality."
+      },
+      {
+        "name": "Not-generic second pass (name 3 template elements, replace them)",
+        "when": "Marketing surfaces after a first draft",
+        "tradeoffs": "Raises distinctiveness. Takes longer and needs a clear brand direction."
+      }
+    ],
+    "principles": [
+      "subtractive-critique",
+      "spend-boldness-once",
+      "minimalist-design",
+      "choice-overload",
+      "von-restorff",
+      "hicks-law"
+    ],
+    "sources": [
+      {
+        "title": "Anthropic – frontend-design skill (remove one element before finishing)",
+        "url": "https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md"
+      },
+      {
+        "title": "Impeccable – distill and critique references",
+        "url": "https://github.com/pbakaus/impeccable"
+      },
+      {
+        "title": "Refactoring UI – Emphasize by de-emphasizing",
+        "url": "https://www.refactoringui.com/"
+      }
+    ]
+  }
+]

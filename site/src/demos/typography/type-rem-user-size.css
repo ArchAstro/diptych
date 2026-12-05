@@ -1,0 +1,51 @@
+.trs-root { height: 100%; display: flex; flex-direction: column; }
+.trs-val { font-variant-numeric: tabular-nums; min-width: 86px; color: var(--dk-ink); font-weight: 500; }
+.trs-stage { --root: 16px; --rem: var(--root); flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.trs-app { height: 100%; display: flex; color: var(--dk-ink); }
+.trs-app.is-narrow { flex-direction: column; }
+.trs-side { background: var(--dk-bg-2); border-right: 1px solid var(--dk-line); display: flex; flex-direction: column; gap: 1px; overflow: auto; flex: none; }
+.trs-ws { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.trs-ws__logo { border-radius: 5px; display: grid; place-items: center; background: oklch(0.55 0.17 263); color: #fff; flex: none; }
+.dk .trs-nav { display: flex; align-items: center; gap: 8px; border-radius: 6px; color: var(--dk-ink-2); text-decoration: none; white-space: nowrap; }
+.dk .trs-nav:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.dk .trs-nav[aria-current="page"] { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line); font-weight: 500; }
+.trs-nav svg { flex: none; }
+.trs-nav__l { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.trs-nav__n { color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.trs-main { flex: 1; min-width: 0; min-height: 0; overflow: auto; display: flex; flex-direction: column; }
+.trs-list { list-style: none; margin: 0; padding: 0; }
+.trs-row { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid var(--dk-line); }
+.trs-key { color: var(--dk-ink-3); font-variant-numeric: tabular-nums; flex: none; }
+.trs-title { flex: 1; min-width: 0; }
+
+/* ── Bad: px everything, fixed heights ── */
+.trs-bad { font-size: 14px; }
+.trs-bad .trs-side { width: 190px; padding: 10px 8px; }
+.trs-bad.is-narrow .trs-side { width: auto; }
+.trs-bad .trs-ws { height: 32px; padding: 0 6px; font-size: 14px; }
+.trs-bad .trs-ws__logo { width: 20px; height: 20px; font-size: 11px; }
+.dk .trs-bad .trs-nav { height: 30px; padding: 0 8px; font-size: 14px; }
+.trs-bad .trs-nav__n { font-size: 12px; }
+.trs-bad .trs-h { font-size: 16px; padding: 14px 16px 10px; border-bottom: 1px solid var(--dk-line); }
+.trs-bad .trs-row { height: 40px; padding: 0 16px; overflow: hidden; }
+.trs-bad .trs-key { font-size: 12px; }
+.trs-bad .trs-title { font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── Good: "rem" tokens (calc on --rem), min-height rows, rem breakpoint ── */
+.trs-good { font-size: calc(0.875 * var(--rem)); line-height: calc(1.25 * var(--rem)); }
+.trs-good .trs-side { width: calc(12 * var(--rem)); padding: 10px 8px; }
+.trs-good.is-narrow .trs-side { width: auto; flex-direction: row; align-items: center; gap: 4px; border-right: 0; border-bottom: 1px solid var(--dk-line); padding: 6px 8px; overflow-x: auto; scrollbar-width: none; }
+.trs-good.is-narrow .trs-ws__name, .trs-good.is-narrow .trs-nav__n { display: none; }
+.trs-good.is-narrow .trs-nav__l { overflow: visible; }
+.trs-good .trs-ws { min-height: calc(2 * var(--rem)); padding: 0 6px; }
+.trs-good .trs-ws__logo { width: calc(1.25 * var(--rem)); height: calc(1.25 * var(--rem)); font-size: calc(0.6875 * var(--rem)); }
+.dk .trs-good .trs-nav { min-height: calc(1.875 * var(--rem)); padding: 4px 8px; }
+.dk .trs-good.is-narrow .trs-nav { flex: none; }
+.trs-good .trs-nav__n { font-size: calc(0.75 * var(--rem)); }
+.trs-good .trs-h { font-size: calc(1 * var(--rem)); line-height: calc(1.5 * var(--rem)); padding: 12px 16px 8px; border-bottom: 1px solid var(--dk-line); }
+.trs-good .trs-row { min-height: calc(2.5 * var(--rem)); padding: 8px 16px; }
+.trs-good .trs-key { font-size: calc(0.75 * var(--rem)); }
+.trs-good .trs-title { text-wrap: pretty; }
+.trs-good .trs-nav svg { width: 1.1em; height: 1.1em; }
+.trs-stage .dk-note { top: auto; bottom: 10px; }
+.trs-good.is-narrow .trs-side { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }

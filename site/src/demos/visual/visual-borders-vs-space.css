@@ -1,0 +1,71 @@
+.vbs-root { height: 100%; position: relative; }
+.vbs-scroll { height: 100%; overflow: auto; padding: 16px 16px 56px; }
+.vbs-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.vbs-head h2 { font-size: 16px; }
+.vbs-sub { color: var(--dk-ink-2); font-size: 12px; }
+.vbs-filter-wrap { margin-left: auto; position: relative; }
+.dk .vbs-filter { display: inline-flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 7px; font-weight: 500; }
+.vbs-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 20; min-width: 190px; padding: 4px; border-radius: 10px; }
+.vbs-pop__item { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 6px; cursor: pointer; }
+.vbs-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+.vbs-kpi__label { font-size: 12px; color: var(--dk-ink-2); }
+.vbs-kpi__row { display: flex; align-items: baseline; gap: 6px; }
+.vbs-kpi__value { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.vbs-kpi__delta { font-size: 12px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.vbs-lower { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.vbs-h { font-size: 13px; font-weight: 600; }
+.vbs-chart { width: 100%; height: 120px; display: block; }
+.vbs-feed { list-style: none; margin: 0; padding: 0; }
+.vbs-feed__row { display: flex; align-items: center; gap: 8px; }
+.vbs-feed__text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.vbs-feed__when { color: var(--dk-ink-3); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ── Bad: boxitis ─────────────────────────────── */
+.vbs-bad .vbs-head { border: 1px solid #ccc; padding: 10px 12px; }
+.vbs-bad .vbs-filter { border: 1px solid #ccc; background: #fff; }
+.vbs-bad .vbs-pop { border: 1px solid #ccc; background: #fff; border-radius: 0; }
+.vbs-bad .vbs-pop__item { border: 1px solid #ccc; border-radius: 0; margin-top: -1px; }
+.vbs-bad .vbs-kpis { border: 1px solid #ccc; padding: 8px; gap: 8px; margin-top: 8px; }
+.vbs-bad .vbs-kpi { border: 1px solid #ccc; padding: 8px 10px; }
+.vbs-bad .vbs-kpi__label { border-bottom: 1px solid #ccc; padding-bottom: 4px; margin-bottom: 4px; }
+.vbs-bad .vbs-lower { border: 1px solid #ccc; padding: 8px; gap: 8px; margin-top: 8px; }
+.vbs-bad .vbs-panel { border: 1px solid #ccc; padding: 8px; }
+.vbs-bad .vbs-h { border-bottom: 1px solid #ccc; padding-bottom: 6px; margin-bottom: 8px; }
+.vbs-bad .vbs-chart-box { border: 1px solid #ccc; padding: 8px; }
+.vbs-bad .vbs-chart rect { fill: #4655e6; }
+.vbs-bad .vbs-feed { border: 1px solid #ccc; }
+.vbs-bad .vbs-feed__row { border: 1px solid #ccc; padding: 6px 8px; }
+
+/* ── Good: space, then tint, then a hairline ─── */
+.vbs-good .vbs-scroll { padding: 20px 20px 56px; }
+.vbs-good .vbs-filter {
+  border: 1px solid #8f95a1; /* ≥3:1 against white: it's an input */
+  background: #fff;
+  transition: background-color 120ms ease, transform 140ms var(--dk-ease);
+}
+.vbs-good .vbs-filter:hover { background: var(--dk-bg-2); }
+.vbs-good .vbs-filter:active { transform: scale(0.97); }
+.vbs-good .vbs-pop {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(16 24 40 / 0.06),
+    0 1px 2px rgb(16 24 40 / 0.06),
+    0 4px 8px -2px rgb(16 24 40 / 0.08),
+    0 16px 32px -8px rgb(16 24 40 / 0.18);
+  animation: dk-pop 160ms var(--dk-ease) both;
+  transform-origin: top right;
+}
+.vbs-good .vbs-pop__item:hover { background: var(--dk-bg-2); }
+.vbs-good .vbs-pop__item input { accent-color: var(--dk-accent); }
+.vbs-good .vbs-kpis { gap: 24px 24px; margin-top: 24px; }
+.vbs-good .vbs-kpi { background: var(--dk-bg-2); border-radius: 10px; padding: 12px 14px; }
+.vbs-good .vbs-kpi__label { margin-bottom: 4px; }
+.vbs-good .vbs-lower { gap: 32px; margin-top: 32px; }
+.vbs-good .vbs-h { margin-bottom: 12px; }
+.vbs-good .vbs-chart rect { fill: oklch(0.62 0.16 270); }
+.vbs-good .vbs-chart rect:hover { fill: oklch(0.5 0.19 270); }
+.vbs-good .vbs-feed__row { padding: 6px 0; }
+.vbs-good .vbs-feed__row + .vbs-feed__row { border-top: 1px solid #eceef1; }
+
+/* x-ray: paint every border red */
+.vbs-root.is-xray .vbs-scroll * { border-color: #e11d48 !important; }

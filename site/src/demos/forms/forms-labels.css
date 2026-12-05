@@ -1,0 +1,72 @@
+.flab-root {
+  height: 100%;
+  overflow: auto;
+  background: var(--dk-bg-2);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 20px 16px;
+}
+.flab-card {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.flab-title { font-size: 17px; }
+.flab-sub { color: var(--dk-ink-2); margin-top: -10px !important; }
+.flab-submit { height: 36px; margin-top: 4px; align-self: stretch; }
+
+/* bad */
+.flab-card--bad { gap: 10px; }
+.flab-bad-field { display: flex; flex-direction: column; gap: 4px; }
+.flab-bad-input {
+  height: 38px;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: #f1f2f4;
+  padding: 0 12px;
+  font-size: 13px;
+  color: var(--dk-ink);
+}
+.flab-bad-input::placeholder { color: #b9bdc5; }
+.flab-bad-input--fake::placeholder { color: #3a3e45; }
+.flab-bad-input:focus { outline: none; background: #e9ebef; }
+.flab-bad-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--dk-danger); }
+.flab-bad-err { color: var(--dk-danger); font-size: 11px; }
+.flab-done { color: var(--dk-success); font-size: 12px; text-align: center; }
+
+/* good */
+.flab-field { display: flex; flex-direction: column; gap: 4px; }
+.flab-label { font-weight: 600; font-size: 13px; cursor: pointer; align-self: flex-start; }
+.flab-hint { font-size: 12px; color: var(--dk-ink-2); margin-top: -2px; }
+.flab-err {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: var(--dk-danger);
+  font-size: 12px;
+  font-weight: 500;
+}
+.flab-err svg { flex: none; margin-top: 1px; }
+.flab-input { height: 36px; font-size: 13px; margin-top: 2px; }
+.flab-input--narrow { width: calc(6ch + 22px); }
+.flab-field.is-error { border-left: 3px solid var(--dk-danger); padding-left: 10px; margin-left: -13px; }
+.flab-success {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--dk-success-2);
+  color: #14663f;
+  animation: dk-fade 200ms ease both;
+}
+.flab-success svg { flex: none; margin-top: 1px; }

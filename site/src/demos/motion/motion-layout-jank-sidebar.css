@@ -1,0 +1,60 @@
+.moj-app { position: absolute; inset: 0; overflow: hidden; --slow: 1; }
+
+/* sidebar content (shared) */
+.moj-nav { display: flex; flex-direction: column; gap: 2px; padding: 10px 8px; width: 200px; }
+.moj-ws { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 6px; margin-bottom: 6px; font-weight: 600; }
+.moj-ws__logo { width: 26px; height: 26px; flex: none; border-radius: 7px; display: grid; place-items: center; background: oklch(0.55 0.17 263); color: #fff; font-size: 12px; }
+.moj-item { display: flex; align-items: center; gap: 12px; height: 32px; padding: 0 11px; border-radius: 7px; color: var(--dk-ink-2); text-decoration: none; }
+.moj-item svg { flex: none; }
+.moj-item:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.moj-item.is-active { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line); font-weight: 500; }
+.moj-label { min-width: 0; }
+
+/* main + heavy table */
+.moj-main { display: flex; flex-direction: column; min-width: 0; height: 100%; background: #fff; }
+.moj-head { display: flex; align-items: center; gap: 8px; height: 44px; flex: none; padding: 0 10px 0 6px; border-bottom: 1px solid var(--dk-line); }
+.moj-scroll { flex: 1; min-height: 0; overflow: auto; }
+.moj-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.moj-table th { text-align: left; font-weight: 500; font-size: 11.5px; color: var(--dk-ink-2); height: 30px; padding: 0 8px; border-bottom: 1px solid var(--dk-line); background: var(--dk-bg-2); position: sticky; top: 0; }
+.moj-table td { padding: 7px 8px; border-bottom: 1px solid var(--dk-line); vertical-align: top; line-height: 1.35; }
+.moj-key { color: var(--dk-ink-3); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.moj-status { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--dk-ink-2); }
+
+/* Bad: width transition. Labels wrap and squash; the table re-lays-out every frame. */
+.moj-app--bad { display: flex; }
+.moj-app--bad .moj-side {
+  flex: none;
+  width: 200px;
+  overflow: hidden;
+  background: var(--dk-bg-2);
+  border-right: 1px solid var(--dk-line);
+  transition: width calc(300ms * var(--slow)) ease;
+}
+.moj-app--bad[data-collapsed] .moj-side { width: 56px; }
+.moj-app--bad .moj-nav { width: auto; }
+.moj-app--bad .moj-main { flex: 1; }
+
+/* Good: grid column switches once; the panel slides with transforms on top. */
+.moj-app--good { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+.moj-app--good[data-rail] { grid-template-columns: 56px minmax(0, 1fr); }
+.moj-spacer { grid-column: 1; }
+.moj-app--good .moj-main { grid-column: 2; grid-row: 1; }
+.moj-panel {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 200px;
+  overflow: hidden;
+  background: var(--dk-bg-2);
+  border-right: 1px solid var(--dk-line);
+}
+.moj-app--good[data-rail] .moj-panel { transform: translateX(-144px); }
+.moj-app--good[data-rail] .moj-nav { transform: translateX(144px); }
+.moj-app--good[data-rail] .moj-label { opacity: 0; }
+.moj-app--good .moj-label { white-space: nowrap; }
+
+/* frame meter in the demo strip */
+.moj-meter { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-variant-numeric: tabular-nums; color: var(--dk-ink-2); }
+.moj-meter canvas { width: 96px; height: 18px; border-radius: 3px; background: #fff; border: 1px solid var(--dk-line); }

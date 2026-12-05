@@ -1,0 +1,45 @@
+.mta-root { height: 100%; display: flex; flex-direction: column; padding-bottom: var(--safe-bottom, 16px); background: var(--md-surface, #fdfbff); --mta-ease: cubic-bezier(0.2, 0, 0, 1); }
+.mta-app { flex: 1; min-height: 0; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+.mta-root .mta-top { height: calc(56px + var(--safe-top, 28px)); flex: none; }
+.mta-root .mta-top h1 { font-size: 20px; }
+
+.mta-tabs { position: relative; flex: none; display: grid; grid-template-columns: repeat(3, 1fr); height: 46px; border-bottom: 1px solid #e3e1ec; }
+.dk .mta-tab { font-size: 14px; font-weight: 500; color: #46464f; height: 100%; }
+.dk .mta-tab[aria-selected="true"] { color: var(--md-primary, #4655e6); }
+.dk .mta-tab:active { background: rgb(70 85 230 / 0.08); }
+.mta-ind { position: absolute; left: 0; bottom: -1px; width: calc(100% / 3); height: 3px; display: flex; justify-content: center; transform: translateX(calc(var(--idx) * 100%)); pointer-events: none; }
+.mta-ind > span { width: 56%; height: 3px; border-radius: 3px 3px 0 0; background: var(--md-primary, #4655e6); }
+.mta-ind--good { transition: transform calc(300ms * var(--k, 1)) var(--mta-ease); }
+.mta-root[data-instant="true"] .mta-ind--good { transition: none; }
+
+.mta-scroll { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.mta-panel { background: var(--md-surface, #fdfbff); }
+.mta-pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; }
+.mta-desc { font-size: 14px; line-height: 1.45; color: #303037; }
+.mta-progress { height: 6px; border-radius: 3px; background: #e6e5f2; overflow: hidden; }
+.mta-progress > span { display: block; height: 100%; background: var(--md-primary, #4655e6); border-radius: 3px; }
+.mta-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mta-stats > div { background: var(--md-surface-2, #f1f0f8); border-radius: 12px; padding: 8px 10px; font-size: 12px; color: #5d5d68; display: flex; flex-direction: column; }
+.mta-stats b { font-size: 16px; color: #1b1b21; font-weight: 600; }
+.dk .mta-list { list-style: none; margin: 0; padding: 4px 0; }
+.mta-list > li { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 16px; }
+.mta-ik { font-size: 12px; color: #77767f; width: 54px; flex: none; font-variant-numeric: tabular-nums; }
+.mta-it { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.mta-act .mta-it { font-size: 13.5px; }
+.mta-at { font-size: 12px; color: #77767f; }
+.mta-members { padding: 12px 16px 16px; border-top: 8px solid var(--md-surface-2, #f1f0f8); }
+.mta-mlabel { font-size: 12px; font-weight: 500; color: #5d5d68; margin-bottom: 8px; }
+.mta-avs { display: flex; gap: 6px; }
+
+/* ── Bad: crossfade variant overlaps both panels ── */
+.mta-bad-stage { position: relative; touch-action: pan-y; }
+.mta-bad-out { position: absolute; inset: 0 0 auto 0; animation: mta-fade-out calc(400ms * var(--k, 1)) linear both; pointer-events: none; background: transparent; }
+.mta-bad-in { animation: mta-fade-in calc(400ms * var(--k, 1)) linear both; }
+.mta-bad-out, .mta-bad-in { background: transparent; }
+@keyframes mta-fade-out { to { opacity: 0; } }
+@keyframes mta-fade-in { from { opacity: 0; } }
+
+/* ── Good: stacked in one grid cell; WAAPI drives the shared axis ── */
+.mta-stage { display: grid; grid-template-columns: minmax(0, 1fr); touch-action: pan-y; overflow: hidden; }
+.mta-gpanel { grid-area: 1 / 1; min-width: 0; opacity: 0; pointer-events: none; }
+.mta-gpanel[data-active="true"] { opacity: 1; pointer-events: auto; }

@@ -1,0 +1,110 @@
+.pg-root { height: 100%; display: flex; flex-direction: column; position: relative; }
+.pg-main { flex: 1; min-height: 0; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--dk-bg-2); }
+
+.pg-banner {
+  position: relative;
+  min-height: 214px;
+  border-radius: 14px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  cursor: crosshair;
+  isolation: isolate;
+}
+.pg-banner__copy { display: flex; flex-direction: column; gap: 6px; position: relative; z-index: 1; }
+.pg-banner--bad .pg-banner__copy { width: 100%; align-items: center; text-align: center; }
+.pg-banner--bad h2 { font-size: 28px; }
+.pg-banner--good .pg-banner__copy { max-width: 62%; align-items: flex-start; }
+.pg-banner h2 { font-size: 22px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 650; }
+.pg-banner p { font-size: 13px; opacity: 0.92; max-width: 340px; }
+.pg-eyebrow { font-size: 10.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+.dk .pg-cta-good,
+.dk .pg-cta-bad {
+  margin-top: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: transform 140ms var(--dk-ease), background-color 150ms ease;
+}
+.dk .pg-cta-good { background: #fff; color: #2a1d4f; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.dk .pg-cta-good:hover { background: #f3f0ff; }
+.dk .pg-cta-bad { background: linear-gradient(90deg, #ff00ff, #00ffff); color: #fff; }
+.dk .pg-cta-good:active,
+.dk .pg-cta-bad:active { transform: scale(0.97); }
+.dk .pg-cta-good:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+.pg-edges {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 6px;
+  border-radius: 7px;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--dk-ink-2);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+.pg-probe {
+  position: absolute;
+  z-index: 3;
+  transform: translate(10px, -130%);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  background: #1b1d22;
+  color: #fff;
+  font-size: 10.5px;
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.pg-probe i { width: 10px; height: 10px; border-radius: 3px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.5); }
+
+.pg-row { display: flex; gap: 12px; align-items: stretch; }
+.pg-dark {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  min-height: 120px;
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  overflow: hidden;
+  isolation: isolate;
+}
+.pg-dark > * { position: relative; z-index: 1; }
+.pg-dark b { font-size: 15px; }
+.pg-dark__sub { font-size: 12px; opacity: 0.75; }
+.pg-dark--bad { background: radial-gradient(circle at 25% 10%, #0b1a4a, #000000 75%); }
+.pg-dark--good { background: radial-gradient(in oklab circle at 25% 10%, oklch(0.36 0.09 285), oklch(0.22 0.04 285) 75%); }
+
+.pg-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.09;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 1.2 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pg-mid { width: 104px; flex: none; display: flex; flex-direction: column; gap: 3px; padding: 10px; border-radius: 12px; background: #fff; border: 1px solid var(--dk-line); }
+.pg-mid__sw { height: 44px; border-radius: 7px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); margin-bottom: 4px; }
+.pg-gray { color: #b42318; font-weight: 600; }

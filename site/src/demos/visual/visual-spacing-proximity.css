@@ -1,0 +1,36 @@
+.vsp-root { height: 100%; position: relative; }
+.vsp-scroll { height: 100%; overflow: auto; }
+.vsp-form { max-width: 420px; padding: 20px 20px 56px; }
+.vsp-field { display: flex; flex-direction: column; }
+.vsp-label { font-weight: 500; font-size: 13px; }
+.vsp-h { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.vsp-check { display: flex; align-items: center; gap: 8px; color: var(--dk-ink-2); }
+.vsp-rule { border: 0; height: 1px; background: var(--dk-line); margin: 0; }
+
+.vsp-gap { position: relative; flex: none; }
+.vsp-gap.is-shown { background: rgb(236 72 153 / 0.16); box-shadow: inset 0 1px 0 rgb(236 72 153 / 0.5), inset 0 -1px 0 rgb(236 72 153 / 0.5); }
+.vsp-gap.is-shown.is-off { background: rgb(234 88 12 / 0.28); box-shadow: inset 0 1px 0 #ea580c, inset 0 -1px 0 #ea580c; }
+.vsp-gap__tag {
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  transform: translate(100%, -50%);
+  font-size: 10px;
+  line-height: 1;
+  padding: 2px 4px;
+  border-radius: 4px;
+  background: #db2777;
+  color: #fff;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  z-index: 2;
+}
+.vsp-gap.is-off .vsp-gap__tag { background: #ea580c; }
+
+/* Bad: everything a hair off */
+.vsp-bad .vsp-h { font-size: 15px; }
+
+/* Good */
+.vsp-h--danger { color: var(--dk-danger); background: var(--dk-danger-2); padding: 6px 10px; border-radius: 6px; margin: 0 -10px; }
+.vsp-danger__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.dk .vsp-danger__btn { color: var(--dk-danger); }

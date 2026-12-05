@@ -1,0 +1,31 @@
+.sss { position: relative; height: 100%; }
+.sss .sss-side { width: 160px; }
+.sss-h { font-size: 14px; }
+.sss-quick { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); color: var(--dk-ink-3); }
+.sss-quick__in { flex: 1; border: 0; outline: none; background: transparent; height: 100%; }
+.sss-quick:focus-within { background: var(--dk-bg-2); color: var(--dk-accent); }
+.sss-list { list-style: none; margin: 0; padding: 0; }
+.sss-row { display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); color: var(--dk-ink); cursor: default; transition: background-color 800ms ease; }
+.sss-row > svg { color: var(--dk-ink-3); }
+.sss-row:hover { background: var(--dk-bg-2); }
+.sss-row.is-new { background: var(--dk-accent-2); transition: none; }
+.sss-settings { padding: 20px; max-width: 460px; }
+.sss-saved { display: inline-flex; align-items: center; gap: 4px; color: var(--dk-success); font-size: 12.5px; font-weight: 500; white-space: nowrap; animation: dk-fade 200ms ease both; }
+.sss-lead { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 10px; border: 1px solid var(--dk-line-2); border-radius: 7px; }
+.sss .sss-create { min-width: 128px; }
+.sss .sss-crumb { color: var(--dk-ink-2); border-radius: 5px; padding: 2px 4px; }
+.sss .sss-crumb:hover { color: var(--dk-ink); background: var(--dk-bg-3); }
+.sss-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 24px; animation: sss-land 320ms var(--dk-ease) both; }
+@keyframes sss-land { from { opacity: 0; transform: translateY(6px); } }
+.sss-empty__icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--dk-accent-2); color: var(--dk-accent); }
+.sss-empty h3 { font-size: 16px; }
+.sss-empty__acts { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 6px; }
+
+/* Bad: confetti takeover */
+.sss-party { position: absolute; inset: 0; z-index: 70; background: rgb(255 255 255 / 0.94); display: grid; place-items: center; overflow: hidden; animation: dk-fade 200ms ease both; }
+.sss-party i { position: absolute; top: -20px; height: 12px; border-radius: 2px; animation-name: sss-fall; animation-timing-function: cubic-bezier(0.3, 0.6, 0.6, 1); animation-iteration-count: infinite; }
+@keyframes sss-fall { to { transform: translateY(560px) rotate(540deg); opacity: 0.4; } }
+.sss-party__card { position: relative; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sss-party__emoji { font-size: 56px; line-height: 1; }
+.sss-party h2 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; background: linear-gradient(90deg, #ff3d8b, #ffb300, #4655e6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sss-party .dk-btn { min-width: 120px; }

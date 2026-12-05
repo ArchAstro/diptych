@@ -1,0 +1,51 @@
+.pdn { position: relative; height: 100%; }
+.pdn-chat { height: 100%; display: flex; flex-direction: column; background: #fff; }
+.pdn-chat__head { height: 44px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 16px; border-bottom: 1px solid var(--dk-line); font-weight: 600; }
+.pdn-msgs { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 14px; }
+.pdn-msg { display: flex; gap: 10px; align-items: flex-start; }
+.pdn-msg__meta { font-size: 12px; color: var(--dk-ink-3); }
+.pdn-msg__meta b { color: var(--dk-ink); margin-right: 4px; }
+.pdn .pdn-link { color: #1264a3; text-decoration: underline; text-underline-offset: 2px; }
+.pdn-unfurl { display: flex; gap: 10px; align-items: center; margin-top: 6px; padding: 8px 12px; border-left: 3px solid var(--dk-line-2); background: var(--dk-bg-2); border-radius: 0 6px 6px 0; }
+.pdn-compose { margin: 0 16px 14px; height: 38px; display: flex; align-items: center; padding: 0 12px; border: 1px solid var(--dk-line-2); border-radius: 8px; color: var(--dk-ink-3); }
+
+/* Bad */
+.pdn-403 { height: 100%; padding: 28px 32px; font-family: "Times New Roman", Times, serif; color: #000; background: #fff; }
+.pdn-403 h1 { font-family: inherit; font-size: 30px; font-weight: 700; letter-spacing: 0; margin-bottom: 14px; }
+.pdn-403 p { font-size: 15px; }
+.pdn-403 hr { margin: 18px 0 8px; border: 0; border-top: 1px solid #aaa; }
+.pdn-403__srv { font-size: 13px; font-style: italic; }
+
+/* Good */
+.pdn-wrap { height: 100%; overflow: auto; display: grid; place-items: center; padding: 20px; background: var(--dk-bg-2); }
+.pdn-card { width: min(400px, 100%); background: #fff; border: 1px solid var(--dk-line); border-radius: 14px; box-shadow: var(--dk-shadow); padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; animation: dk-pop 220ms var(--dk-ease) both; }
+.pdn-card h2 { font-size: 17px; outline: none; }
+.pdn-lock { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--dk-bg-3); color: var(--dk-ink-2); }
+.pdn-acct { font-size: 12.5px; color: var(--dk-ink-2); }
+.pdn-acct b { color: var(--dk-ink); font-weight: 500; }
+.pdn-acctwrap { position: relative; display: inline-block; }
+.pdn .pdn-textbtn { color: var(--dk-accent); font-weight: 500; border-radius: 4px; }
+.pdn .pdn-textbtn:hover { text-decoration: underline; }
+.pdn-acctmenu { top: calc(100% + 4px); left: 50%; translate: -50% 0; width: 250px; text-align: left; transform-origin: top center; }
+.pdn-warn { display: flex; gap: 6px; align-items: flex-start; text-align: left; font-size: 12px; color: var(--dk-warn); background: var(--dk-warn-2); padding: 7px 10px; border-radius: 8px; }
+.pdn-warn svg { flex: none; margin-top: 1px; }
+.pdn-form { width: 100%; display: flex; flex-direction: column; gap: 6px; text-align: left; margin-top: 4px; }
+.pdn-form .dk-btn { align-self: stretch; height: 34px; }
+
+.pdn-owner { height: 100%; display: flex; flex-direction: column; }
+.pdn-inbox { list-style: none; margin: 0; padding: 0; }
+.pdn-req { display: flex; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--dk-line); background: var(--dk-accent-2); animation: dk-fade 200ms ease both; }
+.pdn-req blockquote { margin: 6px 0 0; padding: 6px 10px; background: #fff; border-radius: 8px; border: 1px solid var(--dk-line); color: var(--dk-ink-2); }
+.pdn-req__acts { margin-top: 10px; }
+.pdn-split { position: relative; display: inline-flex; }
+.pdn-split > .dk-btn:first-child { border-radius: 7px 0 0 7px; }
+.pdn-split > .dk-btn--icon { border-radius: 0 7px 7px 0; border-left-color: rgb(255 255 255 / 0.35) !important; }
+.pdn-rolemenu { top: calc(100% + 4px); left: 0; min-width: 170px; }
+.pdn-check { margin-left: auto; color: var(--dk-accent); }
+.pdn-decided { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--dk-success); }
+.pdn-decided.is-denied { color: var(--dk-ink-2); }
+.pdn-ctl .fbs-democtl { top: auto; bottom: 12px; }
+
+.pdn-doc { padding: 24px 28px; display: flex; flex-direction: column; gap: 6px; animation: dk-fade 220ms ease both; }
+.pdn-doc h2 { font-size: 22px; }
+.pdn-doc ol { margin: 10px 0 0; padding-left: 20px; line-height: 1.9; }

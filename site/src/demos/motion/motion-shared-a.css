@@ -1,0 +1,103 @@
+/* Dashed "demo control" strip shared by motion set A. Lab chrome, not product UI. */
+.mla {
+  flex: none;
+  position: relative;
+  z-index: 90;
+  margin: 6px 8px 8px;
+  padding: 5px 6px 6px;
+  border: 1px dashed #b9bec8;
+  border-radius: 9px;
+  background: repeating-linear-gradient(-45deg, #fafbfc 0 6px, #f4f5f8 6px 12px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: "Geist Variable", -apple-system, system-ui, sans-serif;
+  font-size: 11px;
+  color: #3d424c;
+  line-height: 1.2;
+}
+.mla__row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 22px; }
+.mla__tag {
+  font: 600 9.5px/1 "Geist Mono Variable", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a909b;
+  padding: 0 2px;
+}
+.mla__seg { display: inline-flex; align-items: center; gap: 2px; padding: 2px; border-radius: 6px; background: #e8eaee; }
+.mla__seglabel { padding: 0 4px 0 3px; color: #5c626d; font-weight: 500; }
+.dk .mla__segbtn {
+  height: 18px;
+  min-width: 24px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font: 600 10.5px/1 "Geist Mono Variable", ui-monospace, monospace;
+  color: #5c626d;
+  font-variant-numeric: tabular-nums;
+}
+.dk .mla__segbtn[aria-checked="true"] { background: #fff; color: #16181d; box-shadow: 0 1px 2px rgb(16 24 40 / 0.12); }
+.dk .mla-btn {
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #d3d6dc;
+  font-weight: 500;
+  font-size: 11px;
+  white-space: nowrap;
+  transition: transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dk .mla-btn:hover { background: #f6f7f9; }
+.dk .mla-btn:active { transform: scale(0.97); }
+.dk .mla-btn[aria-pressed="true"] { background: #16181d; color: #fff; border-color: #16181d; }
+.dk .mla-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 6px 0 4px;
+  border-radius: 6px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.dk .mla-switch:hover:not(:disabled) { background: rgb(0 0 0 / 0.04); }
+.dk .mla-switch:disabled { cursor: default; }
+.mla-switch__track { width: 22px; height: 13px; border-radius: 999px; background: #c9cdd4; position: relative; transition: background-color 150ms ease; }
+.mla-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.mla-switch[aria-pressed="true"] .mla-switch__track { background: #4655e6; }
+.mla-switch[aria-pressed="true"] .mla-switch__thumb { transform: translateX(9px); }
+.mla__os { font: 600 9px/1 ui-monospace, monospace; padding: 2px 3px; border-radius: 3px; background: #dfe2ff; color: #3a48d6; }
+.mla__chip {
+  display: block;
+  font: 500 10px/1.35 "Geist Mono Variable", ui-monospace, monospace;
+  color: #2b2f37;
+  background: #fff;
+  border: 1px solid #e1e4e9;
+  border-radius: 5px;
+  padding: 3px 6px;
+  overflow-wrap: anywhere;
+}
+.mla__chip b { color: #b42318; font-weight: 600; }
+.mla__chip i { font-style: normal; color: #13774a; font-weight: 600; }
+.mla__readout { font: 500 10.5px/1 "Geist Mono Variable", ui-monospace, monospace; font-variant-numeric: tabular-nums; color: #3d424c; white-space: nowrap; }
+.mla--compact { margin: 4px 6px 6px; padding: 4px 5px 5px; gap: 4px; }
+.mla--compact .mla__row { gap: 4px; }
+.mla--compact .mla__chip { font-size: 9.5px; }
+@media (prefers-reduced-motion: reduce) {
+  .mla-switch__thumb, .dk .mla-btn { transition: none; }
+}
+.mla__row--extra { min-height: 18px; gap: 8px; flex-wrap: nowrap; overflow: hidden; }
+.dk .mla__range { width: 70px; height: 14px; accent-color: #4655e6; margin: 0; }
+/* phones: one tight row */
+.dk .mla--compact .mla-btn { padding: 0 6px; font-size: 10.5px; }
+.dk .mla--compact .mla-switch { padding: 0 3px 0 2px; gap: 4px; font-size: 10.5px; }
+.dk .mla--compact .mla__segbtn { min-width: 20px; padding: 0 3px; }

@@ -1,0 +1,68 @@
+.sst-scroll { height: 100%; overflow: auto; }
+.sst-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--dk-line); }
+.sst-crumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--dk-ink-2); }
+.sst-dot { width: 8px; height: 8px; border-radius: 2px; background: oklch(0.6 0.16 263); }
+.sst-title { font-size: 18px; letter-spacing: -0.015em; }
+.sst-range { display: inline-flex; padding: 2px; gap: 2px; background: var(--dk-bg-3); border-radius: 8px; flex: none; }
+.dk .sst-range button { height: 26px; padding: 0 10px; border-radius: 6px; font-weight: 500; color: var(--dk-ink-2); font-size: 12px; transition: background-color 150ms ease; }
+.dk .sst-range button[aria-checked="true"] { background: #fff; color: var(--dk-ink); box-shadow: 0 1px 2px rgb(16 24 40 / 0.1); }
+.sst-cards { display: flex; }
+.sst-card { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sst-clabel { font-size: 12px; color: var(--dk-ink-2); font-weight: 500; }
+.sst-cvalue { font-size: 26px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sst-delta { font-size: 12px; margin-top: 4px; }
+.sst-delta.is-up { color: var(--dk-success); }
+.sst-delta.is-down { color: var(--dk-ink-2); }
+.sst-h2 { font-size: 14px; }
+.sst-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--dk-line); border-radius: 10px; overflow: hidden; }
+.sst-row + .sst-row { border-top: 1px solid var(--dk-line); }
+.dk .sst-rowin { display: flex; align-items: center; width: 100%; text-align: left; transition: background-color 120ms ease; }
+.dk .sst-rowin:hover { background: var(--dk-bg-2); }
+.sst-rowtext { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dk-ink-2); }
+.sst-who { color: var(--dk-ink); font-weight: 500; }
+.sst-target { color: var(--dk-ink); }
+.sst-when { flex: none; font-size: 12px; color: var(--dk-ink-3); margin-left: 12px; font-variant-numeric: tabular-nums; }
+
+/* ── Bad: four engineers, four sets of numbers ── */
+.sst-bad .sst-header { padding: 18px 22px; }
+.sst-bad .sst-crumb { margin-bottom: 3px; }
+.sst-bad .sst-body { padding: 27px 18px 30px; }
+.sst-bad .sst-card--0 { padding: 13px; margin-right: 14px; }
+.sst-bad .sst-card--1 { padding: 15px; margin-right: 19px; }
+.sst-bad .sst-card--2 { padding: 20px; }
+.sst-bad .sst-cvalue { margin-top: 7px; }
+.sst-bad .sst-card--2 .sst-cvalue { margin-top: 11px; }
+.sst-bad .sst-h2 { margin-top: 30px; margin-bottom: 11px; }
+.dk .sst-bad .sst-rowin { padding: 7px 13px; gap: 11px; }
+
+/* ── Good: every value is a token ── */
+.sst-good { --s-100: 8px; --s-150: 12px; --s-200: 16px; --s-300: 24px; --s-400: 32px; --s-600: 48px; }
+.sst-good .sst-header { padding: var(--s-300) var(--s-400); }
+.sst-good .sst-crumb { margin-bottom: 4px; }
+.sst-good .sst-body { padding: var(--s-400) var(--s-400) var(--s-600); }
+.sst-good .sst-cards { gap: var(--s-300); }
+.sst-good .sst-card { padding: var(--s-300); }
+.sst-good .sst-cvalue { margin-top: var(--s-100); }
+.sst-good .sst-h2 { margin-top: var(--s-600); margin-bottom: var(--s-200); }
+.dk .sst-good .sst-rowin { padding: var(--s-150) var(--s-200); gap: var(--s-150); }
+.sst-good .sst-card { transition: box-shadow 150ms ease, border-color 150ms ease; }
+.sst-good .sst-card:hover { border-color: var(--dk-line-2); box-shadow: 0 1px 2px rgb(16 24 40 / 0.06); }
+
+/* legend */
+.sst-legend {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 40;
+  background: #1b1d22;
+  color: #fff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: var(--dk-shadow);
+  animation: dk-pop 180ms var(--dk-ease) both;
+}
+.sst-legend__h { font-size: 10.5px; color: rgb(255 255 255 / 0.65); margin-bottom: 6px; font-weight: 500; }
+.sst-legend__scale { display: flex; gap: 4px; flex-wrap: wrap; max-width: 260px; }
+.sst-legend__scale span { font: 600 10.5px/1 "Geist Mono Variable", ui-monospace, monospace; padding: 4px 5px; border-radius: 4px; background: rgb(255 255 255 / 0.1); color: rgb(255 255 255 / 0.45); }
+.sst-legend__scale span.is-used { background: #db2777; color: #fff; }
+.sst-legend__scale span.is-off { background: #ea580c; color: #fff; }

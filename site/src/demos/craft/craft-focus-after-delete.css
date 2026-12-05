@@ -1,0 +1,116 @@
+.cfd-root { position: relative; height: 100%; display: flex; flex-direction: column; outline: none; }
+.cfd-root:focus { outline: none; }
+.cfd-top {
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 10px;
+  border-bottom: 1px solid var(--dk-line);
+  background: var(--dk-bg-2);
+}
+.dk .cfd-ws { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 6px; border-radius: 6px; font-weight: 600; }
+.dk .cfd-ws:hover { background: var(--dk-bg-3); }
+.cfd-ws__logo { width: 20px; height: 20px; border-radius: 5px; display: grid; place-items: center; background: oklch(0.55 0.17 263); color: #fff; font-size: 11px; }
+.cfd-nav { display: flex; gap: 2px; margin-left: 6px; }
+.cfd-nav a { color: var(--dk-ink-2); text-decoration: none; padding: 4px 8px; border-radius: 6px; }
+.cfd-nav a:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.cfd-nav a[aria-current="page"] { color: var(--dk-ink); font-weight: 500; background: #fff; box-shadow: 0 0 0 1px var(--dk-line); }
+.dk .cfd-me { border-radius: 50%; display: grid; }
+
+.cfd-main { flex: 1; min-height: 0; overflow: auto; padding: 10px 16px 6px; display: flex; flex-direction: column; }
+.cfd-head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cfd-h { font-size: 15px; }
+.cfd-keys { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; margin-left: 6px; }
+.cfd-root kbd {
+  font-family: inherit;
+  font-size: 10.5px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--dk-line-2);
+  border-bottom-width: 2px;
+  color: var(--dk-ink-2);
+}
+.cfd-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--dk-line); border-radius: 10px; overflow: hidden; }
+.cfd-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 31px;
+  padding: 0 2px 0 12px;
+  border-top: 1px solid var(--dk-line);
+  white-space: nowrap;
+}
+.cfd-row:first-child { border-top: 0; }
+.cfd-row:hover { background: var(--dk-bg-2); }
+.cfd-row__ic { color: var(--dk-ink-3); flex: none; }
+.cfd-row__name { font-weight: 500; }
+.cfd-row__q { flex: 1; color: var(--dk-ink-3); font-size: 12px; }
+.dk .cfd-del {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  color: var(--dk-ink-3);
+  flex: none;
+  transition: background-color 120ms ease, transform 120ms var(--dk-ease);
+}
+.dk .cfd-del:hover { background: var(--dk-danger-2); color: var(--dk-danger); }
+.dk .cfd-del:active { transform: scale(0.94); }
+/* Make focus obvious in this demo even after a mouse click */
+.dk .cfd-del:focus { outline: 2px solid var(--dk-accent); outline-offset: 0; color: var(--dk-danger); }
+.cfd-root--good .cfd-row:focus-within { background: var(--dk-accent-2); }
+.cfd-row__kbd { visibility: hidden; }
+.cfd-row:focus-within .cfd-row__kbd { visibility: visible; }
+
+.cfd-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--dk-ink-2);
+  border: 1px dashed var(--dk-line-2);
+  border-radius: 10px;
+  min-height: 120px;
+}
+.dk .cfd-cta:focus { outline: 2px solid var(--dk-accent); outline-offset: 2px; }
+
+.cfd-live { flex: none; min-height: 30px; margin: 0 16px; display: flex; }
+.cfd-undo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 0 10px;
+  height: 30px;
+  border-radius: 8px;
+  background: #1b1d22;
+  color: #fff;
+  font-size: 12px;
+  animation: dk-fade 160ms ease both;
+}
+.dk .cfd-undo button { color: #a8b1ff; font-weight: 600; padding: 3px 6px; border-radius: 5px; }
+.dk .cfd-undo button:hover { background: rgb(255 255 255 / 0.1); }
+
+.cfd-read { white-space: nowrap; }
+.cfd-read__val {
+  display: inline-block;
+  max-width: 170px;
+  vertical-align: bottom;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--dk-accent);
+}
+.cfd-read__val.is-lost { color: var(--dk-danger); }
+.cfd-read__num { font-variant-numeric: tabular-nums; display: inline-block; min-width: 2ch; }

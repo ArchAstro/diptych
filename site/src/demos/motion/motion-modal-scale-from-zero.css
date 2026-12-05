@@ -1,0 +1,96 @@
+.mmz-root { height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); outline: none; --mmz-ease: cubic-bezier(0.23, 1, 0.32, 1); }
+.mmz-app { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; border-bottom: 1px solid var(--dk-line); }
+.mmz-under { height: 100%; }
+.mmz-page { height: 100%; display: flex; flex-direction: column; }
+.mmz-head { height: 42px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 16px; border-bottom: 1px solid var(--dk-line); color: var(--dk-ink-2); }
+.mmz-root .mmz-sep { color: var(--dk-ink-3); }
+.mmz-cur { color: var(--dk-ink); font-weight: 500; }
+.mmz-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; max-width: 560px; }
+.mmz-root .mmz-h { font-size: 16px; }
+.mmz-card { border: 1px solid var(--dk-line); border-radius: 10px; }
+.mmz-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; }
+.mmz-field + .mmz-field { border-top: 1px solid var(--dk-line); }
+.mmz-label { font-size: 12px; color: var(--dk-ink-2); }
+.mmz-val { font-weight: 500; margin-top: 2px; }
+.mmz-avatars { display: flex; margin-top: 4px; }
+.mmz-avatars > * + * { margin-left: -3px; }
+
+/* the dialog surface (both panes) */
+.mmz-root .mmz-dialog-box {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  width: min(380px, calc(100% - 40px));
+  z-index: 41;
+  padding: 20px;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--dk-ink);
+  box-shadow: var(--dk-shadow-lg);
+  transform-origin: center;
+}
+.mmz-form { display: flex; flex-direction: column; gap: 10px; }
+.mmz-root .mmz-dtitle { font-size: 15px; }
+.mmz-dsub { color: var(--dk-ink-2); font-size: 12.5px; margin-top: -4px; }
+.mmz-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.mmz-rm { position: absolute; left: 10px; top: 52px; z-index: 80; font-size: 11px; padding: 5px 8px; border-radius: 6px; background: #b42318; color: #fff; }
+
+/* ── Bad: keyframe from scale(0) with overshoot, ease-in, symmetric, instant scrim ── */
+.mmz-bad-scrim { position: absolute; inset: 0; z-index: 40; background: rgb(16 18 24 / 0.4); }
+.mmz-root .mmz-bad-dialog { animation: mmz-bad-pop calc(500ms * var(--k, 1)) ease-in both; }
+.mmz-root .mmz-bad-dialog.is-closing { animation-direction: reverse; }
+.mmz-root .mmz-bad-dialog.is-open { animation: none; }
+@keyframes mmz-bad-pop {
+  0% { transform: scale(0); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* ── Good: transitions (interruptible) + @starting-style + allow-discrete ── */
+.mmz-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: rgb(16 18 24 / 0.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity calc(150ms * var(--k, 1)) var(--mmz-ease);
+}
+.mmz-scrim[data-open="true"] { opacity: 1; pointer-events: auto; transition-duration: calc(200ms * var(--k, 1)); }
+
+.mmz-root .mmz-dialog {
+  display: block;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity calc(200ms * var(--k, 1)) var(--mmz-ease),
+    transform calc(200ms * var(--k, 1)) var(--mmz-ease),
+    display calc(200ms * var(--k, 1)) allow-discrete,
+    overlay calc(200ms * var(--k, 1)) allow-discrete;
+}
+.mmz-root .mmz-dialog:not([open]) {
+  display: none;
+  opacity: 0;
+  transform: scale(0.96);
+  transition-duration: calc(150ms * var(--k, 1));
+}
+/* must come after the rules above */
+@starting-style {
+  .mmz-root .mmz-dialog[open] { opacity: 0; transform: scale(0.96); }
+}
+
+/* Reduced motion (in-demo toggle OR the real media query, both land on data-reduced): fade only */
+.mmz-root[data-reduced="true"] .mmz-dialog,
+.mmz-root[data-reduced="true"] .mmz-dialog:not([open]) { transform: none; transition-duration: calc(150ms * var(--k, 1)); }
+@starting-style {
+  .mmz-root[data-reduced="true"] .mmz-dialog[open] { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mmz-root--good .mmz-dialog, .mmz-root--good .mmz-dialog:not([open]) { transform: none; }
+}
+/* The site's global reduced-motion rule zeroes every transition; this demo implements "reduce, don't remove" itself. */
+@media (prefers-reduced-motion: reduce) {
+  .mmz-root .mmz-dialog, .mmz-root .mmz-scrim { transition-duration: calc(150ms * var(--k, 1)) !important; }
+}

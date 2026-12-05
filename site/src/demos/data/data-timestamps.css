@@ -1,0 +1,73 @@
+.dts-root { display: flex; flex-direction: column; height: 100%; position: relative; }
+.dts-ctl {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 10px; background: #fafbfc; border-bottom: 1px dashed var(--dk-line-2);
+  font-size: 11.5px; color: var(--dk-ink-3);
+}
+.dts-ctl__label { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px; }
+.dts-ctl__now { display: inline-flex; align-items: center; gap: 4px; color: var(--dk-ink-2); font-variant-numeric: tabular-nums; }
+.dts-ctl__btn {
+  height: 24px; padding: 0 8px; border-radius: 6px; background: #fff !important; box-shadow: 0 0 0 1px var(--dk-line-2);
+  color: var(--dk-ink) !important; font-weight: 500; transition: transform 140ms var(--dk-ease);
+}
+.dts-ctl__btn:active { transform: scale(0.96); }
+.dts-seg { display: inline-flex; padding: 2px; background: var(--dk-bg-3); border-radius: 7px; gap: 1px; }
+.dts-seg button { height: 22px; padding: 0 8px; border-radius: 5px; color: var(--dk-ink-2); font-size: 11.5px; font-weight: 500; }
+.dts-seg button[aria-pressed="true"] { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line), 0 1px 2px rgb(16 24 40 / 0.08); }
+.dts-seg--sm button { height: 20px; padding: 0 6px; font-size: 11px; }
+
+.dts-body {
+  flex: 1; min-height: 0; overflow: auto; padding: 12px; background: var(--dk-bg-2);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; align-content: start; grid-auto-flow: row dense;
+}
+.dts-card { padding: 0; min-width: 0; overflow: visible; }
+.dts-card__head { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-bottom: 1px solid var(--dk-line); color: var(--dk-ink-2); min-height: 40px; }
+.dts-card__head h4 { font-size: 12.5px; color: var(--dk-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.dts-feed, .dts-due, .dts-timeline { list-style: none; margin: 0; padding: 4px 0; }
+.dts-feed li, .dts-due li { display: flex; align-items: center; gap: 8px; padding: 6px 12px; min-width: 0; font-size: 12.5px; }
+.dts-feed__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dts-bad-time { color: var(--dk-ink-3); white-space: nowrap; font-size: 12px; }
+
+.dts-table { font-size: 12px; table-layout: fixed; }
+.dts-card--wide { grid-column: 1 / -1; }
+.dts-table th:nth-child(1) { width: 64px; }
+.dts-table th:nth-child(3) { width: 178px; }
+.dts-table td { height: 32px; overflow: hidden; text-overflow: ellipsis; }
+.dts-table th { position: static; }
+.dts-abs { font-size: 11px !important; color: var(--dk-ink-2); }
+.dts-sort { display: inline-flex; align-items: center; gap: 3px; font-weight: 500; color: inherit; border-radius: 4px; }
+.dts-sort:hover { color: var(--dk-ink); }
+
+.dts-timeline { padding: 2px 12px 8px; }
+.dts-timeline__date { font-size: 11px; color: var(--dk-ink-3); padding: 8px 12px 2px; font-weight: 500; }
+.dts-timeline li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; padding: 4px 0; font-size: 12.5px; align-items: baseline; }
+.dts-timeline__t { color: var(--dk-ink-2); font-variant-numeric: tabular-nums; font-size: 12px; white-space: nowrap; }
+
+.dts-due__date { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.dts-due__date.is-overdue { color: var(--dk-danger); font-weight: 500; }
+.dts-due__flag { font-size: 10.5px; font-weight: 600; padding: 1px 6px; border-radius: 9px; background: var(--dk-danger-2); color: var(--dk-danger); }
+.dts-due__flag--today { background: var(--dk-warn-2); color: var(--dk-warn); }
+
+.dts-live { width: 6px; height: 6px; border-radius: 3px; background: var(--dk-success); box-shadow: 0 0 0 3px var(--dk-success-2); }
+
+.dts-stamp { position: relative; flex: none; }
+.dts-stamp time {
+  font-size: 12px; color: var(--dk-ink-3); white-space: nowrap; cursor: default; border-radius: 4px; padding: 1px 2px;
+  text-decoration: underline dotted var(--dk-line-2); text-underline-offset: 3px; font-variant-numeric: tabular-nums;
+  transition: color 150ms ease;
+}
+.dts-stamp time:hover { color: var(--dk-ink); }
+.dts-tip {
+  position: absolute; bottom: calc(100% + 6px); z-index: 30; width: max-content; max-width: 230px;
+  background: #1b1d22; color: #fff; font-size: 11.5px; line-height: 1.4; padding: 6px 9px; border-radius: 7px;
+  box-shadow: var(--dk-shadow); display: flex; flex-direction: column; gap: 2px; pointer-events: none;
+  animation: dts-tip 160ms var(--dk-ease) both;
+}
+.dts-tip--right { right: 0; transform-origin: bottom right; }
+.dts-tip--left { left: 0; transform-origin: bottom left; }
+.dts-tip__utc { color: #a6abb5; font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 10.5px; }
+@keyframes dts-tip { from { opacity: 0; transform: translateY(3px) scale(0.98); } }
+
+/* site h1–h4 display font outranks the kit reset (:where) */
+.dk .dts-root :is(h1, h2, h3, h4) { font-family: inherit; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }

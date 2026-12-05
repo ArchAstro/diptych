@@ -1,0 +1,49 @@
+.vll-root { height: 100%; display: flex; flex-direction: column; }
+.vll-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: #1b1d22;
+  color: #fff;
+  font-size: 12px;
+}
+.vll-bar__label { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; color: rgb(255 255 255 / 0.75); }
+.vll-bar__label input { flex: 1; min-width: 60px; max-width: 220px; accent-color: #8b96ff; }
+.vll-meter { font-variant-numeric: tabular-nums; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.vll-meter--bad { background: #b42318; }
+.vll-meter--ok { background: #13774a; }
+.vll-bar__px { width: 52px; font-variant-numeric: tabular-nums; color: #fff; }
+.vll-stage { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; }
+.vll-window { position: absolute; top: 0; left: 0; transform-origin: top left; background: #fff; overflow: auto; }
+.vll-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgb(27 29 34 / 0.85);
+  color: #fff;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+/* Bad: 14/1.2, full-bleed, indent + gap */
+.vll-bad { padding: 16px 20px 24px; font-size: 14px; line-height: 1.2; }
+.vll-bad h1 { font-size: 20px; line-height: 1.2; margin-bottom: 24px; }
+.vll-bad p { text-indent: 2em; margin-bottom: 24px; }
+
+/* Good: 17/1.55, 66ch measure, margins flex */
+.vll-good { display: flex; justify-content: center; gap: 28px; padding: 24px 20px 32px; }
+.vll-good__doc { flex: 0 1 66ch; max-width: 66ch; min-width: 0; font-size: 17px; line-height: 1.55; color: #22252b; }
+.vll-good__doc h1 { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; margin-bottom: 0.6em; }
+.vll-good__doc p { margin: 0 0 0.75em; text-wrap: pretty; }
+.vll-inline-meta { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--dk-ink-2); margin-bottom: 1.2em; line-height: 1.3; }
+.vll-toc, .vll-meta { flex: 0 0 120px; position: sticky; top: 0; align-self: flex-start; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; padding-top: 6px; }
+.vll-side-h { font-size: 11px; font-weight: 500; color: var(--dk-ink-3); margin: 10px 0 4px; }
+.vll-side-h:first-child { margin-top: 0; }
+.dk .vll-toc a { color: var(--dk-ink-2); text-decoration: none; padding: 3px 0; border-radius: 4px; transition: color 120ms ease; }
+.dk .vll-toc a:hover { color: var(--dk-ink); }
+.dk .vll-toc a[aria-current="true"] { color: var(--dk-ink); font-weight: 500; }
+.vll-meta__v { display: flex; align-items: center; gap: 6px; color: var(--dk-ink); }

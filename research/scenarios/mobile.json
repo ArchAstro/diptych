@@ -1,0 +1,596 @@
+[
+  {
+    "id": "mobile-tap-targets",
+    "category": "mobile",
+    "title": "Touch target size for row actions",
+    "platform": "mobile-web",
+    "problem": "Each comment in a thread has Reply, React, Edit, and Delete actions. How big should they be on a phone?",
+    "bad": {
+      "title": "16px icons packed 4px apart",
+      "description": "Each comment ends with four 16×16px icons spaced 4px apart, with Delete directly next to Edit. A tap-heatmap overlay on the mock shows taps landing on the wrong icon. Tapping near Edit often triggers Delete.",
+      "why": [
+        "16px is far below 44pt (iOS), 48dp (Material), and even the 24px WCAG 2.5.8 floor.",
+        "A fingertip pad is about 10mm, so it covers several targets at once.",
+        "Putting a destructive action next to a common one multiplies the cost of errors."
+      ]
+    },
+    "good": {
+      "title": "44px hit areas, destructive tucked away",
+      "description": "Reply and React are 44×44px targets (20px icon plus a label for Reply) with 8px gaps. Edit and Delete move into a ⋯ menu (44px target) that opens a bottom sheet with 56px rows. Delete is last, in red, and offers Undo. A 'show hit areas' toggle reveals the padded target boxes.",
+      "why": [
+        "44–48px targets match finger size and platform guidelines.",
+        "Spacing between targets prevents adjacent mis-taps.",
+        "Separating destructive actions plus Undo prevents costly errors."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Padded hit areas (visual 20px, target 44px)",
+        "when": "Icon buttons in dense layouts",
+        "tradeoffs": "Keeps visuals light. Hit areas must not overlap."
+      },
+      {
+        "name": "Overflow menu → bottom sheet",
+        "when": "3+ secondary actions per item",
+        "tradeoffs": "Big targets, clean rows. One extra tap."
+      },
+      {
+        "name": "Swipe actions + menu fallback",
+        "when": "List items with 1–2 frequent actions (archive, delete)",
+        "tradeoffs": "Fast for experts. Undiscoverable alone, and needs a visible alternative (WCAG 2.5.7)."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "error-prevention",
+      "consistency-standards",
+      "undo-over-confirm"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 2.5.8 Target Size (Minimum)",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html"
+      },
+      {
+        "title": "Apple HIG — Layout",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+      },
+      {
+        "title": "Material 3 — Accessibility / structure (48dp)",
+        "url": "https://m3.material.io/foundations/designing/structure"
+      },
+      {
+        "title": "Smashing — Finger-friendly design",
+        "url": "https://www.smashingmagazine.com/2012/02/finger-friendly-design-ideal-mobile-touchscreen-target-sizes/"
+      }
+    ]
+  },
+  {
+    "id": "mobile-viewport-height",
+    "category": "mobile",
+    "title": "Full-height app shell: 100vh vs dvh",
+    "platform": "mobile-web",
+    "problem": "A chat screen has a header, a scrolling message list, and a composer pinned to the bottom. How do you size it to the screen in mobile Safari or Chrome?",
+    "bad": {
+      "title": "height: 100vh",
+      "description": "The shell uses height: 100vh. In a simulated iPhone Safari frame with the bottom toolbar visible, the composer sits behind the browser toolbar and only appears after the user scrolls and the toolbar collapses. A toggle animates the toolbar in and out to show the mismatch.",
+      "why": [
+        "On mobile, vh equals the large viewport (toolbars hidden), so content overflows while the toolbars are visible.",
+        "Critical bottom UI (composer, CTA) is hidden on first load.",
+        "Users must scroll a full-height layout to reach its own controls."
+      ]
+    },
+    "good": {
+      "title": "height: 100dvh (with 100vh fallback)",
+      "description": "The shell declares height: 100vh then height: 100dvh. The composer always sits just above the browser toolbar and moves smoothly as the toolbar shows or hides. The hero on the landing page uses min-height: 100svh so it always fits. A side panel labels svh / lvh / dvh with live pixel values.",
+      "why": [
+        "dvh tracks the actual visible viewport as browser UI expands and collapses.",
+        "svh guarantees full visibility for one-off full-screen sections.",
+        "The fallback keeps older browsers working."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "100dvh app shell",
+        "when": "Chat, editors, maps: anything with pinned bottom UI",
+        "tradeoffs": "Always correct. Resizes (throttled) during toolbar motion."
+      },
+      {
+        "name": "100svh sections",
+        "when": "Heroes, splash, onboarding screens",
+        "tradeoffs": "Never cut off. Leaves a gap when toolbars retract."
+      },
+      {
+        "name": "Normal document flow + position: sticky footer",
+        "when": "Content pages and forms",
+        "tradeoffs": "No viewport math. The bottom bar isn't always visible."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "web.dev — The large, small, and dynamic viewport units",
+        "url": "https://web.dev/blog/viewport-units"
+      }
+    ]
+  },
+  {
+    "id": "mobile-input-zoom",
+    "category": "mobile",
+    "title": "Input font size and iOS auto-zoom",
+    "platform": "ios",
+    "problem": "A compact desktop-styled search field and comment box use 14px text. What happens on iPhone?",
+    "bad": {
+      "title": "14px inputs (or zoom disabled to 'fix' it)",
+      "description": "Tapping the 14px search input zooms the whole page about 115% in Safari. The layout runs off-screen horizontally and stays zoomed after blur, so the user must pinch out. A second variant shows the 'fix' of maximum-scale=1, user-scalable=no, which blocks pinch-zoom for everyone.",
+      "why": [
+        "iOS Safari auto-zooms any focused field whose font-size is under 16px.",
+        "The zoomed state persists and breaks layout and orientation.",
+        "Disabling zoom fails WCAG 1.4.4 and harms low-vision users."
+      ]
+    },
+    "good": {
+      "title": "16px+ inputs on coarse pointers",
+      "description": "Inputs use font-size: max(16px, 1rem) under @media (pointer: coarse), keeping 14px on desktop. Focus causes no zoom. The page stays at 100% and pinch-zoom remains available. Field height is 44px with 12px horizontal padding.",
+      "why": [
+        "At 16px or more, Safari doesn't trigger focus zoom.",
+        "User zoom stays available for accessibility.",
+        "Larger input text is easier to read on small screens anyway."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "16px minimum for all form controls",
+        "when": "Default for any responsive site",
+        "tradeoffs": "Simple and robust. Slightly larger text in dense desktop UIs."
+      },
+      {
+        "name": "16px only on coarse pointers",
+        "when": "Dense desktop apps that also run on phones",
+        "tradeoffs": "Best of both. Hybrid devices need testing."
+      },
+      {
+        "name": "Scale trick (16px input, transform: scale(.875))",
+        "when": "Strict visual spec that needs smaller text",
+        "tradeoffs": "Visually small without zoom. Fragile hit areas and alignment."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "user-control-freedom",
+      "universal-usability"
+    ],
+    "sources": [
+      {
+        "title": "Rick Strahl — Preventing iOS Textbox Auto Zooming",
+        "url": "https://weblog.west-wind.com/posts/2023/Apr/17/Preventing-iOS-Textbox-Auto-Zooming-and-ViewPort-Sizing"
+      },
+      {
+        "title": "CSS-Tricks — 16px or larger text prevents iOS form zoom",
+        "url": "https://css-tricks.com/16px-or-larger-text-prevents-ios-form-zoom/"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 1.4.4 Resize Text",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html"
+      }
+    ]
+  },
+  {
+    "id": "mobile-hover-actions",
+    "category": "mobile",
+    "title": "Hover-revealed row actions on touch",
+    "platform": "mobile-web",
+    "problem": "A file list shows Rename, Share, and Delete buttons only when hovering over a row. What happens on a phone?",
+    "bad": {
+      "title": "Actions appear only on :hover",
+      "description": "On desktop, row actions fade in on hover. On the phone mock the rows show only file names. Tapping a row opens the file, and the actions are never visible. On some rows the first tap 'sticks' the hover state, requiring a second tap to open.",
+      "why": [
+        "Touch screens have no hover, so the features are effectively missing.",
+        "iOS sticky-hover emulation causes double-tap confusion.",
+        "Hidden actions fail discoverability even on desktop."
+      ]
+    },
+    "good": {
+      "title": "Visible ⋯ button; hover enhancement only on fine pointers",
+      "description": "Every row shows a 44px ⋯ button at right that opens a bottom sheet with Rename, Share, and Delete. Under @media (hover: hover) and (pointer: fine), inline action icons also fade in on hover as a shortcut. Long-press on a row opens the same sheet as an accelerator.",
+      "why": [
+        "A persistent affordance works on every input type.",
+        "Hover becomes a progressive enhancement, not a requirement.",
+        "Long-press is an accelerator, never the only path."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Persistent overflow (⋯) per row",
+        "when": "Lists with 2+ secondary actions",
+        "tradeoffs": "Universal. Adds a column of icons."
+      },
+      {
+        "name": "Select mode + bottom action bar",
+        "when": "Bulk operations (files, email)",
+        "tradeoffs": "Great for multi-select. Modal state to manage."
+      },
+      {
+        "name": "Swipe actions + visible fallback",
+        "when": "1–2 very frequent actions (archive)",
+        "tradeoffs": "Fast. Gesture-only would fail discoverability and 2.5.7."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "recognition-over-recall",
+      "consistency-standards",
+      "discoverability"
+    ],
+    "sources": [
+      {
+        "title": "MDN — @media hover",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover"
+      },
+      {
+        "title": "MDN — @media pointer",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/pointer"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 2.5.7 Dragging Movements",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html"
+      }
+    ]
+  },
+  {
+    "id": "mobile-thumb-zone-cta",
+    "category": "mobile",
+    "title": "Primary action placement in the thumb zone",
+    "platform": "mobile-web",
+    "problem": "An 'Edit task' screen on a phone has a form and a Save action. Where should Save go?",
+    "bad": {
+      "title": "Small 'Save' text link in the top-right corner",
+      "description": "Save is a 14px text link in the top-right of the header, inside a 28px tap area. A thumb-zone heatmap overlay (green bottom-center, red top corners) shows it in the hardest-to-reach area for one-handed right-thumb use. Cancel is top-left.",
+      "why": [
+        "About 49% of users hold phones one-handed, and the top corners need a grip shift.",
+        "Edge and corner targets need to be bigger for accuracy, not smaller.",
+        "The primary action is visually weak and physically far away."
+      ]
+    },
+    "good": {
+      "title": "Sticky full-width bottom action bar",
+      "description": "A sticky bottom bar holds a full-width 48px 'Save task' primary button, with padding-bottom calc(12px + env(safe-area-inset-bottom)). The bar lifts above the keyboard while typing. Cancel is a secondary text button in the top-left as an escape route. The heatmap overlay shows Save in the green zone.",
+      "why": [
+        "The bottom-center is the easiest reach zone for one-handed thumb use.",
+        "A large target at the bottom edge is fast to hit (Fitts's law).",
+        "A sticky bar keeps the primary action always visible during long forms."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Sticky bottom action bar",
+        "when": "Forms, checkout, create/edit flows",
+        "tradeoffs": "Highly reachable. Eats vertical space and must handle the keyboard and safe area."
+      },
+      {
+        "name": "Floating action button (FAB)",
+        "when": "One dominant create action on a list screen",
+        "tradeoffs": "Reachable and prominent. Can cover content and is ambiguous if overused."
+      },
+      {
+        "name": "Inline button at end of content",
+        "when": "Short forms that fit one screen",
+        "tradeoffs": "Natural reading order. Hidden below the fold on long forms."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "von-restorff",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "Steven Hoober — How Do Users Really Hold Mobile Devices?",
+        "url": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"
+      },
+      {
+        "title": "Luke Wroblewski — Designing for large screen smartphones",
+        "url": "https://www.lukew.com/ff/entry.asp?1927"
+      },
+      {
+        "title": "Steven Hoober — Design for Fingers, Touch, and People",
+        "url": "https://www.uxmatters.com/mt/archives/2017/03/design-for-fingers-touch-and-people-part-1.php"
+      }
+    ]
+  },
+  {
+    "id": "mobile-safe-area",
+    "category": "mobile",
+    "title": "Fixed bars and the notch / home indicator",
+    "platform": "ios",
+    "problem": "An edge-to-edge web app has a fixed top header and a fixed bottom tab bar. How do you avoid the Dynamic Island and the home indicator?",
+    "bad": {
+      "title": "Fixed bars with no safe-area handling",
+      "description": "With viewport-fit=cover but no insets, the header title sits under the Dynamic Island and the bottom tab icons overlap the home indicator. Tapping a tab often triggers the iOS app-switch gesture. In landscape, the sidebar's left content is clipped by the sensor housing.",
+      "why": [
+        "Content under the island or notch is obscured and untappable.",
+        "Targets on the home indicator conflict with system gestures.",
+        "Landscape insets differ, so content gets clipped on the sides."
+      ]
+    },
+    "good": {
+      "title": "env(safe-area-inset-*) with max() margins",
+      "description": "The header uses padding-top: env(safe-area-inset-top). The tab bar is 56px plus padding-bottom: env(safe-area-inset-bottom), with its background extending to the edge. Side padding uses max(16px, env(safe-area-inset-left)). A 'show insets' toggle draws hatched bands over the unsafe regions in portrait and landscape.",
+      "why": [
+        "Backgrounds bleed edge to edge while interactive content stays in the safe area (Apple HIG).",
+        "max() ensures normal margins when the inset is 0 (WebKit: insets are not margins).",
+        "It works across notch, Dynamic Island, and landscape orientations."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "viewport-fit=cover + env() padding",
+        "when": "Edge-to-edge apps and PWAs",
+        "tradeoffs": "Full-bleed look. You must handle every edge yourself."
+      },
+      {
+        "name": "Default viewport-fit=auto (letterboxed)",
+        "when": "Content sites without fixed chrome",
+        "tradeoffs": "Zero effort. White bars in landscape, less immersive."
+      },
+      {
+        "name": "Inset-aware layout tokens (--safe-top etc.)",
+        "when": "Design systems with many fixed components",
+        "tradeoffs": "Consistent. One more abstraction to maintain."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "consistency-standards",
+      "error-prevention"
+    ],
+    "sources": [
+      {
+        "title": "WebKit — Designing Websites for iPhone X",
+        "url": "https://webkit.org/blog/7929/designing-websites-for-iphone-x/"
+      },
+      {
+        "title": "Apple HIG — Layout",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/layout"
+      }
+    ]
+  },
+  {
+    "id": "mobile-keyboard-overlap",
+    "category": "mobile",
+    "title": "Composer vs on-screen keyboard",
+    "platform": "mobile-web",
+    "problem": "A comment composer with a Send button is fixed at the bottom of a task view. What happens when the keyboard opens?",
+    "bad": {
+      "title": "position: fixed; bottom: 0, ignoring the keyboard",
+      "description": "On focus, the keyboard covers the composer and Send button on iOS. The page jumps as Safari scrolls the focused input into view, and the fixed bar detaches and floats mid-screen during scroll. The user types blind and must dismiss the keyboard to press Send.",
+      "why": [
+        "Viewport units and fixed positioning don't account for the on-screen keyboard.",
+        "The primary action becomes unreachable at the moment it's needed.",
+        "Jumping layout is disorienting."
+      ]
+    },
+    "good": {
+      "title": "Composer pinned to the visual viewport",
+      "description": "The composer listens to visualViewport resize and scroll events and translates up to sit directly above the keyboard. On Android, the meta viewport includes interactive-widget=resizes-content. The message list scrolls to the latest item on focus. Send is a 44px button inside the composer, and the return key shows 'send' via enterkeyhint.",
+      "why": [
+        "The VisualViewport API exposes the area the keyboard leaves visible.",
+        "The action stays reachable while typing.",
+        "enterkeyhint communicates what Return does."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "VisualViewport-driven positioning",
+        "when": "Chat and comment composers on iOS + Android",
+        "tradeoffs": "Precise. Needs JS and testing across browsers."
+      },
+      {
+        "name": "interactive-widget=resizes-content",
+        "when": "Android Chrome layouts that should shrink",
+        "tradeoffs": "CSS-only on Chromium. No effect on iOS Safari."
+      },
+      {
+        "name": "Inline (non-fixed) composer at end of content",
+        "when": "Low-frequency comment forms",
+        "tradeoffs": "No keyboard math. Not always visible."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "fitts-law"
+    ],
+    "sources": [
+      {
+        "title": "Chrome for Developers — Viewport resize behavior",
+        "url": "https://developer.chrome.com/blog/viewport-resize-behavior"
+      },
+      {
+        "title": "MDN — VisualViewport",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/API/VisualViewport"
+      },
+      {
+        "title": "web.dev — Viewport units (keyboard not included)",
+        "url": "https://web.dev/blog/viewport-units"
+      }
+    ]
+  },
+  {
+    "id": "mobile-input-keyboards",
+    "category": "mobile",
+    "title": "Right keyboard for each field",
+    "platform": "mobile-web",
+    "problem": "A 2FA signup has email, phone, a 6-digit code, and an amount field. How do you make typing easy on a phone?",
+    "bad": {
+      "title": "Plain type=text everywhere; code split into 6 boxes",
+      "description": "Every field is type=text, so the full QWERTY keyboard appears for phone and amount. The email field auto-capitalizes the first letter. The 6-digit code is six separate 1-character inputs, so paste and SMS autofill fail. The amount uses type=number and shows spinners.",
+      "why": [
+        "The wrong keyboard means extra key-switching taps and more errors.",
+        "Auto-capitalized emails cause login failures.",
+        "Split OTP boxes break paste and autofill."
+      ]
+    },
+    "good": {
+      "title": "type, inputmode, autocomplete, enterkeyhint",
+      "description": "Email uses type=email autocomplete=email autocapitalize=off. Phone uses type=tel autocomplete=tel. The code is a single input with inputmode=numeric and autocomplete=one-time-code, and the SMS code appears above the keyboard. Amount uses inputmode=decimal. Each field's Return key says 'next', and the last says 'done'. The keyboard is drawn in the mock for each focused field.",
+      "why": [
+        "Purpose-matched keyboards cut taps and errors.",
+        "Autocomplete tokens enable OS autofill (WCAG 1.3.5 Identify Input Purpose).",
+        "A single OTP field supports paste and SMS autofill."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Semantic type + autocomplete",
+        "when": "Standard personal data fields",
+        "tradeoffs": "Free native behavior. Limited styling of native pickers."
+      },
+      {
+        "name": "inputmode for numeric text",
+        "when": "Codes, card numbers, zips, amounts",
+        "tradeoffs": "Right keypad without number-input quirks. Validate the value yourself."
+      },
+      {
+        "name": "Native pickers (type=date, select)",
+        "when": "Dates and short option lists",
+        "tradeoffs": "OS-optimized and accessible. Cross-browser visual differences."
+      }
+    ],
+    "principles": [
+      "error-prevention",
+      "cognitive-load",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "MDN — inputmode",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/inputmode"
+      },
+      {
+        "title": "WCAG 2.2 — Understanding 1.3.5 Identify Input Purpose",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose.html"
+      }
+    ]
+  },
+  {
+    "id": "mobile-sheet-vs-modal",
+    "category": "mobile",
+    "title": "Overlays on phones: centered modal vs bottom sheet",
+    "platform": "mobile-web",
+    "problem": "Tapping 'Assign' on a task opens a picker of 8 teammates. How should the overlay work on a phone?",
+    "bad": {
+      "title": "Desktop centered modal shrunk to phone",
+      "description": "A 90%-wide centered modal with a 16px ✕ in its top-right corner. The list inside scrolls, but scrolling past the end scrolls the page behind. There's no swipe to dismiss, and tapping the dim backdrop does nothing. The modal height is 80vh, so its bottom is cut off by the toolbar.",
+      "why": [
+        "The close control is in the hardest-to-reach, least accurate corner.",
+        "Scroll chaining to the background is disorienting.",
+        "The content is far from the thumb, and a vh-based height clips it."
+      ]
+    },
+    "good": {
+      "title": "Draggable bottom sheet (Vaul-style)",
+      "description": "A sheet slides up from the bottom (480ms, cubic-bezier(0.32,0.72,0,1)) with a 36×5px drag handle, max-height 90dvh, and overscroll-behavior: contain. Each teammate row is 56px. It dismisses on swipe-down (velocity or distance threshold), backdrop tap, Esc, or a visible Cancel button. The page behind scales to 0.95. Reduced motion uses a fade.",
+      "why": [
+        "Content and controls land in the thumb zone.",
+        "Multiple dismissal paths (gesture plus button) serve every user.",
+        "Contained scrolling and the dvh height avoid scroll bleed and clipping."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Bottom sheet with snap points",
+        "when": "Pickers, action lists, quick edits",
+        "tradeoffs": "Reachable and familiar. Gesture work and focus management needed."
+      },
+      {
+        "name": "Full-screen push view",
+        "when": "Complex tasks (compose, long forms)",
+        "tradeoffs": "Max space with a clear back path. Loses context."
+      },
+      {
+        "name": "Native <dialog> (responsive styling)",
+        "when": "Confirmations, short alerts",
+        "tradeoffs": "Built-in focus, top layer, and Esc. Center placement is less reachable."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "user-control-freedom",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "Vaul (Emil Kowalski)",
+        "url": "https://vaul.emilkowal.ski/"
+      },
+      {
+        "title": "Chrome for Developers — overscroll-behavior",
+        "url": "https://developer.chrome.com/blog/overscroll-behavior"
+      },
+      {
+        "title": "MDN — <dialog>",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog"
+      }
+    ]
+  },
+  {
+    "id": "mobile-data-table",
+    "category": "mobile",
+    "title": "Wide data table on a phone",
+    "platform": "mobile-web",
+    "problem": "An invoices table has 7 columns (number, client, amount, status, issued, due, owner). How does it work at 390px?",
+    "bad": {
+      "title": "Shrink to fit",
+      "description": "The desktop table is scaled to fit 390px: 9px text, 7 cramped columns, and status as tiny colored dots. Row tap targets are 20px tall. The user must pinch-zoom and pan in two dimensions to read a row.",
+      "why": [
+        "Text under about 12px is unreadable on phones.",
+        "Two-dimensional panning fails WCAG 1.4.10 Reflow expectations and frustrates users.",
+        "Tiny rows are untappable."
+      ]
+    },
+    "good": {
+      "title": "Reflow to cards with priority fields",
+      "description": "Under a container width of 600px, each row becomes a 2-line card: client name (bold) and amount (right, tabular) on line 1, then a status pill (icon plus word) and 'Due Mar 3' (muted) on line 2. The full card is a 64px-tall tap target opening details. Sorting and filtering move to a sticky top control bar.",
+      "why": [
+        "Priority content stays readable at 15–16px.",
+        "Only vertical scrolling is needed.",
+        "Container queries adapt the component wherever it's placed."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Card reflow",
+        "when": "Lists where 2–4 fields matter most",
+        "tradeoffs": "Very readable. Loses cross-row column comparison."
+      },
+      {
+        "name": "Horizontal scroll + sticky first column",
+        "when": "True comparison data (finance, analytics)",
+        "tradeoffs": "Preserves the table. Requires a visible scroll affordance (edge shadow)."
+      },
+      {
+        "name": "Priority columns + detail view",
+        "when": "Many columns with a clear hierarchy",
+        "tradeoffs": "Simple. Hidden columns need a toggle."
+      }
+    ],
+    "principles": [
+      "cognitive-load",
+      "fitts-law",
+      "recognition-over-recall"
+    ],
+    "sources": [
+      {
+        "title": "WCAG 2.2 — Understanding 1.4.10 Reflow",
+        "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html"
+      },
+      {
+        "title": "MDN — Container queries",
+        "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"
+      }
+    ]
+  }
+]

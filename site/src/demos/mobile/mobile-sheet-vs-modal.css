@@ -1,0 +1,121 @@
+.sm-root { position: relative; height: 100%; background: #000; overflow: hidden; font-size: 15px; }
+.sm-page {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: #fff;
+  transform-origin: 50% 100%;
+}
+.sm-page--scaled { transition: transform 480ms cubic-bezier(0.32, 0.72, 0, 1), border-radius 480ms cubic-bezier(0.32, 0.72, 0, 1); overflow: hidden auto; }
+.sm-page--scaled.is-back { transform: scale(0.94) translateY(8px); border-radius: 12px; }
+.sm-head {
+  position: sticky;
+  top: 0;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: #007aff;
+  background: rgb(255 255 255 / 0.96);
+  border-bottom: 0.5px solid rgb(60 60 67 / 0.18);
+  z-index: 2;
+}
+.sm-head b { color: #000; font-size: 16px; }
+.sm-body { padding: 14px 16px 40px; }
+.sm-title { font-size: 19px; font-weight: 700; line-height: 1.25; }
+.sm-props { margin: 14px 0 0; }
+.sm-props > div { display: flex; align-items: center; min-height: 44px; border-bottom: 0.5px solid rgb(60 60 67 / 0.12); }
+.sm-props dt { width: 84px; color: #8e8e93; font-size: 14px; }
+.sm-props dd { margin: 0; display: flex; align-items: center; gap: 6px; }
+.dk .sm-assign { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 10px 0 6px; margin-left: -6px; border-radius: 20px; color: #000; }
+.dk .sm-assign:active { background: #f2f2f7; transform: scale(0.97); }
+.sm-sub { font-size: 13px; color: #8e8e93; text-transform: uppercase; letter-spacing: 0.03em; margin: 20px 0 4px; }
+.sm-activity { list-style: none; margin: 0; padding: 0; }
+.sm-activity li { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: #3a3a3c; }
+.sm-dot { width: 7px; height: 7px; border-radius: 50%; background: #c7c7cc; flex: none; }
+.sm-when { margin-left: auto; color: #8e8e93; font-size: 12px; }
+
+/* ── Bad modal ───────────────────────── */
+.sm-dim { position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); z-index: 40; animation: dk-fade 150ms ease both; }
+.sm-modal {
+  position: absolute;
+  left: 5%;
+  width: 90%;
+  top: 64px;
+  height: 441px; /* 80vh, where vh = the large viewport (toolbar hidden) */
+  z-index: 41;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.3);
+  display: flex;
+  flex-direction: column;
+  font-size: 13px;
+  animation: dk-fade 150ms ease both;
+}
+.sm-modal__head { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 8px 14px; border-bottom: 1px solid #eee; }
+.dk .sm-x { width: 16px; height: 16px; display: grid; place-items: center; color: #8e8e93; border-radius: 3px; }
+.sm-modal__list { list-style: none; margin: 0; padding: 4px; flex: 1; min-height: 0; overflow: auto; }
+.dk .sm-mrow { display: flex; align-items: center; gap: 8px; width: 100%; height: 50px; padding: 0 10px; border-radius: 5px; text-align: left; }
+.dk .sm-mrow.is-on { background: #eef0ff; color: #4655e6; }
+.sm-mrow span { flex: 1; }
+.sm-modal__foot { padding: 10px 14px; border-top: 1px solid #eee; }
+.dk .sm-unassign { color: #d93a2b; font-size: 13px; }
+
+/* ── Good sheet ──────────────────────── */
+.sm-backdrop { position: absolute; inset: 0; z-index: 40; background: rgb(0 0 0 / 0.4); animation: dk-fade 300ms ease both; transition: opacity 280ms ease; }
+.sm-backdrop.is-out { opacity: 0 !important; }
+.sm-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-height: 90%;
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px 14px 0 0;
+  box-shadow: 0 -8px 30px rgb(0 0 0 / 0.12);
+  animation: sm-up 480ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  transition: transform 280ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sm-sheet.is-dragging { transition: none; }
+.sm-sheet.is-out { transform: translateY(100%) !important; }
+@keyframes sm-up { from { transform: translateY(100%); } }
+.sm-sheet__grab { flex: none; padding: 6px 16px 8px; touch-action: none; cursor: grab; user-select: none; }
+.sm-sheet__grab:active { cursor: grabbing; }
+.sm-handle { display: block; width: 36px; height: 5px; border-radius: 3px; background: #d1d1d6; margin: 0 auto 10px; }
+.sm-sheet__head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+.sm-sheet__head b { font-size: 17px; }
+.sm-faint { color: #8e8e93; font-size: 13px; }
+.sm-search { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 10px; background: rgb(118 118 128 / 0.12); color: #8e8e93; cursor: text; }
+.sm-search input { flex: 1; min-width: 0; border: 0; background: transparent; outline: none; font-size: 16px; color: #000; }
+.sm-sheet__list { list-style: none; margin: 0; padding: 0 8px; flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.dk .sm-srow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 56px;
+  padding: 0 8px;
+  border-radius: 10px;
+  text-align: left;
+  color: #007aff;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease;
+}
+.dk .sm-srow:active { background: #f2f2f7; transform: scale(0.98); }
+.sm-srow__t { flex: 1; min-width: 0; display: flex; flex-direction: column; color: #000; line-height: 1.25; }
+.sm-srow__t small { color: #8e8e93; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sm-empty { padding: 24px 8px; color: #8e8e93; text-align: center; }
+.sm-sheet__foot { flex: none; padding: 8px 16px 12px; border-top: 0.5px solid rgb(60 60 67 / 0.12); }
+.dk .sm-cancel { width: 100%; height: 48px; border-radius: 12px; background: #f2f2f7; font-size: 17px; font-weight: 600; color: #007aff; }
+.dk .sm-cancel:active { transform: scale(0.98); }
+.sm-root .dk-note { z-index: 90; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-sheet { animation: dk-fade 200ms ease both; transition: opacity 200ms ease; }
+  .sm-sheet.is-out { transform: none !important; opacity: 0; }
+  .sm-page--scaled { transition: none; }
+  .sm-page--scaled.is-back { transform: none; }
+}

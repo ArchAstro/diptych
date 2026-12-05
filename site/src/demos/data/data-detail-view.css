@@ -1,0 +1,69 @@
+.ddv-root { display: flex; flex-direction: column; height: 100%; outline: none; position: relative; }
+.ddv-ctl {
+  display: flex; align-items: center; gap: 12px; padding: 6px 10px; background: #fafbfc;
+  border-bottom: 1px dashed var(--dk-line-2); font-size: 11.5px; color: var(--dk-ink-3); white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ddv-ctl b { color: var(--dk-ink); font-weight: 600; }
+.ddv-url {
+  display: inline-flex; align-items: center; gap: 5px; min-width: 0; height: 22px; padding: 0 8px; border-radius: 11px;
+  background: var(--dk-bg-3); color: var(--dk-ink-2); font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11px;
+  max-width: 60%;
+}
+
+.ddv-app { flex: 1; min-height: 0; display: flex; position: relative; }
+.ddv-app--col { flex-direction: column; }
+.ddv-main { flex: 1; min-width: 0; display: flex; flex-direction: column; container-type: inline-size; }
+.ddv-head { display: flex; align-items: center; gap: 8px; height: 44px; flex: none; padding: 0 10px 0 14px; border-bottom: 1px solid var(--dk-line); }
+.ddv-head h3 { font-size: 14px; }
+.ddv-list { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.ddv-table { table-layout: fixed; }
+.ddv-table td { overflow: hidden; text-overflow: ellipsis; }
+.ddv-row { cursor: pointer; }
+.ddv-title { font-weight: 500; }
+
+/* good list */
+.ddv-row--good { outline: none; }
+.ddv-row--good:focus-visible td { box-shadow: inset 0 1px 0 var(--dk-accent), inset 0 -1px 0 var(--dk-accent); }
+.ddv-row--good:focus-visible td:first-child { box-shadow: inset 2px 0 0 var(--dk-accent), inset 0 1px 0 var(--dk-accent), inset 0 -1px 0 var(--dk-accent); }
+.ddv-row--good.is-peek td { background: var(--dk-accent-2) !important; }
+.ddv-row--good.is-peek td:first-child { box-shadow: inset 2px 0 0 var(--dk-accent); }
+.has-peek .ddv-col-asg { display: none; }
+.ddv-kbdhint { padding: 10px 14px; font-size: 11px; color: var(--dk-ink-3); }
+.ddv-kbdhint kbd, .ddv-peek kbd {
+  font: inherit; font-size: 10.5px; padding: 0 4px; min-width: 16px; display: inline-block; text-align: center;
+  border: 1px solid var(--dk-line-2); border-bottom-width: 2px; border-radius: 4px; background: #fff; color: var(--dk-ink-2); margin-right: 2px;
+}
+
+.ddv-peek {
+  width: clamp(270px, 50%, 480px); flex: none; border-left: 1px solid var(--dk-line); background: #fff;
+  display: flex; flex-direction: column; min-height: 0; box-shadow: -8px 0 24px -16px rgb(16 24 40 / 0.25);
+  animation: ddv-in 240ms var(--dk-ease) both;
+}
+@keyframes ddv-in { from { transform: translateX(16px); opacity: 0; } }
+.ddv-peek__head { display: flex; align-items: center; gap: 2px; height: 44px; flex: none; padding: 0 6px 0 14px; border-bottom: 1px solid var(--dk-line); }
+.ddv-peek__key { font-weight: 600; margin-right: 6px; }
+.ddv-peek__head .dk-btn--icon { width: 28px; height: 28px; }
+.ddv-peek__body { flex: 1; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; animation: dk-fade 160ms ease both; }
+.ddv-peek__title { font-size: 15px; line-height: 1.3; }
+.ddv-props { display: flex; flex-direction: column; gap: 2px; }
+.ddv-prop { display: grid; grid-template-columns: 72px 1fr 16px; align-items: center; gap: 6px; min-height: 32px; font-size: 12.5px; }
+.ddv-prop > span:first-child { color: var(--dk-ink-3); }
+.ddv-prop select {
+  height: 28px; border: 1px solid transparent; border-radius: 6px; padding: 0 6px; background: transparent; font-weight: 500;
+  cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; min-width: 0;
+}
+.ddv-prop select:hover { background: var(--dk-bg-2); border-color: var(--dk-line); }
+.ddv-prop select:focus-visible { outline: none; border-color: var(--dk-accent); box-shadow: 0 0 0 3px rgb(70 85 230 / 0.16); }
+.ddv-prop--ro > span:nth-child(2) { padding-left: 7px; font-weight: 500; }
+.ddv-saved { color: var(--dk-success); animation: dk-pop 180ms var(--dk-ease) both; }
+.ddv-desc { color: var(--dk-ink-2); line-height: 1.55; }
+
+/* bad modal */
+.ddv-scrim { background: rgb(10 12 16 / 0.62) !important; }
+.ddv-modal { width: min(560px, 100%) !important; max-height: 100%; overflow: auto; }
+.ddv-modal__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* site h1–h4 display font outranks the kit reset (:where) */
+.dk .ddv-root :is(h1, h2, h3, h4) { font-family: inherit; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+@container (max-width: 340px) { .has-peek .ddv-col-pri { display: none; } }

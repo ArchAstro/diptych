@@ -1,0 +1,118 @@
+.tz-root { position: relative; height: 100%; }
+.tz-page { position: relative; display: flex; flex-direction: column; background: #f2f2f7; font-size: 15px; }
+.tz-head {
+  flex: none;
+  height: 48px;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 6px;
+  background: rgb(249 249 249 / 0.96);
+  border-bottom: 0.5px solid rgb(60 60 67 / 0.18);
+  z-index: 2;
+}
+.tz-head b { font-size: 16px; }
+.dk .tz-cancel { justify-self: start; color: #007aff; font-size: 16px; min-height: 44px; padding: 0 8px; }
+/* Bad: 14px text link with a ~28px tap area tucked in the top-right corner */
+.dk .tz-savelink {
+  justify-self: end;
+  height: 28px;
+  padding: 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #007aff;
+}
+.dk .tz-savelink:disabled { color: #8e8e93; }
+.tz-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 14px 0; display: flex; flex-direction: column; gap: 14px; }
+.tz-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.tz-field { display: flex; flex-direction: column; gap: 5px; }
+.tz-field > span { font-size: 13px; font-weight: 500; color: #636366; }
+.tz-field input,
+.tz-field select,
+.tz-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 16px;
+  border: 1px solid #d1d1d6;
+  border-radius: 10px;
+  background: #fff;
+  outline: none;
+  color: #000;
+}
+.tz-field textarea { padding: 10px 12px; resize: none; line-height: 1.4; }
+.tz-field select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 20 20' fill='none' stroke='%238e8e93' stroke-width='2'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.tz-field :is(input, select, textarea):focus { border-color: #007aff; box-shadow: 0 0 0 3px rgb(0 122 255 / 0.15); }
+
+/* Good: sticky bottom action bar on the dynamic viewport bottom */
+.tz-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 10px 14px 12px;
+  background: rgb(249 249 249 / 0.94);
+  backdrop-filter: saturate(180%) blur(16px);
+  border-top: 0.5px solid rgb(60 60 67 / 0.18);
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.dk .tz-primary {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  background: #007aff;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 200ms ease;
+}
+.dk .tz-primary:active { transform: scale(0.97); }
+.dk .tz-primary.is-done { background: #34c759; }
+.dk .tz-primary:disabled { cursor: progress; }
+.tz-spin {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-top-color: #fff;
+  animation: tz-spin 700ms linear infinite;
+}
+@keyframes tz-spin { to { transform: rotate(360deg); } }
+
+/* thumb-zone heatmap (one-handed, right thumb) */
+.tz-heat {
+  position: absolute;
+  inset: 0;
+  z-index: 75;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 78% 104%,
+    rgb(31 170 100 / 0.38) 0 39%,
+    rgb(245 175 40 / 0.32) 39% 66%,
+    rgb(225 60 45 / 0.32) 66%
+  );
+  animation: dk-fade 200ms ease both;
+}
+.tz-heat__lbl {
+  position: absolute;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #fff;
+  background: rgb(0 0 0 / 0.45);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+.tz-heat__lbl--hard { top: 150px; left: 14px; }
+.tz-heat__lbl--ok { top: 300px; left: 40px; }
+.tz-heat__lbl--easy { bottom: 140px; right: 40px; }
+
+.tz-demo { position: absolute; top: 101px; right: 10px; z-index: 80; }
+.tz-root .dk-note { top: 100px; left: 10px; right: 10px; max-width: none; }
+.tz-root .dk-toast { bottom: 150px; }

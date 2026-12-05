@@ -1,0 +1,42 @@
+---
+name: diptych-navigation
+description: Apply Diptych navigation, menus & information architecture standards (14 Bad vs Good scenarios). Use when building sidebars, bottom tab bars, dropdown menus, context menus, overflow menus, tabs, breadcrumbs, command palettes (⌘K), workspace switchers, settings IA, keyboard shortcuts, or deep-linked URLs. Not for table filtering or search inputs (use diptych-data) or modal dialogs (use diptych-feedback).
+---
+
+You are applying Diptych's **Navigation, Menus & Information Architecture** standards.
+
+## Core Rules (non-negotiable)
+
+1. On mobile (iOS/Android), expose 3–5 peer destinations in a bottom tab bar, never hidden in a hamburger drawer.
+2. Use real `<a href>` links for navigation and reflect view/filter/tab state in the URL for deep linking and Back.
+3. Keep command palettes (⌘K) instant (0ms open/close, keyboard-first, real links, result count announced).
+4. On desktop menus, open on mousedown/click cleanly, support arrow keys + Escape, and avoid dead hover gaps.
+5. Never let tabs wrap into two rows or hide overflow without a clear scroll cue or overflow menu.
+6. Keep settings organized by user mental model with search, not by backend database tables.
+
+## Don't → Do Quick Reference (14 scenarios)
+
+| Scenario ID | Platform | ✕ Don't | ✓ Do |
+|---|---|---|---|
+| `nav-primary-mobile` | ios | Everything behind a hamburger | Labeled bottom tab bar |
+| `nav-sidebar-desktop` | desktop | Hamburger on desktop + icon-only mystery rail | Labeled left sidebar that collapses to a rail |
+| `nav-dropdown-desktop` | desktop | Instant hover menu that collapses on diagonal moves | Click-to-open menu with safe-triangle submenus |
+| `nav-menu-ios` | ios | Shrunken desktop dropdown | Native-style menu / action sheet |
+| `nav-menu-android` | android | iOS-styled centered alert with stacked buttons | Material modal bottom sheet (or anchored menu) |
+| `nav-breadcrumbs` | all | History trail that wraps and links to itself | Hierarchy crumbs with collapse and sibling pickers |
+| `nav-tabs-overflow` | desktop | Two stacked rows of ALL-CAPS tabs | Priority+ tabs with labeled 'More ▾' |
+| `nav-command-palette` | desktop | Literal-match search box with no guidance | Fuzzy, ranked, shortcut-teaching palette |
+| `nav-overflow-menu` | desktop | Everything hidden in a hover-only gear | Primary action visible + labeled kebab next to it |
+| `nav-context-menu` | desktop | Global right-click hijack with the only copy of actions | Object-scoped context menu that mirrors visible actions |
+| `nav-workspace-switcher` | desktop | Avatar menu that hides the tenant | Top-left switcher with distinct identity and search |
+| `nav-deep-linking` | all | Single URL for everything | Every meaningful view is a URL |
+| `nav-settings` | desktop | One long page, mixed scopes, unsaved surprises | Scoped settings sidebar with search and danger zone |
+| `nav-keyboard-shortcuts` | desktop | Shortcuts documented only in a help-center PDF | Shortcuts taught in context |
+
+## Progressive Disclosure (load on demand)
+
+- **Full worked scenarios + 3 proven approaches + live demo pointers**: read `references/scenarios.md`
+- **Underlying HCI principles for navigation**: read `references/principles.md`
+- **Deep research notes & citations**: read `references/guide.md`
+
+**Reminder:** You will drift toward hamburger drawers on mobile, `<div onClick>` nav items, and animated ⌘K palettes. Don't.

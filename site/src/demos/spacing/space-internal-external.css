@@ -1,0 +1,36 @@
+.sie-scroll { height: 100%; overflow: auto; padding: 0 24px 24px; }
+.sie-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0 8px; }
+.sie-title { font-size: 17px; }
+.sie-sub { font-size: 12px; color: var(--dk-ink-2); margin-top: 2px; }
+.sie-gh { font-size: 12px; font-weight: 600; color: var(--dk-ink-2); display: flex; align-items: center; gap: 6px; }
+.sie-count { font-weight: 500; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.sie-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sie-row { display: flex; align-items: center; }
+.sie-text { flex: 1; min-width: 0; }
+.sie-name { font-weight: 500; display: flex; align-items: center; gap: 6px; line-height: 18px; }
+.sie-email { color: var(--dk-ink-2); font-size: 12px; line-height: 16px; }
+.sie-you { font-size: 10.5px; font-weight: 500; padding: 0 5px; height: 16px; display: inline-flex; align-items: center; border-radius: 4px; background: var(--dk-accent-2); color: var(--dk-accent); }
+.sie-role { height: 28px; border-radius: 6px; padding: 0 6px; font-size: 12px; background: #fff; border: 1px solid var(--dk-line-2); color: var(--dk-ink); }
+.sie-legend { display: inline-flex; align-items: center; gap: 4px; color: #4b5160; }
+.sie-legend i { width: 10px; height: 10px; border-radius: 2px; display: inline-block; margin-left: 4px; }
+.sie-legend i.is-inner { background: #2563eb; }
+.sie-legend i.is-outer { background: #ea580c; }
+
+/* Bad: inner gaps bigger than outer gaps */
+.sie-bad .sie-group { padding-top: 12px; }
+.sie-bad .sie-gh { margin-bottom: 12px; }
+.sie-bad .sie-list { gap: 8px; }
+.sie-bad .sie-row { gap: 16px; }
+.sie-bad .sie-email { margin-top: 12px; }
+
+/* Good: 2 → 12 → 20 → 40, each level ≥ 2× the one inside it */
+.sie-good .sie-group { padding-top: 32px; }
+.sie-good .sie-group:first-of-type { padding-top: 16px; }
+.sie-good .sie-gh { margin-bottom: 8px; }
+.sie-good .sie-list { gap: 4px; margin: 0 -8px; }
+.sie-good .sie-row { gap: 12px; padding: 8px; border-radius: 8px; transition: background-color 120ms ease; }
+.sie-good .sie-row:hover { background: var(--dk-bg-2); }
+.sie-good .sie-email { margin-top: 2px; }
+.sie-good .sie-role { border-color: transparent; background: transparent; color: var(--dk-ink-2); transition: background-color 120ms ease, border-color 120ms ease; }
+.sie-good .sie-row:hover .sie-role,
+.sie-good .sie-role:focus-visible { background: #fff; border-color: var(--dk-line-2); color: var(--dk-ink); }

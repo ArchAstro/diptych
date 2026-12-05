@@ -1,0 +1,79 @@
+/* Shared craft (set B) demo chrome. Everything prefixed .cb- */
+.cb-strip {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 8px;
+  padding: 5px 8px;
+  border: 1px dashed #b9bec8;
+  border-radius: 9px;
+  background: repeating-linear-gradient(135deg, #fafbfc 0 6px, #f4f5f7 6px 12px);
+  font-size: 11.5px;
+  color: var(--dk-ink-2);
+  font-family: "Geist Variable", -apple-system, sans-serif;
+  line-height: 1.3;
+}
+.cb-strip__tag {
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  font-size: 9.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dk-ink-3);
+  padding: 2px 5px;
+  border: 1px dashed #c4c8d0;
+  border-radius: 4px;
+}
+.cb-strip__chip { margin-left: auto; min-width: 0; }
+
+.cb-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+.cb-chip code {
+  font-family: "Geist Mono Variable", ui-monospace, monospace;
+  font-size: 10.5px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cb-chip--bad code { background: var(--dk-danger-2); color: #a8261a; }
+.cb-chip--good code { background: var(--dk-success-2); color: #136b43; }
+.cb-chip__src { font-size: 10.5px; color: var(--dk-ink-3); white-space: nowrap; }
+
+.cb-seg { display: inline-flex; align-items: center; gap: 2px; }
+.cb-seg__label { margin-right: 4px; color: var(--dk-ink-3); }
+.dk .cb-seg__opt,
+.dk .cb-btn {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dk-ink-2);
+  font-variant-numeric: tabular-nums;
+  transition: background-color 150ms ease, transform 120ms var(--dk-ease);
+}
+.dk .cb-seg__opt:hover,
+.dk .cb-btn:hover { background: rgb(0 0 0 / 0.05); color: var(--dk-ink); }
+.dk .cb-seg__opt:active,
+.dk .cb-btn:active { transform: scale(0.96); }
+.dk .cb-seg__opt[aria-checked="true"] { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line-2), 0 1px 2px rgb(16 24 40 / 0.06); }
+.dk .cb-btn { border: 1px solid var(--dk-line-2); background: #fff; }
+.dk .cb-btn[disabled] { opacity: 0.5; cursor: default; }
+
+.cb-spin {
+  display: inline-block;
+  flex: none;
+  border-radius: 50%;
+  border: 1.6px solid currentColor;
+  border-right-color: transparent;
+  animation: cb-spin 700ms linear infinite;
+}
+@keyframes cb-spin { to { transform: rotate(360deg); } }

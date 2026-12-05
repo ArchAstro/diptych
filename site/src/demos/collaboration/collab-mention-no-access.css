@@ -1,0 +1,42 @@
+.cmn-root { height: 100%; display: flex; flex-direction: column; position: relative; background: #fff; }
+.cmn-top { height: 46px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); }
+.cmn-docicon { width: 26px; height: 26px; border-radius: 7px; display: grid; place-items: center; background: var(--dk-accent-2); color: var(--dk-accent); flex: none; }
+.cmn-access { display: inline-flex; align-items: center; gap: 4px; }
+.cmn-body { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px 12px; gap: 12px; }
+.cmn-doc { color: var(--dk-ink-2); font-size: 13.5px; line-height: 1.6; }
+.cmn-anchor { background: #fff1c2; color: inherit; border-bottom: 2px solid #f2c94c; padding: 0 1px; }
+.cmn-thread { flex: 1; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid var(--dk-line); border-radius: 10px; background: var(--dk-bg-2); }
+.cmn-comment { display: flex; gap: 8px; align-items: flex-start; animation: dk-pop 200ms var(--dk-ease) both; }
+.cmn-comment.is-held .cmn-text { opacity: 0.6; }
+.cmn-text { margin-top: 1px; overflow-wrap: anywhere; }
+.cmn-composer { position: relative; display: flex; align-items: flex-end; gap: 8px; flex: none; }
+.cmn-input { min-height: 34px; height: 34px; resize: none; line-height: 1.4; padding-top: 7px; }
+.cmn-send { flex: none; height: 34px; width: 34px; }
+.cmn-ac { bottom: calc(100% + 6px); left: 32px; top: auto; width: min(300px, calc(100% - 40px)); transform-origin: bottom left; }
+.cmn-ac__item { height: 34px; }
+
+/* bad */
+.cmn-bad-mention { color: #2f6fde; font-weight: 500; }
+.cmn-bad-open { align-self: flex-start; height: 26px; padding: 0 12px; border-radius: 3px; background: #2f6fde !important; color: #fff !important; font-size: 12px; font-weight: 600; }
+
+/* good */
+.cmn-mention { display: inline-flex; align-items: center; gap: 2px; padding: 0 5px; border-radius: 5px; background: var(--dk-accent-2); color: var(--dk-accent); font-weight: 500; }
+.cmn-mention.is-noaccess { background: var(--dk-warn-2); color: var(--dk-warn); }
+.cmn-noaccess { display: inline-flex; align-items: center; gap: 3px; font-size: 11px; color: var(--dk-warn); background: var(--dk-warn-2); padding: 1px 6px; border-radius: 999px; flex: none; }
+.cmn-prompt { margin-top: 8px; padding: 8px 10px; border-radius: 8px; background: #fff; border: 1px solid #f0d9a8; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; color: var(--dk-ink-2); animation: dk-pop 200ms var(--dk-ease) both; }
+.cmn-prompt svg { color: var(--dk-warn); flex: none; margin-top: 2px; }
+.cmn-prompt__btn { height: 28px; font-size: 12px; }
+
+/* simulated recipient */
+.cmn-inbox { position: absolute; right: 10px; bottom: 10px; width: min(260px, calc(100% - 20px)); z-index: 30; background: #fff; border: 1px solid var(--dk-line); border-radius: 12px; box-shadow: var(--dk-shadow-lg); overflow: hidden; animation: cmn-in 280ms var(--dk-ease) both; }
+@keyframes cmn-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+.cmn-inbox__bar { display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 10px; background: #1b1d22; color: #fff; font-size: 11.5px; }
+.cmn-inbox__bar .dk-btn { color: #fff; }
+.cmn-inbox__bar .dk-btn:hover { background: rgb(255 255 255 / 0.12) !important; }
+.cmn-mail { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.cmn-mail__quote { padding: 6px 8px; border-left: 3px solid var(--dk-line-2); color: var(--dk-ink-2); font-size: 12.5px; }
+.cmn-denied { padding: 18px 12px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--dk-ink-2); }
+.cmn-denied .cmn-bad-open { align-self: center; }
+.cmn-landed { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 12.5px; }
+.cmn-landed__thread { display: flex; flex-direction: column; gap: 8px; padding: 8px; border-radius: 8px; box-shadow: 0 0 0 2px var(--dk-accent); background: #fafaff; }
+.cmn-landed__reply { border: 1px solid var(--dk-line); border-radius: 7px; padding: 6px 8px; }

@@ -1,0 +1,29 @@
+.pf-root { height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); position: relative; }
+.pf-root--bad { background: #fff; }
+.pf-scroll { flex: 1; min-height: 0; overflow: auto; padding: 18px 20px 64px; }
+.pf-form { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; }
+.pf-h { font-size: 16px; font-weight: 650; }
+.pf-gap { display: block; flex: none; position: relative; width: 100%; }
+.pf-show .pf-gap { background: repeating-linear-gradient(135deg, rgb(236 72 153 / 0.22) 0 4px, rgb(236 72 153 / 0.1) 4px 8px); }
+.pf-show .pf-gap::after { content: attr(data-v); position: absolute; right: 4px; top: 50%; transform: translateY(-50%); z-index: 2; font: 600 9.5px/1 "Geist Mono Variable", ui-monospace, monospace; color: #fff; background: #db2777; padding: 2px 4px; border-radius: 4px; }
+
+/* Bad */
+.pf-bl { font-size: 13px; color: var(--dk-ink-2); }
+.pf-bhelp { font-size: 12px; color: var(--dk-ink-3); cursor: help; }
+.pf-bhelp:hover { color: var(--dk-ink-2); }
+
+/* Good */
+.pf-card { background: #fff; border: 1px solid var(--dk-line); border-radius: 12px; padding: 16px; box-shadow: 0 1px 2px rgb(16 24 40 / 0.04); display: flex; flex-direction: column; }
+.pf-card__h { font-size: 13.5px; font-weight: 600; }
+.pf-card__sub { font-size: 12px; color: var(--dk-ink-3); margin-top: 2px; }
+.pf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pf-field { display: flex; flex-direction: column; min-width: 0; }
+.pf-label { font-size: 13px; font-weight: 500; color: var(--dk-ink); transition: color 120ms ease; }
+.pf-field:focus-within .pf-label { color: var(--dk-accent); }
+.pf-help { font-size: 12px; color: var(--dk-ink-2); display: flex; gap: 5px; align-items: center; }
+.pf-field:focus-within .pf-help { color: var(--dk-ink); }
+.pf-actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; }
+.pf-saved { font-size: 12px; color: var(--dk-success); display: inline-flex; gap: 4px; align-items: center; animation: dk-pop 180ms var(--dk-ease) both; }
+
+.pf-toggle { position: absolute; right: 12px; bottom: 12px; z-index: 30; display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: #be185d; background: #fff; border: 1px dashed rgb(236 72 153 / 0.6); border-radius: 6px; padding: 4px 8px; cursor: pointer; user-select: none; box-shadow: var(--dk-shadow); }
+.pf-toggle input { margin: 0; accent-color: #db2777; }

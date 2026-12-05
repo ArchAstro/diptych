@@ -1,0 +1,91 @@
+.mts-root { height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); }
+.mts-app { flex: 1; min-height: 0; position: relative; overflow: hidden; background: #fff; border-bottom: 1px solid var(--dk-line); display: flex; flex-direction: column; }
+.mts-head { height: 40px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); }
+.mts-board { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 12px; background: var(--dk-bg-2); }
+.mts-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.mts-colhead { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--dk-ink-2); padding: 0 2px; }
+.mts-card { background: #fff; border: 1px solid var(--dk-line); border-radius: 8px; padding: 8px 9px; display: flex; flex-direction: column; gap: 4px; box-shadow: 0 1px 1px rgb(16 24 40 / 0.03); }
+.mts-cardkey { font-size: 11px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.mts-cardtitle { font-size: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* toast surface (both) */
+.mts-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  height: 56px;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgb(16 24 40 / 0.1);
+}
+.mts-tbody { min-width: 0; flex: 1; }
+.mts-ttitle { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mts-tsub { font-size: 11px; color: var(--dk-ink-3); }
+
+/* ── Bad ── */
+.mts-bad-toaster { position: absolute; right: 14px; bottom: 14px; width: min(290px, calc(100% - 28px)); height: 56px; z-index: 30; }
+.mts-root .mts-bad-toast {
+  position: absolute;
+  left: 0;
+  right: 0;
+  animation: mts-slide-up calc(300ms * var(--k, 1)) ease both;
+}
+@keyframes mts-slide-up { from { transform: translateY(120%); opacity: 0; } }
+
+/* ── Good: Sonner-style stack ── */
+.mts-root { --mts-ease: ease; }
+.dk .mts-toaster {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: min(290px, calc(100% - 28px));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  z-index: 30;
+}
+.mts-gt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: calc(100 - var(--i));
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--i) * -14px)) scale(calc(1 - var(--i) * 0.05));
+  opacity: 1;
+  transition:
+    transform calc(400ms * var(--k, 1)) var(--mts-ease),
+    opacity calc(400ms * var(--k, 1)) var(--mts-ease);
+}
+/* keep hover alive across the gaps when expanded */
+.mts-gt::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9px; }
+.mts-toaster[data-expanded="true"] .mts-gt { transform: translateY(calc(var(--offset) * -1)); }
+.mts-gt[data-hidden="true"] { opacity: 0; pointer-events: none; }
+.mts-gt[data-removing="true"] { opacity: 0; pointer-events: none; }
+.mts-gt[data-removing="true"][data-front="true"]:not([data-swiped="true"]) { transform: translateY(16px) scale(0.98); }
+@starting-style {
+  .mts-gt { transform: translateY(100%); opacity: 0; }
+}
+.mts-gcard { touch-action: none; cursor: grab; transition: transform calc(200ms * var(--k, 1)) cubic-bezier(0.23, 1, 0.32, 1); }
+.mts-gcard:active { cursor: grabbing; }
+.mts-gt[data-swiped="true"] .mts-gcard { transform: translateY(110%); }
+
+.mts-stack { display: inline-grid; }
+.mts-stack > span { grid-area: 1 / 1; visibility: hidden; }
+.mts-stack > span[data-on="true"] { visibility: visible; }
+
+/* reduced motion: fade in place, no travel */
+.mts-root[data-reduced="true"] .mts-gt { transition: opacity calc(400ms * var(--k, 1)) ease; }
+.mts-root[data-reduced="true"] .mts-gcard { transition: none; }
+@starting-style {
+  .mts-root[data-reduced="true"] .mts-gt { transform: translateY(calc(var(--i) * -14px)) scale(calc(1 - var(--i) * 0.05)); opacity: 0; }
+}
+/* collapsed: only the front toast shows its content; the ones behind read as paper edges */
+.mts-gcard > * { transition: opacity calc(400ms * var(--k, 1)) ease; }
+.mts-toaster:not([data-expanded="true"]) .mts-gt:not([data-front="true"]) .mts-gcard > * { opacity: 0; }
+/* The site's global reduced-motion rule zeroes every transition; keep the fade (reduce, don't remove). */
+@media (prefers-reduced-motion: reduce) {
+  .mts-root .mts-gt, .mts-root .mts-gcard > * { transition-duration: calc(400ms * var(--k, 1)) !important; }
+}

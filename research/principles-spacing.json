@@ -1,0 +1,86 @@
+[
+  {
+    "id": "internal-lte-external",
+    "name": "Internal ≤ external spacing",
+    "summary": "Space inside a group must be smaller than the space around it, by at least 1.5× and ideally 2×. Label to input 8px vs field to field 24px, heading space above 2–3× the space below. When the ratio inverts or equalizes, groups become ambiguous.",
+    "category": "gestalt",
+    "source": { "title": "NN/g – Proximity principle in visual design", "url": "https://www.nngroup.com/articles/gestalt-proximity/" }
+  },
+  {
+    "id": "constrained-spacing-scale",
+    "name": "Constrained, non-linear spacing scale",
+    "summary": "Pick spacing only from a predefined scale (4px base: 2, 4, 8, 12, 16, 24, 32, 48, 64, 96) whose adjacent steps differ by about 25% or more. Fewer decisions, consistent rhythm, and no 13px/15px one-offs.",
+    "category": "other",
+    "source": { "title": "IBM Carbon – Spacing", "url": "https://carbondesignsystem.com/elements/spacing/overview/" }
+  },
+  {
+    "id": "layout-owns-spacing",
+    "name": "Layout owns the space between",
+    "summary": "A component owns its padding. The parent layout owns the gap between children. Reusable components never set outside margins, because margin breaks encapsulation, collapses unpredictably, and doubles in flex/grid. Use gap or Stack instead.",
+    "category": "other",
+    "source": { "title": "Every Layout – The Stack", "url": "https://every-layout.dev/layouts/stack/" }
+  },
+  {
+    "id": "start-with-too-much-space",
+    "name": "Start with too much white space",
+    "summary": "Begin layouts with generous spacing and remove it until it feels right. Tightening a loose layout is easier than finding room in a cramped one, and dense tools should densify deliberately and consistently.",
+    "category": "other",
+    "source": { "title": "Refactoring UI", "url": "https://www.refactoringui.com/" }
+  },
+  {
+    "id": "optical-alignment",
+    "name": "Optical over geometric alignment",
+    "summary": "Align things so they look aligned, not so the bounding boxes match: trim text to cap height and baseline, use less padding on a button's icon side, center a play triangle on its centroid, and let round shapes overshoot edges.",
+    "category": "other",
+    "source": { "title": "Chrome for Developers – CSS text-box-trim", "url": "https://developer.chrome.com/blog/css-text-box-trim" }
+  },
+  {
+    "id": "concentric-radius",
+    "name": "Concentric nested radius",
+    "summary": "A rounded element nested inside a rounded container needs inner radius = outer radius − gap (padding + border), clamped at 0. Equal radii make the band between them swell at the corners.",
+    "category": "other",
+    "source": { "title": "Cloud Four – The math behind nesting rounded corners", "url": "https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/" }
+  },
+  {
+    "id": "shared-alignment-lines",
+    "name": "Few, shared alignment lines",
+    "summary": "Every region should have as few vertical and horizontal edges as possible (one content start, one control column, a shared header line across panes). Ragged edges read as sloppy even when nobody can name why.",
+    "category": "gestalt",
+    "source": { "title": "Linear – How we redesigned the Linear UI", "url": "https://linear.app/now/how-we-redesigned-the-linear-ui" }
+  },
+  {
+    "id": "readable-measure",
+    "name": "Readable measure (don't fill the screen)",
+    "summary": "Cap running text at about 60–75 characters (60ch Every Layout axiom) and center it with gutters. Width is not something to fill. Exception: data grids and canvases, whose value is the width itself.",
+    "category": "cognitive",
+    "source": { "title": "Every Layout – Axioms", "url": "https://every-layout.dev/rudiments/axioms/" }
+  },
+  {
+    "id": "intrinsic-layout",
+    "name": "Intrinsic, container-aware layout",
+    "summary": "Set tolerances (min/max sizes, flex-basis, auto-fit, container queries) and let the browser decide, instead of hard viewport breakpoints. Components adapt to the slot they're in (sidebar vs main), not to the window.",
+    "category": "other",
+    "source": { "title": "Every Layout", "url": "https://every-layout.dev/" }
+  },
+  {
+    "id": "density-as-mode",
+    "name": "Density as a user-selectable mode",
+    "summary": "UI density is value delivered per unit of space and time. Expose 2–3 density modes (compact/default/comfortable) that change padding and row height only, never font size or minimum hit area, and persist them per user.",
+    "category": "other",
+    "source": { "title": "Matt Ström – UI Density", "url": "https://matthewstrom.com/writing/ui-density/" }
+  },
+  {
+    "id": "safe-area-plus-margin",
+    "name": "Safe areas are not margins",
+    "summary": "On notched or rounded mobile screens, edge padding is max(page margin, safe-area inset). A plain env() inset is 0 in portrait and leaves text touching the edge, and a plain margin lets the notch or home indicator cover content.",
+    "category": "other",
+    "source": { "title": "WebKit – Designing Websites for iPhone X", "url": "https://webkit.org/blog/7929/designing-websites-for-iphone-x/" }
+  },
+  {
+    "id": "flow-relative-spacing",
+    "name": "Flow-relative (logical) spacing",
+    "summary": "Express spacing and position as inline/block start/end (margin-inline-start, padding-block, inset-inline-end) rather than left/right/top/bottom so layouts mirror correctly in RTL and other writing modes for free.",
+    "category": "other",
+    "source": { "title": "CSS-Tricks – CSS Logical Properties and Values", "url": "https://css-tricks.com/css-logical-properties-and-values/" }
+  }
+]

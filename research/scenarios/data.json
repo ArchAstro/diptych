@@ -1,0 +1,528 @@
+[
+  {
+    "id": "data-table-anatomy",
+    "category": "data",
+    "title": "Invoice table anatomy: alignment, density, sticky regions",
+    "platform": "desktop",
+    "problem": "A Stripe-style invoices table has 200 rows and 8 columns. How do you lay it out so people can find a customer and compare amounts at a glance?",
+    "bad": {
+      "title": "ID-first, centered, unstable table",
+      "description": "Columns: Invoice ID (in_1Nf83k...), Created, Customer, Amount, Status, Due, Currency, Owner. Every cell is center-aligned; amounts mix decimals (\"$1,200.5\", \"$98\", \"$12,330.00\") in a proportional font; zebra stripes plus heavy 2px borders; header scrolls away after row 12 and Customer scrolls off-screen when the user scrolls right. All 8 headers show grey sort arrows at full contrast, so you can't tell which is active.",
+      "why": [
+        "First column is a machine ID, so users can't scan for the customer they want (NN/g: first column should be a readable record name).",
+        "Centered, ragged numbers break column scanning; magnitude comparison needs right-aligned tabular figures with consistent decimals.",
+        "Losing the header and the name column on scroll forces users to remember what each column means (recall over recognition).",
+        "Sort arrows on every column hide the actual sort state."
+      ]
+    },
+    "good": {
+      "title": "Name-first, aligned, sticky, density-aware",
+      "description": "Columns: Customer (left, bold, frozen with a subtle shadow on horizontal scroll), Amount (right-aligned, tabular-nums, always 2 decimals, currency in header \"Amount (USD)\"), Status (pill), Created (left), Due, Owner avatar, row ⋯ menu last. Header is sticky; only Created shows a ↓ icon (others show ↕ on hover); clicking Amount sorts descending-to-ascending and moves the icon. A density toggle (Compact 32px / Default 40px / Comfortable 48px) sits in the toolbar and persists on reload; a sticky footer shows \"Total $482,190.00\".",
+      "why": [
+        "Readable record name first plus related columns adjacent supports finding (NN/g four tasks).",
+        "Right-aligned tabular numbers with fixed decimals let the eye compare magnitudes without reading (P&P, Primer).",
+        "Sticky header and frozen first column keep labels visible while comparing (NN/g).",
+        "Single visible sort indicator communicates state clearly (Carbon); persisted density respects power users."
+      ]
+    },
+    "approaches": [
+      { "name": "Fixed grid with sticky header + frozen name column", "when": "Default for most business tables with 5–12 columns", "tradeoffs": "Simple, scannable; needs horizontal scroll handling and a shadow cue when frozen." },
+      { "name": "Configurable grid (density, show/hide/reorder columns, saved per user)", "when": "Power users with different jobs over the same records (ops vs finance)", "tradeoffs": "Highly efficient for experts; must ship a Reset and a non-drag reorder; risk of users hiding critical columns." },
+      { "name": "Spreadsheet-style grid (Airtable) with inline edit and virtualized rows", "when": "Data entry and bulk editing of thousands of rows", "tradeoffs": "Fastest editing and huge row counts; easy to edit by accident, needs distinct edit mode and undo." }
+    ],
+    "principles": ["recognition-over-recall", "gestalt-similarity", "consistency-standards", "flexibility-efficiency", "visibility-of-system-status"],
+    "sources": [
+      { "title": "NN/g – Data Tables: Four Major User Tasks", "url": "https://www.nngroup.com/articles/data-tables/" },
+      { "title": "Pencil & Paper – Data Table Design UX Patterns", "url": "https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-data-tables" },
+      { "title": "IBM Carbon – Data table usage", "url": "https://carbondesignsystem.com/components/data-table/usage/" },
+      { "title": "GitHub Primer – DataTable", "url": "https://primer.style/product/components/data-table/" }
+    ]
+  },
+  {
+    "id": "data-table-mobile",
+    "category": "data",
+    "title": "The same issue table on a phone",
+    "platform": "mobile-web",
+    "problem": "A 7-column issues table (Title, ID, Status, Priority, Assignee, Updated, Estimate) has to work at 375px. What do you do with the columns?",
+    "bad": {
+      "title": "Desktop table shrunk to fit",
+      "description": "The full table is scaled with 9px text so all 7 columns fit; titles wrap to 4 lines each; nothing indicates more content. Row actions (Edit / Assign / Delete) only appear on hover, so on touch they are unreachable.",
+      "why": [
+        "Text below legible size forces pinch-zoom, after which the user loses position.",
+        "Hover-only actions don't exist on touch screens (Carbon keeps overflow menus visible on touch).",
+        "Wrapping titles destroy row rhythm; nothing is scannable."
+      ]
+    },
+    "good": {
+      "title": "Card list with priority fields + horizontal-scroll fallback",
+      "description": "Each issue becomes a card: line 1 Title (bold, 2-line clamp), line 2 \"ENG-412 · In progress · High\" with status and priority icons, right edge Assignee avatar and \"2h ago\". Tapping a card opens a full-screen detail with a Back button. A segmented control \"Cards | Table\" switches to a horizontally scrollable table with the Title column frozen and the right edge of the next column cut off to signal scroll.",
+      "why": [
+        "Issues are independent records read one at a time, the case where stacking works (Smashing responsive tables).",
+        "Consistent attribute positions across cards keep scanning possible (NN/g list entries).",
+        "When users need to compare, a scroll table with a frozen first column and cut-off cue is 'somewhat acceptable' (NN/g mobile tables)."
+      ]
+    },
+    "approaches": [
+      { "name": "Card / stacked reflow", "when": "Rows are independent (issues, orders, contacts) and read one by one", "tradeoffs": "Readable and tappable; page gets much taller and cross-row comparison breaks; must preserve list semantics for screen readers." },
+      { "name": "Horizontal scroll with frozen first column + sticky header", "when": "Users compare many numeric columns (pricing, metrics)", "tradeoffs": "Keeps the grid; users may miss off-screen columns unless there's a cut-off/arrow cue; scroll region needs tabindex and label." },
+      { "name": "Priority columns + column picker / row expand", "when": "2–3 columns cover 80% of the task and the rest are occasional", "tradeoffs": "Compact; hidden columns may hold business-critical data, so verify priorities with users." }
+    ],
+    "principles": ["progressive-disclosure", "cognitive-load", "gestalt-proximity", "information-scent"],
+    "sources": [
+      { "title": "NN/g – Mobile Tables", "url": "https://www.nngroup.com/articles/mobile-tables/" },
+      { "title": "Smashing – Accessible Front-End Patterns for Responsive Tables (Part 1)", "url": "https://smashingmagazine.com/2022/12/accessible-front-end-patterns-responsive-tables-part1" },
+      { "title": "NN/g – List Entries", "url": "https://www.nngroup.com/articles/list-entries/" },
+      { "title": "Morningstar – Responsive Data Tables", "url": "https://designsystem.morningstar.com/legacy/v/2.29.0/ux-patterns/responsive-data-tables.html" }
+    ]
+  },
+  {
+    "id": "data-bulk-actions",
+    "category": "data",
+    "title": "Selecting and acting on many rows",
+    "platform": "desktop",
+    "problem": "A support lead needs to reassign 300 of 1,284 open tickets matching a filter. How do selection and bulk actions work?",
+    "bad": {
+      "title": "Always-on disabled buttons, ambiguous select-all",
+      "description": "Above the table sit greyed-out buttons Assign, Close, Delete that are always visible. The header checkbox selects the 25 rows on page 1 with no message; the user pages forward and the selection silently resets. Clicking Delete removes rows instantly with no count, no confirmation and no undo.",
+      "why": [
+        "Disabled buttons add noise and don't explain why they're disabled.",
+        "Users believe 'select all' means all 1,284; acting on 25 (or losing selection on page change) is a silent data error.",
+        "Destructive bulk action without scope count or undo violates feedback + recovery (NN/g bulk actions)."
+      ]
+    },
+    "good": {
+      "title": "Contextual action bar with explicit scope and undo",
+      "description": "Row checkboxes appear on hover and stay visible once any row is selected. Selecting replaces the toolbar with a bar: \"3 selected · Assign · Change status · Close · ⋯ · ✕\". Header checkbox → \"All 25 on this page selected. Select all 1,284 matching 'Status: Open'\" link; after clicking, the bar reads \"1,284 selected\". Assign → picker → toast \"1,284 tickets assigned to Dana · Undo\"; a progress line shows \"Updating 400 of 1,284\" and a final \"1,281 updated, 3 failed · View failures\".",
+      "why": [
+        "Actions appear only when meaningful and in context of the selection (NN/g, Carbon batch bar).",
+        "Two-step select-all makes scope explicit (page vs all matching) (PatternFly, Shopify).",
+        "Undo and partial-failure reporting give feedback and recovery without a blocking confirm."
+      ]
+    },
+    "approaches": [
+      { "name": "Contextual batch bar replacing the toolbar (Carbon/Gmail)", "when": "Tables where bulk actions are frequent", "tradeoffs": "Clear mode switch; row-level actions should be disabled while it is active." },
+      { "name": "Floating bottom action bar (Linear/Notion)", "when": "Long scrolling lists and keyboard-driven selection (x, Shift+click)", "tradeoffs": "Always reachable while scrolling; can cover the last rows, needs bottom padding." },
+      { "name": "Select-then-edit sheet (bulk edit form)", "when": "Changing several fields at once across many records", "tradeoffs": "Powerful; heavier; must preview how many records change and offer undo or a summary." }
+    ],
+    "principles": ["visibility-of-system-status", "flexibility-efficiency", "minimalist-design", "progressive-disclosure"],
+    "sources": [
+      { "title": "NN/g – Bulk Actions: 3 Design Guidelines", "url": "https://www.nngroup.com/videos/bulk-actions-design-guidelines/" },
+      { "title": "PatternFly – Bulk selection", "url": "https://www.patternfly.org/patterns/bulk-selection/" },
+      { "title": "Shopify – Select all actions", "url": "https://shopify.dev/docs/apps/build/app-home/migrate-from-polaris-react/select-all-actions" },
+      { "title": "IBM Carbon – Data table usage", "url": "https://carbondesignsystem.com/components/data-table/usage/" }
+    ]
+  },
+  {
+    "id": "data-filter-chips",
+    "category": "data",
+    "title": "Showing which filters are applied",
+    "platform": "desktop",
+    "problem": "An issue list has filters for Status, Assignee, Priority, Label and Updated. Users keep forgetting what's applied and think data is missing. How do you show filter state?",
+    "bad": {
+      "title": "Hidden filters behind a count badge",
+      "description": "A single \"Filters (3)\" button opens a popover with all 5 categories in one dropdown. Closed, the list just shows 14 issues with no hint which 3 filters are active. To remove one, the user reopens the popover and hunts for the checked box. Values show no counts, so picking \"Label: infra\" + \"Priority: Urgent\" yields 0 results.",
+      "why": [
+        "A count alone 'performed poorly in testing' (Baymard); users forget filters and assume data doesn't exist.",
+        "Carbon: multiple filter categories should never be packed into one menu.",
+        "No per-value counts lets users walk into zero-result dead ends."
+      ]
+    },
+    "good": {
+      "title": "Filter bar + removable chips + counts + save view",
+      "description": "Under the view header a row of chips reads \"Status is In progress, In review ✕\" \"Assignee is Ana ✕\" \"Priority is High ✕\" then \"+ Filter\" and \"Clear all\". \"+ Filter\" (or key F) opens a type-to-search menu; each value shows a count (\"Urgent 3\", \"High 11\") and zero-count values are dimmed. Results header says \"14 of 212 issues\". Once filters differ from the saved view, a \"Save view\" / \"Reset\" pair appears; the URL updates with ?status=… so the link is shareable.",
+      "why": [
+        "Applied filters visible near results with per-chip removal and Clear all (Baymard, P&P).",
+        "Type + value chips ('Status is …') match spec-heavy enterprise data (Baymard).",
+        "Per-value counts prevent zero results; total counter communicates effect (Cloudscape).",
+        "URL state + saved views make filters reusable and shareable (Linear)."
+      ]
+    },
+    "approaches": [
+      { "name": "Horizontal filter bar with chips (Linear, GitHub)", "when": "Lists/tables with 3–10 filterable properties", "tradeoffs": "Clear scope, compact; chips wrap beyond 2 rows, so truncate with 'show more'." },
+      { "name": "Left facet sidebar with counts (Jira, Salesforce list views)", "when": "Many facets explored iteratively", "tradeoffs": "Highly scalable and shows structure; eats horizontal space for wide tables; needs a summary of applied values." },
+      { "name": "Query builder with AND/OR groups (Notion advanced, Airtable)", "when": "Technical users needing nested logic", "tradeoffs": "Maximum power; high interaction cost; show a plain-language summary of the query." }
+    ],
+    "principles": ["visibility-of-system-status", "recognition-over-recall", "information-scent", "flexibility-efficiency"],
+    "sources": [
+      { "title": "Baymard – How to design applied filters", "url": "https://baymard.com/blog/how-to-design-applied-filters" },
+      { "title": "Pencil & Paper – Filter UX patterns", "url": "https://www.pencilandpaper.io/articles/ux-pattern-analysis-enterprise-filtering" },
+      { "title": "IBM Carbon – Filtering", "url": "https://carbondesignsystem.com/patterns/filtering/" },
+      { "title": "Linear Docs – Filters", "url": "https://linear.app/docs/filters" },
+      { "title": "Linear Docs – Custom views", "url": "https://linear.app/docs/custom-views" }
+    ]
+  },
+  {
+    "id": "data-filter-mobile",
+    "category": "data",
+    "title": "Filtering a deal list on a phone",
+    "platform": "mobile-web",
+    "problem": "A CRM deal list (Name, Stage, Owner, Amount, Close date) needs filtering on a 375px screen over a slow connection.",
+    "bad": {
+      "title": "Live-refetch filter drawer",
+      "description": "A side drawer covers 80% of the screen; each checkbox tap triggers a full refetch, the list behind flashes a spinner and the drawer scroll jumps to the top. After closing, nothing above the list shows what's filtered; the filter icon has a tiny dot.",
+      "why": [
+        "Live updates on slow data cause disruptive refreshes on mobile; batch apply is recommended (Baymard, Carbon).",
+        "Scroll reset forces re-finding position (recall).",
+        "No applied-filter summary once the drawer closes; a dot is easily missed."
+      ]
+    },
+    "good": {
+      "title": "Full-screen sheet with 'Show 23 deals' + chip strip",
+      "description": "A sticky \"Filter · 2\" button above the list opens a full-screen sheet with collapsible sections (Stage, Owner with a search field, Amount range with min/max inputs, Close date presets: This month / Next 30 days / Custom). Selections update a live count on the sticky bottom button \"Show 23 deals\" without refetching the list; \"Reset\" top-right. After applying, a horizontally scrolling chip strip (last chip half cut off) shows \"Stage: Proposal ✕\" \"Owner: Me ✕\".",
+      "why": [
+        "Explicit 'Show N results' batches the fetch and previews outcome (Baymard).",
+        "44pt targets and in-list search for long owner lists (Baymard).",
+        "Cut-off last chip signals more filters on a horizontal strip (Baymard applied filters)."
+      ]
+    },
+    "approaches": [
+      { "name": "Full-screen filter sheet with batch apply", "when": "Several categories or slow data", "tradeoffs": "Focused and fast; hides results while filtering, so the count preview is essential." },
+      { "name": "Horizontal quick-filter chips (toggle presets)", "when": "2–4 high-frequency filters (Mine, Open, This week)", "tradeoffs": "One tap, instant; doesn't scale to many values." },
+      { "name": "Bottom sheet per single filter", "when": "One category at a time, fast backend", "tradeoffs": "Keeps list context; many round trips for multi-category filtering." }
+    ],
+    "principles": ["visibility-of-system-status", "cognitive-load", "doherty-threshold", "progressive-disclosure"],
+    "sources": [
+      { "title": "Baymard – Ecommerce Filter UI", "url": "https://baymard.com/blog/ecommerce-filter-ui" },
+      { "title": "Baymard – Applied filters (mobile)", "url": "https://baymard.com/blog/how-to-design-applied-filters" },
+      { "title": "IBM Carbon – Filtering (batch vs instant)", "url": "https://carbondesignsystem.com/patterns/filtering/" }
+    ]
+  },
+  {
+    "id": "data-search-scoped",
+    "category": "data",
+    "title": "Searching inside a workspace",
+    "platform": "desktop",
+    "problem": "In a Notion/Linear-style workspace, a user types 'billing migration' while looking at the Design team's issue list. What does search do and what if nothing matches?",
+    "bad": {
+      "title": "Silent narrow scope and a dead-end",
+      "description": "The search box silently searches only the current view (Design team, Status: Open). It returns \"No results\" in small grey text with an empty white panel. The doc 'Billing migration plan' in another team exists but is never mentioned; there's no way to widen scope or see that two filters were applied.",
+      "why": [
+        "Hidden default scopes are 'the worst offenders' (NN/g scoped search); users conclude the item doesn't exist.",
+        "No-results must clearly say so and offer a path forward (NN/g no results).",
+        "Users change scope only in retrospect, so the widen option must be on the results."
+      ]
+    },
+    "good": {
+      "title": "Visible scope, grouped typeahead, recoverable no-results",
+      "description": "The field shows a scope token \"In: Design · Open ✕\". As the user types, a dropdown lists matches grouped by type (Issues 2 / Docs 1 / Projects 0) with typed text highlighted and ↑↓/Enter/Esc support; the first row is \"Search all of Acme for 'billing migration'\". If the current scope has 0 results, the panel says \"No issues in Design · Open match 'billing migration'\" with buttons \"Search all teams (3 results)\" and \"Clear filters\", plus the editable query.",
+      "why": [
+        "Scope is visible and removable with one click; unscoped option is always available (NN/g).",
+        "Grouped suggestions with highlighted terms aid recognition (NN/g search suggestions).",
+        "Counts per scope and an alternative query avoid a dead end (Carbon search)."
+      ]
+    },
+    "approaches": [
+      { "name": "In-view instant filter-search", "when": "Narrowing the current list by title/property", "tradeoffs": "Fast and local; must show as a chip/filter and offer 'search everywhere'." },
+      { "name": "Global command palette (⌘K)", "when": "Jumping to any object or action across the workspace", "tradeoffs": "Great for experts; low discoverability for novices; needs good ranking and recents." },
+      { "name": "Dedicated results page with facets", "when": "Expensive or exploratory search across many object types", "tradeoffs": "Room for filters and previews; slower, leaves context." }
+    ],
+    "principles": ["visibility-of-system-status", "information-scent", "recognition-over-recall", "flexibility-efficiency"],
+    "sources": [
+      { "title": "NN/g – Scoped Search", "url": "https://www.nngroup.com/articles/scoped-search/" },
+      { "title": "NN/g – Site Search Suggestions", "url": "https://www.nngroup.com/articles/site-search-suggestions/" },
+      { "title": "NN/g – No Results SERP", "url": "https://www.nngroup.com/articles/search-no-results-serp/" },
+      { "title": "IBM Carbon – Search pattern", "url": "https://carbondesignsystem.com/patterns/search-pattern/" }
+    ]
+  },
+  {
+    "id": "data-pagination",
+    "category": "data",
+    "title": "Long result sets: pages, load more or infinite scroll",
+    "platform": "desktop",
+    "problem": "An audit log has 18,400 events. Admins look for specific events and compare entries. How do they move through it?",
+    "bad": {
+      "title": "Infinite scroll with no landmarks",
+      "description": "Events load in batches of 50 as the user scrolls; there's no total count and no position indicator. Opening an event navigates away; pressing Back returns to the top of the list. The footer with \"Export CSV\" is unreachable because content keeps loading.",
+      "why": [
+        "Infinite scroll suits aimless browsing, not finding specific items or comparing distant ones (NN/g).",
+        "Back resetting position destroys refinding.",
+        "No total creates an illusion of completeness; footer actions become unreachable."
+      ]
+    },
+    "good": {
+      "title": "Filter-first, paginated with counts and remembered page size",
+      "description": "Toolbar: date range + Actor + Event type filters. Below the table: \"1–50 of 18,400\" · Rows per page [50 ▾] (25/50/100, remembered) · ‹ 1 2 3 … 368 › · \"Go to page [ ]\". Page number and filters live in the URL (?page=3&actor=ana), so opening an event in a side panel and closing it keeps the exact position; Back returns to page 3.",
+      "why": [
+        "Pagination gives landmarks for refinding and comparison (NN/g).",
+        "Visible total and range communicate system status.",
+        "URL-addressable state makes Back and sharing predictable; persisted page size respects user preference (NN/g view all)."
+      ]
+    },
+    "approaches": [
+      { "name": "Numbered pagination with total + page size", "when": "Admin/audit tables, search results, anything users refind", "tradeoffs": "Predictable, linkable; extra clicks; selection across pages must be explicit." },
+      { "name": "Load more button with 'Showing 50 of 1,284'", "when": "Mobile lists and activity feeds where users usually stop early", "tradeoffs": "Keeps footer reachable and progress visible; each batch costs a tap." },
+      { "name": "Virtualized continuous list (Linear, Airtable)", "when": "Locally synced data users scan and triage quickly", "tradeoffs": "Feels instant; requires strong search/filter + URL-addressable items to compensate for missing landmarks." }
+    ],
+    "principles": ["visibility-of-system-status", "recognition-over-recall", "consistency-standards", "cognitive-load"],
+    "sources": [
+      { "title": "NN/g – Infinite Scrolling Tips", "url": "https://www.nngroup.com/articles/infinite-scrolling-tips/" },
+      { "title": "NN/g – Item List View All", "url": "https://www.nngroup.com/articles/item-list-view-all/" },
+      { "title": "IBM Carbon – Pagination", "url": "https://carbondesignsystem.com/components/pagination/usage" },
+      { "title": "Elastic EUI – Table pagination", "url": "https://eui.elastic.co/docs/patterns/tables/table-pagination/" }
+    ]
+  },
+  {
+    "id": "data-empty-states",
+    "category": "data",
+    "title": "Three kinds of empty: first use, no matches, all done",
+    "platform": "all",
+    "problem": "A Projects table can be empty because the workspace is new, because filters exclude everything, or because the user archived everything. What should each look like?",
+    "bad": {
+      "title": "One generic 'No data' for everything",
+      "description": "In all three cases the table body shows a grey sad-face illustration and \"No data found\". It even flashes for 600ms while the first fetch is in flight. A filtered-to-zero view shows the same message with no hint that 3 filters are active, and a viewer without create permission sees nothing actionable.",
+      "why": [
+        "'No records' during loading makes users think nothing exists (NN/g empty states).",
+        "Zero-results and first-use need different CTAs: Clear filter vs Create (Cloudscape).",
+        "A dead end with no next step leaves users stuck (P&P, Carbon)."
+      ]
+    },
+    "good": {
+      "title": "Context-specific empty states",
+      "description": "First use: \"Start by creating a project\" + one sentence on what projects hold + primary \"New project\" (label matches the toolbar button) + secondary \"Import from CSV\" / \"Try sample data\"; viewers see \"No projects shared with you yet · Ask an admin\". Zero results: \"No projects match 3 filters\" + \"Clear filters\" button with chips still visible above. All archived: \"All caught up\" with a light check icon and \"View archived (12)\". During load the skeleton rows show instead.",
+      "why": [
+        "Each state communicates why it's empty and the single most useful next step (Carbon, Primer).",
+        "Starter content / sample data beats anxious white space (P&P empty states).",
+        "Role-aware copy avoids offering actions users can't take."
+      ]
+    },
+    "approaches": [
+      { "name": "Action-focused first-use (Create + Import)", "when": "New workspace or new feature", "tradeoffs": "Drives activation; must respect permissions." },
+      { "name": "Zero-results with 'Clear filters' and widen-scope", "when": "Filters or search exclude everything", "tradeoffs": "Fast recovery; must keep applied chips visible so users understand why." },
+      { "name": "Starter content / sample data or celebration state", "when": "Complex objects that are hard to picture (dashboards) or inbox-zero queues", "tradeoffs": "Teaches by example; sample data must be clearly labeled and easy to delete." }
+    ],
+    "principles": ["visibility-of-system-status", "information-scent", "minimalist-design", "progressive-disclosure"],
+    "sources": [
+      { "title": "NN/g – Designing Empty States in Complex Applications", "url": "https://www.nngroup.com/articles/empty-state-interface-design/" },
+      { "title": "AWS Cloudscape – Empty states", "url": "https://cloudscape.design/patterns/general/empty-states/" },
+      { "title": "IBM Carbon – Empty states", "url": "https://carbondesignsystem.com/patterns/empty-states-pattern/" },
+      { "title": "Pencil & Paper – Empty states", "url": "https://www.pencilandpaper.io/articles/empty-states" },
+      { "title": "GitHub Primer – Empty states", "url": "https://primer.style/product/ui-patterns/empty-states/" }
+    ]
+  },
+  {
+    "id": "data-loading-states",
+    "category": "data",
+    "title": "Loading a list, re-sorting it, and toggling a field",
+    "platform": "all",
+    "problem": "A task list first loads in ~1.5s, re-sorts in ~300ms, and marking a task done takes ~400ms server round-trip. What feedback fits each?",
+    "bad": {
+      "title": "Full-page spinner for everything",
+      "description": "On first load a centered spinner on a blank page. Clicking a column header blanks the table and shows the same spinner for 300ms. Clicking a task's checkbox disables it and shows a small spinner until the server responds; if the request fails, nothing happens.",
+      "why": [
+        "Full-page spinners give no sense of structure or progress (P&P, NN/g).",
+        "Indicators under ~1s are distracting flashes (NN/g, Primer).",
+        "Waiting on the server for a 97%+ success action wastes time; silent failure breaks trust."
+      ]
+    },
+    "good": {
+      "title": "Skeleton → stale-while-refresh → optimistic",
+      "description": "First load: 8 skeleton rows matching final column widths (static or subtle pulse), header and toolbar real. Re-sort: rows stay visible, a 2px progress bar runs along the table top only if >1s, then rows swap without layout shift. Checkbox: ticks instantly with strike-through; on failure (rare) it reverts within 2s and a toast says \"Couldn't mark 'Ship v2' done · Retry\". Screen readers hear one \"Loading tasks\" and then \"42 tasks\".",
+      "why": [
+        "Skeletons for full-region first loads preview layout (NN/g skeletons, Carbon).",
+        "Keeping content during refetch avoids blanking and layout shift (Primer loading).",
+        "Optimistic update fits high-success binary actions if failure surfaces within ~2s (Smashing), within the 0.1s instant threshold (NN/g)."
+      ]
+    },
+    "approaches": [
+      { "name": "Skeleton screen", "when": "Initial load of a page/region, 1–10s", "tradeoffs": "Feels faster, previews layout; must match final layout or causes shift; not for actions or modals." },
+      { "name": "Inline spinner / top progress bar", "when": "Single module or refetch of existing data, 2–10s", "tradeoffs": "Lightweight; never full-page; add text if >2s." },
+      { "name": "Optimistic update (Linear-style local-first)", "when": "Binary, reversible, ≥97% success actions", "tradeoffs": "Zero perceived latency; needs reconciliation and clear rollback messaging; avoid for payments/permissions." }
+    ],
+    "principles": ["visibility-of-system-status", "doherty-threshold", "cognitive-load", "consistency-standards"],
+    "sources": [
+      { "title": "NN/g – Skeleton Screens 101", "url": "https://www.nngroup.com/articles/skeleton-screens/" },
+      { "title": "NN/g – Response Times: 3 Important Limits", "url": "https://www.nngroup.com/articles/response-times-3-important-limits/" },
+      { "title": "GitHub Primer – Loading", "url": "https://primer.style/product/ui-patterns/loading/" },
+      { "title": "Smashing – True Lies of Optimistic User Interfaces", "url": "https://www.smashingmagazine.com/2016/11/true-lies-of-optimistic-user-interfaces/" },
+      { "title": "Linear – Scaling the Linear Sync Engine", "url": "https://linear.app/blog/scaling-the-linear-sync-engine" }
+    ]
+  },
+  {
+    "id": "data-error-partial",
+    "category": "data",
+    "title": "One widget fails on a dashboard",
+    "platform": "desktop",
+    "problem": "A revenue dashboard has 4 KPI cards and 3 charts from different services. The 'Churn by plan' service times out. What does the user see?",
+    "bad": {
+      "title": "Whole page error or silent garbage",
+      "description": "Variant A: the entire dashboard is replaced with \"Something went wrong. Error 504\". Variant B: the Churn card shows \"NaN%\" and the chart renders empty axes labeled \"undefined\", which reads as zero churn.",
+      "why": [
+        "A secondary failure shouldn't take down primary content (Primer degraded experiences).",
+        "Rendering incomplete data ('undefined', 'NaN') or an empty chart implies a false value.",
+        "Generic error copy doesn't say what failed or what to do (P&P error feedback)."
+      ]
+    },
+    "good": {
+      "title": "Contained, explained, retryable",
+      "description": "The 3 healthy KPI cards and 2 charts render normally. The Churn card is replaced by a muted alert icon, \"Couldn't load churn data\", \"The billing service didn't respond. Other metrics are up to date.\" and a \"Retry\" button; last successful value shown faded as \"Last known 2.1% · 9:42 AM\". Header shows \"Updated 9:44 AM · 1 widget unavailable\".",
+      "why": [
+        "Only the failed region is replaced; page stays useful (Primer).",
+        "Message ties to the data and gives a way forward (P&P, Primer lifecycle).",
+        "Last-known value with timestamp keeps context without pretending it's current."
+      ]
+    },
+    "approaches": [
+      { "name": "Inline module error with retry", "when": "Independent widgets/sections fail", "tradeoffs": "Keeps the page useful; cap at ~5 outage messages per page or it looks broken." },
+      { "name": "Global banner + per-module markers", "when": "A shared dependency is degraded (status-page incident)", "tradeoffs": "Explains root cause once; banner fatigue if left up too long." },
+      { "name": "Stale-with-warning (keep last good data)", "when": "Monitoring data where a recent snapshot is still useful", "tradeoffs": "Avoids blank screens; must clearly mark staleness to avoid wrong decisions." }
+    ],
+    "principles": ["visibility-of-system-status", "minimalist-design", "consistency-standards"],
+    "sources": [
+      { "title": "GitHub Primer – Degraded experiences", "url": "https://primer.style/product/ui-patterns/degraded-experiences/" },
+      { "title": "GitHub Primer – Notification messaging", "url": "https://primer.style/product/ui-patterns/notification-messaging/" },
+      { "title": "Pencil & Paper – Error feedback", "url": "https://www.pencilandpaper.io/articles/ux-pattern-analysis-error-feedback" }
+    ]
+  },
+  {
+    "id": "data-dashboard-kpi",
+    "category": "data",
+    "title": "KPI cards and chart choice on an overview dashboard",
+    "platform": "desktop",
+    "problem": "A SaaS overview must show MRR, Active customers, Churn and Net new MRR by plan (Starter, Team, Business, Enterprise) for the last 12 months.",
+    "bad": {
+      "title": "Gauges, pies and naked numbers",
+      "description": "Four chrome 3D speedometer gauges show MRR $736,502.18, customers 4,812, churn 2.13847%. No comparison or period. Net new MRR by plan is a 3D pie with 4 rainbow slices and a legend; trend is a separate stacked area chart. Up/down deltas are red/green text only.",
+      "why": [
+        "Numbers without context answer nothing: 'Compared to what? Is this good or bad?' (Few pitfall #2).",
+        "Excess precision slows reading (Few pitfall #3).",
+        "Angles/area are read poorly; gauges and pies waste space; 3D distorts (NN/g dashboards).",
+        "Red/green-only deltas fail colour-blind users (Few rule #8)."
+      ]
+    },
+    "good": {
+      "title": "Contextual KPI tiles + bars and lines",
+      "description": "Top-left row of 4 tiles: label, big number \"$736.5K\", delta \"▲ 4.2% vs last month\" (arrow + sign, colour respects polarity: churn ▲ is red), and a 12-month sparkline with a dashed target line. Below: a sorted horizontal bar chart of Net new MRR by plan with values at bar ends, and a line chart of MRR over 12 months with a target reference line. A period picker \"Last 12 months ▾ · compare to: previous period\" sits top-right; clicking a tile opens the underlying table.",
+      "why": [
+        "Comparison, target and trend give the number meaning (Few, P&P dashboards).",
+        "Length and position are read accurately: bars for comparison, lines for time (NN/g).",
+        "Sparklines are 'data-intense, design-simple, word-sized graphics' (Tufte).",
+        "Most important metrics top-left with drill-down to detail (P&P)."
+      ]
+    },
+    "approaches": [
+      { "name": "KPI tiles with delta + sparkline", "when": "Operational at-a-glance monitoring", "tradeoffs": "Fast to read; can oversimplify; pick the comparison period deliberately." },
+      { "name": "Bullet charts vs target", "when": "Performance against goals/quotas", "tradeoffs": "Compact and precise; less familiar to casual users, add a legend once." },
+      { "name": "Small multiples of line charts", "when": "Comparing the same trend across segments (plans, regions)", "tradeoffs": "Avoids spaghetti lines; needs shared axes and enough width." }
+    ],
+    "principles": ["cognitive-load", "minimalist-design", "gestalt-proximity", "gestalt-similarity", "visibility-of-system-status"],
+    "sources": [
+      { "title": "Stephen Few – Common Pitfalls in Dashboard Design", "url": "https://www.perceptualedge.com/articles/Whitepapers/Common_Pitfalls.pdf" },
+      { "title": "NN/g – Dashboards: preattentive attributes", "url": "https://www.nngroup.com/articles/dashboards-preattentive/" },
+      { "title": "NN/g – Choosing Chart Types", "url": "https://www.nngroup.com/articles/choosing-chart-types/" },
+      { "title": "Pencil & Paper – Data Dashboards", "url": "https://www.pencilandpaper.io/articles/ux-pattern-analysis-data-dashboards" },
+      { "title": "Tufte – Sparkline theory and practice", "url": "https://www.edwardtufte.com/notebook/sparkline-theory-and-practice-edward-tufte/" }
+    ]
+  },
+  {
+    "id": "data-detail-view",
+    "category": "data",
+    "title": "Opening a record from a list",
+    "platform": "desktop",
+    "problem": "A triager works through 40 bug reports, reading each and setting priority + assignee. How should a row open?",
+    "bad": {
+      "title": "Centered modal with no navigation",
+      "description": "Clicking a row opens a large centered modal over a dark scrim containing the bug's fields. To view the next bug the user must close the modal and click the next row; the URL doesn't change, so the bug can't be linked, and Back leaves the app.",
+      "why": [
+        "Modals hide neighbouring rows users want to reference (NN/g data tables).",
+        "No prev/next makes triage 2–3 clicks per item; 'a mouse-only master-detail is slow by design' (saasui).",
+        "No URL breaks sharing and Back expectations."
+      ]
+    },
+    "good": {
+      "title": "Side peek with keyboard and URL",
+      "description": "Clicking a row (or Enter) opens a 480px right panel; the list stays visible and interactive with the current row highlighted. Panel header: \"BUG-318 ↑ ↓ ⤢ ✕\" — ↑/↓ (or j/k) move to the previous/next row, ⤢ opens the full page. Priority and Assignee are editable dropdowns at the top; changes save instantly. The URL becomes /bugs?peek=BUG-318; Esc closes and focus returns to the row.",
+      "why": [
+        "Non-modal side panel keeps list context for comparison (NN/g).",
+        "Keyboard prev/next supports high-volume triage (flexibility & efficiency).",
+        "URL per selection makes records linkable and Back predictable (saasui)."
+      ]
+    },
+    "approaches": [
+      { "name": "Side peek / split view (Notion side peek, Linear)", "when": "Triage and quick edits across many records", "tradeoffs": "Keeps context; cramped for deep records; hidden on small screens." },
+      { "name": "Center peek / modal (Notion center peek)", "when": "Focused review of a single item that doesn't need list reference (calendar/gallery)", "tradeoffs": "Full attention; blocks the list." },
+      { "name": "Full page with own URL and sub-tabs", "when": "Deep records (account with tabs, settings, history)", "tradeoffs": "All the space; loses list context, must preserve list position on Back." }
+    ],
+    "principles": ["flexibility-efficiency", "recognition-over-recall", "consistency-standards", "progressive-disclosure"],
+    "sources": [
+      { "title": "NN/g – Data Tables: Four Major User Tasks", "url": "https://www.nngroup.com/articles/data-tables/" },
+      { "title": "Notion Help – Views, filters, sorts & groups (Open pages in)", "url": "https://www.notion.com/help/views-filters-and-sorts" },
+      { "title": "saasui – List-detail / master-detail UX patterns", "url": "https://www.saasui.design/blog/saas-list-detail-master-detail-ux-patterns" },
+      { "title": "Airtable – Record detail layout", "url": "https://support.airtable.com/articles/5805061650-airtable-interface-layout-record-detail" }
+    ]
+  },
+  {
+    "id": "data-view-switch",
+    "category": "data",
+    "title": "List, board and calendar views of the same tasks",
+    "platform": "desktop",
+    "problem": "A team's 60 tasks (Title, Status, Assignee, Due date, Priority) can be viewed as list, board or calendar. How do views relate, and what happens to data that doesn't fit a view?",
+    "bad": {
+      "title": "Views that silently drop data and diverge",
+      "description": "Tabs List | Board | Calendar. Calendar shows only 41 tasks — the 19 without a due date simply vanish with no mention. The Board view has a different hidden filter (Assignee = me) set by a teammate, but its tab looks identical, so counts disagree between views with no explanation.",
+      "why": [
+        "Silently omitting records misleads users about workload (no visibility of status).",
+        "Hidden per-view filters break consistency; users can't explain the mismatch.",
+        "Multi-user: one person's view change silently alters what everyone sees."
+      ]
+    },
+    "good": {
+      "title": "Projections with visible differences",
+      "description": "View tabs show counts: \"List 60 · Board 60 · Calendar 41\". Calendar has a right tray \"19 without due date\" whose items can be dragged onto a day to set Due date. Board columns = Status; dragging a card to \"In review\" updates Status with a toast + Undo. Each view shows its own filter chips; editing a shared view shows \"Changes only visible to you · Save for everyone\".",
+      "why": [
+        "Per-view counts and an 'undated' tray make omissions visible.",
+        "Drag writes back to the underlying field (Asana) with undo.",
+        "Explicit 'save for everyone' separation (Notion) protects teammates' views."
+      ]
+    },
+    "approaches": [
+      { "name": "List/table view", "when": "Prioritizing, sorting, bulk editing; most info per screen", "tradeoffs": "Dense and efficient; poor at showing workflow flow or dates." },
+      { "name": "Board (kanban) grouped by a field", "when": "Workflow stages, WIP visibility, drag to change status", "tradeoffs": "Great overview of state; shows few fields per card; weak for dependencies and many items." },
+      { "name": "Calendar / timeline", "when": "Deadlines, scheduling, durations and dependencies", "tradeoffs": "Makes time visible; items lacking dates disappear unless surfaced." }
+    ],
+    "principles": ["consistency-standards", "visibility-of-system-status", "flexibility-efficiency", "recognition-over-recall"],
+    "sources": [
+      { "title": "Notion Help – Views, filters, sorts & groups", "url": "https://www.notion.com/help/views-filters-and-sorts" },
+      { "title": "Asana – Lists, Boards, Calendar and Timeline", "url": "https://asana.com/inside-asana/manage-workflow-project-views" },
+      { "title": "Pipefy – Views", "url": "https://help.pipefy.com/en/articles/3143190" },
+      { "title": "Linear Docs – Custom views", "url": "https://linear.app/docs/custom-views" }
+    ]
+  },
+  {
+    "id": "data-timestamps",
+    "category": "data",
+    "title": "Showing when things happened (and in which timezone)",
+    "platform": "all",
+    "problem": "A distributed team (Denver, London, Bangalore) uses an activity feed, an audit log and due dates on issues. How should times be shown?",
+    "bad": {
+      "title": "One format everywhere, no timezone",
+      "description": "Everything shows \"3 hours ago\" including the audit log, with no tooltip; the incident timeline shows \"10:42\" with no date or timezone. A due date stored as midnight UTC shows as \"Thu, Mar 5\" in London but \"Wed, Mar 4\" in Denver. \"2 minutes ago\" never refreshes and is still showing an hour later.",
+      "why": [
+        "Audit/legal/incident data needs absolute time with timezone (GitLab).",
+        "Relative stamps without absolute access can't be referenced or compared (UX Movement).",
+        "Due dates are calendar dates and must be the same day in every timezone (GitLab).",
+        "Stale relative text is simply wrong."
+      ]
+    },
+    "good": {
+      "title": "Context-appropriate formats with absolute on hover",
+      "description": "Activity feed: \"3h ago\" in a <time datetime=\"2026-12-05T16:42:00Z\"> element; hover shows \"December 5, 2026, 9:42 AM MST (UTC−7:00)\"; text updates every minute. Audit log column: \"2026-12-05 16:42:07 UTC\" absolute, sortable. Incident timeline: \"9:42 AM MST\" with a toggle \"Show in: My time / UTC\". Due date: \"Fri, Dec 11\" (date-only, identical for all users), turning red with \"Overdue\" after the day ends locally.",
+      "why": [
+        "Relative for recency + absolute on hover is the common standard (GitLab, Cloudscape).",
+        "Always include UTC offset in absolute timestamps (Cloudscape).",
+        "Absolute for audit/security/incident data; date-only for due dates (GitLab)."
+      ]
+    },
+    "approaches": [
+      { "name": "Relative with absolute tooltip", "when": "Feeds, comments, 'updated' columns, notifications", "tradeoffs": "Easy to read; tooltip isn't discoverable on touch, so make detail views show absolute." },
+      { "name": "Absolute with timezone / ISO 8601", "when": "Audit logs, billing, incidents, legal, anything referenced later", "tradeoffs": "Precise and comparable; heavier to read; requires a TZ policy (viewer local vs UTC)." },
+      { "name": "Hybrid ladder (just now → 3h ago → Yesterday 4:10 PM → Dec 5)", "when": "Mixed recent + archival lists like inboxes", "tradeoffs": "Natural reading; mixed formats in one column can complicate scanning and sorting." }
+    ],
+    "principles": ["consistency-standards", "recognition-over-recall", "cognitive-load", "visibility-of-system-status"],
+    "sources": [
+      { "title": "GitLab Pajamas – Date and time", "url": "https://design.gitlab.com/content/date-and-time" },
+      { "title": "AWS Cloudscape – Timestamps", "url": "https://cloudscape.design/patterns/general/timestamps/" },
+      { "title": "UX Movement – Absolute vs relative timestamps", "url": "https://uxmovement.com/content/absolute-vs-relative-timestamps-when-to-use-which/" },
+      { "title": "Close – Ultimate guide to timestamps", "url": "https://making.close.com/posts/ultimate-guide-to-timestamps/" }
+    ]
+  }
+]

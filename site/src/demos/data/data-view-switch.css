@@ -1,0 +1,88 @@
+.dvs-root { display: flex; flex-direction: column; height: 100%; position: relative; }
+.dvs-head { display: flex; align-items: center; gap: 8px; height: 46px; flex: none; padding: 0 10px 0 14px; border-bottom: 1px solid var(--dk-line); }
+.dvs-head h3 { font-size: 14px; white-space: nowrap; }
+.dvs-body { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.dvs-scroll { flex: 1; min-height: 0; overflow: auto; }
+.dvs-id { font-size: 11px; }
+
+.dvs-tabs { display: inline-flex; gap: 2px; padding: 2px; background: var(--dk-bg-3); border-radius: 8px; }
+.dvs-tab {
+  display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px; border-radius: 6px;
+  color: var(--dk-ink-2); font-weight: 500; font-size: 12.5px; transition: background-color 150ms ease, color 150ms ease;
+}
+.dvs-tab:hover { color: var(--dk-ink); }
+.dvs-tab[aria-selected="true"] { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line), 0 1px 2px rgb(16 24 40 / 0.06); }
+.dvs-tab__count { font-size: 11px; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; font-weight: 500; }
+.dvs-tab[aria-selected="true"] .dvs-tab__count { color: var(--dk-ink-2); }
+
+.dvs-filters { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 38px; padding: 6px 12px; border-bottom: 1px solid var(--dk-line); flex: none; }
+.dvs-fchip {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px; border-radius: 6px;
+  border: 1px solid var(--dk-line); background: #fff; font-size: 12px; font-weight: 500; white-space: nowrap;
+}
+.dvs-fchip--muted { border-style: dashed; color: var(--dk-ink-3); font-weight: 400; }
+.dvs-fchip--btn { transition: background-color 150ms ease, transform 140ms var(--dk-ease); }
+.dvs-fchip--btn:hover { background: var(--dk-bg-2); }
+.dvs-fchip--btn:active { transform: scale(0.97); }
+.dvs-fchip--btn.is-on { background: var(--dk-accent-2); border-color: rgb(70 85 230 / 0.3); }
+.dvs-dirty { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; animation: dk-fade 200ms ease both; white-space: nowrap; }
+.dvs-link { color: var(--dk-accent) !important; font-weight: 600; border-radius: 4px; }
+.dvs-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.dvs-link--muted { color: var(--dk-ink-2) !important; font-weight: 500; }
+
+.dvs-table { table-layout: fixed; }
+.dvs-table td { overflow: hidden; text-overflow: ellipsis; }
+
+/* board */
+.dvs-board { flex: 1; min-height: 0; display: flex; gap: 8px; padding: 10px; overflow-x: auto; background: var(--dk-bg-2); }
+.dvs-col { width: 168px; flex: none; display: flex; flex-direction: column; border-radius: 10px; background: var(--dk-bg-3); transition: box-shadow 150ms ease, background-color 150ms ease; }
+.dvs-col.is-over { background: var(--dk-accent-2); box-shadow: inset 0 0 0 1.5px var(--dk-accent); }
+.dvs-col__head { display: flex; align-items: center; gap: 6px; padding: 8px 10px; font-weight: 600; font-size: 12px; }
+.dvs-col__body { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 6px; display: flex; flex-direction: column; gap: 6px; }
+.dvs-card {
+  background: #fff; border-radius: 8px; padding: 8px; display: flex; flex-direction: column; gap: 6px;
+  box-shadow: 0 0 0 1px var(--dk-line), 0 1px 2px rgb(16 24 40 / 0.04); font-size: 12px;
+}
+.dvs-card[draggable="true"] { cursor: grab; transition: box-shadow 150ms ease, opacity 150ms ease; }
+.dvs-card[draggable="true"]:hover { box-shadow: 0 0 0 1px var(--dk-line-2), 0 2px 6px rgb(16 24 40 / 0.08); }
+.dvs-card.is-dragging { opacity: 0.4; }
+.dvs-card__title { font-weight: 500; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* calendar */
+.dvs-cal-wrap { flex: 1; min-height: 0; display: flex; }
+.dvs-cal { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dvs-cal__dow { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid var(--dk-line); }
+.dvs-cal__dow span { font-size: 10.5px; color: var(--dk-ink-3); padding: 4px 6px; font-weight: 500; }
+.dvs-cal__grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); }
+.dvs-day {
+  border-right: 1px solid var(--dk-line); border-bottom: 1px solid var(--dk-line); padding: 3px; min-width: 0; overflow: hidden;
+  display: flex; flex-direction: column; gap: 2px; transition: background-color 120ms ease;
+}
+.dvs-day:nth-child(7n) { border-right: 0; }
+.dvs-day.is-out { background: var(--dk-bg-2); }
+.dvs-day.is-over { background: var(--dk-accent-2); box-shadow: inset 0 0 0 1.5px var(--dk-accent); }
+.dvs-day__n { font-size: 10.5px; color: var(--dk-ink-2); font-variant-numeric: tabular-nums; padding: 0 2px; }
+.dvs-day.is-today .dvs-day__n { color: #fff; background: var(--dk-danger); border-radius: 8px; align-self: flex-start; padding: 0 5px; font-weight: 600; }
+.dvs-chip {
+  font-size: 10.5px; line-height: 16px; padding: 0 4px; border-radius: 4px; background: var(--dk-accent-2); color: #2c36a8;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: none;
+}
+.dvs-chip[draggable="true"] { cursor: grab; }
+.dvs-more { font-size: 10px; color: var(--dk-ink-3); padding: 0 4px; }
+
+.dvs-tray {
+  width: 150px; flex: none; border-left: 1px solid var(--dk-line); background: var(--dk-bg-2); display: flex; flex-direction: column; min-height: 0;
+}
+.dvs-tray.is-over { background: var(--dk-bg-3); }
+.dvs-tray__head { display: flex; align-items: center; gap: 6px; padding: 8px 10px 2px; font-size: 12px; color: var(--dk-ink); }
+.dvs-tray__hint { font-size: 11px; color: var(--dk-ink-3); padding: 0 10px 6px; }
+.dvs-tray__list { flex: 1; min-height: 0; overflow-y: auto; padding: 0 6px 8px; display: flex; flex-direction: column; gap: 4px; }
+.dvs-tray__item {
+  display: flex; align-items: center; gap: 4px; padding: 5px 6px; border-radius: 6px; background: #fff; font-size: 11.5px;
+  box-shadow: 0 0 0 1px var(--dk-line); cursor: grab; flex: none;
+}
+.dvs-tray__item:hover { box-shadow: 0 0 0 1px var(--dk-line-2), 0 1px 3px rgb(16 24 40 / 0.08); }
+.dvs-grip { color: var(--dk-ink-3); flex: none; }
+
+/* site h1–h4 display font outranks the kit reset (:where) */
+.dk .dvs-root :is(h1, h2, h3, h4) { font-family: inherit; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }

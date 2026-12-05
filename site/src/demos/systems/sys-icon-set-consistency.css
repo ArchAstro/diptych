@@ -1,0 +1,74 @@
+.sysic-root { height: 100%; display: flex; flex-direction: column; background: var(--dk-bg); }
+.sysic-app { flex: 1; min-height: 0; display: flex; border-bottom: 1px solid var(--dk-line); margin-bottom: 8px; }
+.sysic-side { width: 150px; flex: none; background: var(--dk-bg-2); border-right: 1px solid var(--dk-line); padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; }
+.sysic-nav { display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 8px; border-radius: 6px; color: var(--dk-ink-2); text-decoration: none; font-size: 12.5px; }
+.sysic-nav.is-on { background: #fff; color: var(--dk-ink); font-weight: 500; box-shadow: 0 0 0 1px var(--dk-line), 0 1px 2px rgb(16 24 40 / 0.05); }
+.sysic-good .sysic-nav:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.sysic-good .sysic-nav.is-on:hover { background: #fff; }
+.sysic-ib { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 20px; }
+.sysic-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sysic-tool { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 10px 0 14px; border-bottom: 1px solid var(--dk-line); }
+.sysic-key { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11.5px; color: var(--dk-ink-3); margin-right: auto; }
+.sysic-tools { display: flex; align-items: center; gap: 2px; }
+.sysic-doc { padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+.sysic-doc h3 { font-size: 15px; }
+.sysic-p { color: var(--dk-ink-2); }
+.sysic-comment { position: relative; display: flex; gap: 10px; padding: 10px; margin-top: 6px; border: 1px solid var(--dk-line); border-radius: 10px; }
+.sysic-av { width: 24px; height: 24px; border-radius: 50%; flex: none; display: grid; place-items: center; font-size: 10px; font-weight: 600; background: oklch(0.86 0.07 200); color: oklch(0.35 0.1 200); }
+.sysic-cbody { flex: 1; min-width: 0; }
+.sysic-cbody p { color: var(--dk-ink-2); margin-top: 2px; }
+.sysic-faint { color: var(--dk-ink-3); font-size: 11.5px; }
+.sysic-rowact { display: flex; gap: 2px; align-self: flex-start; }
+
+/* Bad */
+.sysic-bbtn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 4px; color: #3d424b; cursor: pointer; }
+.sysic-bbtn:hover { background: #eef0f3; }
+.sysic-bbtn--sm { width: 24px; height: 24px; }
+.sysic-src { position: absolute; top: calc(100% + 1px); left: 50%; transform: translateX(-50%); z-index: 3; font: 600 8.5px/12px "Geist Mono Variable", ui-monospace, monospace; padding: 0 3px; border-radius: 3px; white-space: nowrap; color: #fff; pointer-events: none; }
+.sysic-src[data-fam="material"] { background: #c2410c; }
+.sysic-src[data-fam="feather"] { background: #7c3aed; }
+.sysic-src[data-fam="fa"] { background: #0e7490; }
+.sysic-side .sysic-ib { position: static; }
+.sysic-side .sysic-nav { position: relative; }
+.sysic-side .sysic-src { left: auto; right: 6px; top: 50%; transform: translateY(-50%); }
+.sysic-src--static { position: static; transform: none; display: inline-block; font-style: normal; margin-right: 4px; }
+.sysic-key2 { display: inline-flex; align-items: center; margin-right: 8px; }
+
+/* Good */
+.dk .sysic-gbtn { position: relative; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 7px; color: var(--dk-ink-2); transition: background-color 150ms ease, color 150ms ease, transform 140ms var(--dk-ease); }
+.dk .sysic-gbtn--sm { width: 26px; height: 26px; border-radius: 6px; }
+.dk .sysic-gbtn:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.dk .sysic-gbtn:active { transform: scale(0.94); }
+.sysic-tip {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  z-index: 10;
+  transform: translate(-50%, -2px);
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #1b1d22;
+  color: #fff;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  box-shadow: var(--dk-shadow);
+  transition: opacity 120ms ease, transform 160ms var(--dk-ease);
+}
+.sysic-tip code { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 9.5px; color: #a8b1ff; font-weight: 400; }
+.sysic-gbtn:hover .sysic-tip,
+.sysic-gbtn:focus-visible .sysic-tip { opacity: 1; transform: translate(-50%, 0); transition-delay: 250ms; }
+.sysic-tools .sysic-gbtn:nth-last-child(-n + 3) .sysic-tip,
+.sysic-rowact .sysic-gbtn .sysic-tip { left: auto; right: 0; align-items: flex-end; transform: translate(0, -2px); }
+.sysic-tools .sysic-gbtn:nth-last-child(-n + 3):is(:hover, :focus-visible) .sysic-tip,
+.sysic-rowact .sysic-gbtn:is(:hover, :focus-visible) .sysic-tip { transform: translate(0, 0); }
+.sysic-g { flex: none; overflow: visible; }
+.sysic-grid rect, .sysic-grid circle { fill: none; stroke: #e5484d; stroke-width: 0.5; opacity: 0.55; }
+.sysic-grid rect:first-child { fill: rgb(229 72 77 / 0.06); }
+.sysic-legend { display: inline-flex; align-items: center; gap: 5px; color: var(--dk-ink-2); font-size: 11.5px; }

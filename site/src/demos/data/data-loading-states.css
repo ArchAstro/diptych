@@ -1,0 +1,80 @@
+.dls-root { display: flex; flex-direction: column; height: 100%; }
+.dls-app { flex: 1; min-height: 0; position: relative; }
+
+.dls-ctl {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 10px; background: #fafbfc; border-bottom: 1px dashed var(--dk-line-2);
+  font-size: 11.5px; color: var(--dk-ink-3);
+}
+.dls-ctl__label { font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px; margin-left: 4px; }
+.dls-ctl__btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px; border-radius: 6px;
+  background: #fff !important; box-shadow: 0 0 0 1px var(--dk-line-2); color: var(--dk-ink) !important; font-weight: 500;
+  transition: transform 140ms var(--dk-ease);
+}
+.dls-ctl__btn:active { transform: scale(0.97); }
+.dls-ctl__check { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--dk-ink-2); }
+.dls-seg { display: inline-flex; padding: 2px; background: var(--dk-bg-3); border-radius: 7px; gap: 1px; }
+.dls-seg button { height: 22px; padding: 0 8px; border-radius: 5px; color: var(--dk-ink-2); font-size: 11.5px; font-weight: 500; }
+.dls-seg button[aria-pressed="true"] { background: #fff; color: var(--dk-ink); box-shadow: 0 0 0 1px var(--dk-line), 0 1px 2px rgb(16 24 40 / 0.08); }
+
+/* bad */
+.dls-fullspin { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; }
+.dls-fullspin--table { position: static; height: 120px; }
+.dls-spin {
+  display: inline-block; border-radius: 50%; border: 2.5px solid var(--dk-line);
+  border-top-color: var(--dk-ink-2); animation: dls-rot 700ms linear infinite; vertical-align: middle;
+}
+@keyframes dls-rot { to { transform: rotate(360deg); } }
+.dls-bad-check { width: 14px; height: 14px; margin: 0; }
+
+/* shared table */
+.dls-table { table-layout: fixed; }
+.dls-table td { overflow: hidden; text-overflow: ellipsis; }
+.dls-th {
+  display: inline-flex; align-items: center; gap: 4px; height: 24px; font-weight: 500; color: inherit;
+  border-radius: 4px; padding: 0 2px; margin: 0 -2px;
+}
+.dls-th:hover:not([disabled]) { color: var(--dk-ink); }
+.dls-th[disabled] { cursor: default; }
+.dls-th__arrow { opacity: 0; transform: translateY(2px); transition: opacity 150ms ease, transform 200ms var(--dk-ease); display: inline-flex; }
+.dls-th__arrow[data-on="true"] { opacity: 1; transform: none; color: var(--dk-accent); }
+
+/* good */
+.dls-tablewrap { position: relative; }
+.dls-bar {
+  position: absolute; left: 0; right: 0; top: 0; height: 2px; z-index: 3; overflow: hidden; opacity: 0;
+  transition: opacity 150ms ease;
+}
+.dls-bar.is-on { opacity: 1; }
+.dls-bar::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 40%; background: var(--dk-accent); border-radius: 2px;
+  animation: dls-indet 1.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes dls-indet { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+.dls-stale { opacity: 0.6; transition: opacity 200ms ease; }
+
+.dls-skel {
+  display: block; height: 10px; border-radius: 4px; background: var(--dk-bg-3);
+  animation: dls-pulse 1.4s ease-in-out infinite;
+}
+.dls-skel-row:hover td { background: transparent !important; }
+@keyframes dls-pulse { 50% { opacity: 0.55; } }
+
+.dls-check {
+  width: 16px; height: 16px; border-radius: 5px; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 1.5px var(--dk-line-2); color: transparent;
+  transition: background-color 120ms ease, box-shadow 120ms ease, transform 140ms var(--dk-ease);
+}
+.dls-check:hover { box-shadow: inset 0 0 0 1.5px var(--dk-ink-3); }
+.dls-check:active { transform: scale(0.88); }
+.dls-check[aria-checked="true"] { background: var(--dk-success); box-shadow: none; color: #fff; }
+.dls-check svg { transform: scale(0.6); opacity: 0; transition: transform 160ms var(--dk-ease), opacity 120ms ease; }
+.dls-check[aria-checked="true"] svg { transform: none; opacity: 1; }
+
+.is-done .dls-title { text-decoration: line-through; text-decoration-color: var(--dk-ink-3); color: var(--dk-ink-3); }
+
+.dls-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* site h1–h4 display font outranks the kit reset (:where) */
+.dk .dls-root :is(h1, h2, h3, h4) { font-family: inherit; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }

@@ -1,0 +1,44 @@
+.cif-root { height: 100%; display: flex; flex-direction: column; position: relative; background: #fff; }
+.cif-head { display: flex; align-items: center; gap: 8px; height: 50px; flex: none; padding: 0 14px; border-bottom: 1px solid var(--dk-line); font-size: 14px; }
+.cif-list { flex: 1; overflow: auto; padding: 6px 8px; }
+.cif-member { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 8px; border-radius: 7px; }
+.cif-member:hover { background: var(--dk-bg-2); }
+.cif-task { flex: none; margin: 0 12px 12px; padding: 10px 12px; border-radius: 10px; background: #fffbea; border: 1px dashed #e3c76a; font-size: 12px; }
+.cif-task ul { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.cif-task li { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 11px; color: var(--dk-ink-2); }
+.cif-task li.is-done { color: var(--dk-success); text-decoration: line-through; }
+.cif-fill { font-size: 11.5px; font-weight: 600; color: #8a6200; padding: 2px 6px; border-radius: 5px; }
+.cif-fill:hover { background: rgb(227 199 106 / 0.3); }
+
+/* bad */
+.cif-bad-btn { height: 28px; padding: 0 12px; border-radius: 4px; background: #2f6fde !important; color: #fff !important; font-size: 12px; font-weight: 600; }
+.cif-bad-link { height: 28px; padding: 0 8px; font-size: 12px; color: #2f6fde !important; }
+.cif-bad-backdrop { position: absolute; inset: 0; z-index: 40; background: rgb(0 0 0 / 0.4); display: grid; place-items: center; }
+.cif-bad-modal { width: 300px; background: #fff; border-radius: 4px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.cif-bad-title { font-weight: 600; font-size: 14px; }
+.cif-bad-input { height: 30px; border: 1px solid #bbb; border-radius: 3px; padding: 0 8px; }
+.cif-bad-err { color: #c00; font-size: 11px; }
+
+/* good */
+.cif-tabs { display: flex; gap: 4px; padding: 6px 12px 0; border-bottom: 1px solid var(--dk-line); flex: none; }
+.cif-tabs button { height: 32px; padding: 0 8px; display: inline-flex; align-items: center; gap: 6px; color: var(--dk-ink-2); border-bottom: 2px solid transparent !important; margin-bottom: -1px; border-radius: 0; }
+.cif-tabs button:hover { color: var(--dk-ink); }
+.cif-tabs button[aria-selected="true"] { color: var(--dk-ink); font-weight: 500; border-bottom-color: var(--dk-accent) !important; }
+.cif-empty { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 28px 0; color: var(--dk-ink-2); }
+.cif-empty svg { color: var(--dk-ink-3); margin-bottom: 4px; }
+.cif-pending { display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 7px; animation: dk-pop 220ms var(--dk-ease) both; }
+.cif-pending:hover { background: var(--dk-bg-2); }
+.cif-pending__icon { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--dk-bg-3); color: var(--dk-ink-2); flex: none; }
+.cif-act { height: 26px; padding: 0 8px; font-size: 12px; color: var(--dk-ink-2); }
+.cif-act--danger:hover { color: var(--dk-danger); }
+.cif-dialog { width: min(440px, 100%); }
+.cif-chipfield { min-height: 38px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 4px 6px; border: 1px solid var(--dk-line-2); border-radius: 8px; cursor: text; max-height: 112px; overflow: auto; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.cif-chipfield:focus-within { border-color: var(--dk-accent); box-shadow: 0 0 0 3px rgb(70 85 230 / 0.18); }
+.cif-chipfield input { flex: 1; min-width: 120px; border: 0; outline: none; height: 26px; padding: 0 4px; background: transparent; }
+.cif-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 3px 0 8px; border-radius: 999px; background: var(--dk-bg-3); font-size: 12px; animation: dk-pop 160ms var(--dk-ease) both; }
+.cif-chip.is-invalid { background: var(--dk-danger-2); color: var(--dk-danger); box-shadow: inset 0 0 0 1px rgb(217 58 43 / 0.45); }
+.cif-chip__edit { text-decoration: underline dotted; text-underline-offset: 2px; }
+.cif-chip__x { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; color: var(--dk-ink-3); }
+.cif-chip__x:hover { background: rgb(0 0 0 / 0.08); color: var(--dk-ink); }
+.cif-dot { width: 7px; height: 7px; border-radius: 50%; background: #e0a323; flex: none; }
+.cif-warn { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 8px; background: var(--dk-warn-2); color: #7a5413; font-size: 12px; animation: dk-pop 200ms var(--dk-ease) both; }

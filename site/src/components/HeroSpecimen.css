@@ -1,0 +1,164 @@
+.specimen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* tag · card · why — shared rows so both halves line up exactly */
+  grid-template-rows: auto auto 1fr;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow-2);
+  overflow: hidden;
+}
+.specimen__half {
+  padding: var(--space-5);
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
+  row-gap: var(--space-4);
+  align-content: start;
+}
+.specimen__half > .tag { justify-self: start; }
+.specimen__half--bad {
+  background: color-mix(in oklch, var(--bad-soft) 55%, var(--surface));
+  border-right: 1px solid var(--line);
+}
+.specimen__half--good {
+  background: color-mix(in oklch, var(--good-soft) 55%, var(--surface));
+}
+.specimen__card {
+  background: #fff;
+  color: #16181d;
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 0 0 1px rgb(16 24 40 / 0.06);
+  font-size: 13px;
+}
+.specimen__field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.specimen__field span {
+  color: #6b7280;
+  font-size: 12px;
+}
+.specimen__field b {
+  font-weight: 500;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  border: 1px solid #d3d6dc;
+  border-radius: 7px;
+}
+.specimen__meta {
+  font-size: 12px;
+  color: #59606d;
+  font-variant-numeric: tabular-nums;
+}
+/* all variants occupy the same cell; only the live one is visible */
+.stable-text {
+  display: grid;
+}
+.stable-text > span {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.stable-text > span[data-on] {
+  visibility: visible;
+}
+.specimen__why {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12.5px;
+  color: var(--ink-2);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.specimen__half--bad .specimen__why li::before { content: "✕ "; color: var(--bad); font-weight: 700; }
+.specimen__half--good .specimen__why li::before { content: "✓ "; color: var(--good); font-weight: 700; }
+
+.sp-bad-btn {
+  align-self: flex-start;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid #c9ccd2;
+  background: #eceef1;
+  color: #8a909b;
+  font-size: 12px;
+  border-radius: 3px;
+  cursor: default;
+}
+.sp-good-btn {
+  position: relative;
+  align-self: flex-start;
+  height: 38px;
+  min-width: 140px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: #4655e6;
+  color: #fff;
+  font-weight: 550;
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  transition: transform 140ms var(--ease-out), background-color 200ms ease;
+}
+@media (pointer: coarse) {
+  .sp-good-btn {
+    height: 44px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .sp-good-btn:hover { background: #3a48d6; }
+}
+.sp-good-btn:active { transform: scale(0.96); }
+.sp-good-btn[data-state="saved"] { background: #157347; }
+.sp-good-btn__label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  filter: blur(2px);
+  transition: opacity 200ms ease, transform 260ms var(--ease-out), filter 200ms ease, visibility 0s linear 200ms;
+}
+.sp-good-btn[data-state="idle"] .sp-good-btn__label--idle,
+.sp-good-btn[data-state="saving"] .sp-good-btn__label--saving,
+.sp-good-btn[data-state="saved"] .sp-good-btn__label--saved {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: none;
+  transition: opacity 200ms ease, transform 260ms var(--ease-out), filter 200ms ease, visibility 0s;
+}
+.sp-spinner {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid rgb(255 255 255 / 0.35);
+  border-top-color: #fff;
+  animation: sp-spin 700ms linear infinite;
+}
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sp-good-btn:active { transform: none; }
+  .sp-good-btn__label { transform: none; filter: none; }
+  .sp-spinner { animation: none; border-color: #fff; }
+}
+
+@media (max-width: 560px) {
+  .specimen { grid-template-columns: 1fr; grid-template-rows: none; }
+  .specimen__half { grid-row: auto; grid-template-rows: auto auto 1fr; }
+  .specimen__half--bad { border-right: 0; border-bottom: 1px solid var(--line); }
+}

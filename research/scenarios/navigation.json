@@ -1,0 +1,972 @@
+[
+  {
+    "id": "nav-primary-mobile",
+    "category": "navigation",
+    "title": "Primary navigation on a phone",
+    "platform": "ios",
+    "problem": "How do you expose 4–5 top-level destinations (Inbox, My Issues, Projects, Search, Profile) of a team app on a phone?",
+    "bad": {
+      "title": "Everything behind a hamburger",
+      "description": "A 56px top bar holds the logo and a small, low-contrast ☰ icon in the top-left corner; tapping it slides a full-height drawer in from the left listing Inbox, My Issues, Projects, Search, Settings. Nothing indicates which section you are in, and the drawer must be reopened (2 taps minimum) for every section switch. The top-left icon is the hardest spot to reach one-handed.",
+      "why": [
+        "Hidden nav is used less and found later: NN/g measured 57% nav use for hidden vs 86% for combo navigation on mobile, and tasks took 15% longer.",
+        "Out of sight, out of mind: no visible labels means no information scent and no 'you are here' indicator.",
+        "Top-left corner is outside the thumb zone (49% of users hold the phone one-handed — Hoober).",
+        "Every switch costs ≥2 taps; LukeW documents engagement falling when apps moved sections into drawers (Zeebox, Polar) and rising when they moved back to tab bars (Facebook, Redbooth)."
+      ]
+    },
+    "good": {
+      "title": "Labeled bottom tab bar",
+      "description": "A persistent 49pt bottom tab bar with 5 labeled icons (Inbox · My Issues · Projects · Search · Profile), the active tab filled and tinted with its label bold; an unread badge (red, '3') sits on Inbox. Each tab keeps its own navigation stack, so returning to Projects restores where you were. The bar stays visible on every screen except full-screen modals, and respects the home-indicator safe area.",
+      "why": [
+        "All destinations visible at once: recognition over recall and strong information scent.",
+        "Current location is always shown (active tab state).",
+        "Targets sit in the thumb zone and are large (≥44pt).",
+        "Matches iOS/Android convention (Jakob's law): Apple HIG says tab bars must stay visible and be labeled; Material says 3–5 destinations."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Bottom tab bar / navigation bar",
+        "when": "3–5 peer destinations used frequently (most apps)",
+        "tradeoffs": "Hard cap at 5; costs ~50–80px of vertical space; extras need a different home (Profile tab, Settings inside)."
+      },
+      {
+        "name": "Combo: visible top items + labeled 'Menu'",
+        "when": "6–12 destinations where 3–4 dominate usage (mobile web, content-heavy apps)",
+        "tradeoffs": "Best of both per NN/g (combo outperformed hidden), but the 'Menu' remainder still has low discoverability; requires usage data to choose what's visible."
+      },
+      {
+        "name": "Navigation hub (home screen of tiles)",
+        "when": "Task-based apps where a session stays in one branch (check-in, admin consoles)",
+        "tradeoffs": "Very clear first screen, but every switch goes back through home; wastes prime space on chrome; poor for frequent cross-section hopping."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "recognition-over-recall",
+      "jakobs-law",
+      "information-scent",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Hamburger Menus and Hidden Navigation Hurt UX Metrics",
+        "url": "https://www.nngroup.com/articles/hamburger-menus/"
+      },
+      {
+        "title": "NN/g – Mobile Navigation Patterns",
+        "url": "https://www.nngroup.com/articles/mobile-navigation-patterns/"
+      },
+      {
+        "title": "LukeW – Obvious Always Wins",
+        "url": "https://www.lukew.com/ff/entry.asp?1945"
+      },
+      {
+        "title": "Apple HIG – Tab bars",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+      },
+      {
+        "title": "UXmatters – How Do Users Really Hold Mobile Devices (Hoober)",
+        "url": "https://www.uxmatters.com/mt/archives/2013/02/how-do-users-really-hold-mobile-devices.php"
+      }
+    ]
+  },
+  {
+    "id": "nav-sidebar-desktop",
+    "category": "navigation",
+    "title": "Global navigation in a desktop web app",
+    "platform": "desktop",
+    "problem": "How do you lay out the global navigation of a complex app with 8–15 destinations (Inbox, My work, Projects, Teams, Docs, Reports, Settings…) that keeps growing?",
+    "bad": {
+      "title": "Hamburger on desktop + icon-only mystery rail",
+      "description": "A 1440px-wide screen shows only a ☰ icon in the top-left; opening it overlays a drawer that covers the content. When closed, a 48px rail of unlabeled icons (bolt, layers, grid, pulse) remains, with no tooltip and no highlight on the current section. The sidebar collapsed state resets on every page load.",
+      "why": [
+        "NN/g: on desktop hidden nav was used in only 27% of cases vs 48% visible, and tasks took ≥39% longer.",
+        "Icon-only labels have no information scent for occasional users; branded icons (pulse, bolt) are guesses.",
+        "No current-location indicator — 'probably the most common menu mistake' (NN/g).",
+        "Forgetting collapse state breaks user control and consistency."
+      ]
+    },
+    "good": {
+      "title": "Labeled left sidebar that collapses to a rail",
+      "description": "A 240px left sidebar: workspace switcher at the top, then Inbox (with count), My issues, then a 'Favorites' group and a 'Teams' group with disclosure chevrons, and Settings/Help near (not pinned at) the bottom. The active item has a filled background + bold text. A visible '«' button (and the '[' shortcut) collapses it to a 56px icon rail with tooltips and the active indicator preserved; the choice persists per user. Top bar holds only global search/⌘K and Create.",
+      "why": [
+        "Users look at the left half of the screen ~80% of the time; vertical lists scan faster and scale to many items (NN/g vertical nav).",
+        "Matches the dominant app convention (Slack, Linear, Notion, Atlassian 2025) — Jakob's law.",
+        "Grouping with headers (gestalt proximity) chunks 15 items into scannable sets.",
+        "Collapse gives power users space without hiding nav by default (Apple: 'Avoid hiding the sidebar by default')."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Left sidebar (collapsible to rail)",
+        "when": "Apps with many or growing destinations, user-created items (projects, channels), daily use",
+        "tradeoffs": "Costs 200–280px width (content-to-chrome ~5:1 vs ~12:1 for top bar); must design the collapsed state and keyboard toggle."
+      },
+      {
+        "name": "Horizontal top bar",
+        "when": "≤7 stable top-level sections; content needs full width (dashboards, marketing-ish apps)",
+        "tradeoffs": "Doesn't scale — forces truncation or a 'More' dropdown; poor for user-generated lists."
+      },
+      {
+        "name": "Top bar + contextual left sidebar (two-tier)",
+        "when": "Suite of products or deep hierarchy (GitHub repo tabs, Atlassian product switcher + project sidebar)",
+        "tradeoffs": "Clear global vs local split, but two nav systems to learn; must keep them visually distinct."
+      }
+    ],
+    "principles": [
+      "jakobs-law",
+      "information-scent",
+      "visibility-of-system-status",
+      "gestalt-proximity",
+      "flexibility-efficiency"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Vertical Navigation",
+        "url": "https://www.nngroup.com/articles/vertical-nav/"
+      },
+      {
+        "title": "NN/g – Hamburger Menus and Hidden Navigation Hurt UX Metrics",
+        "url": "https://www.nngroup.com/articles/hamburger-menus/"
+      },
+      {
+        "title": "Apple HIG – Sidebars",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/sidebars"
+      },
+      {
+        "title": "Atlassian – Designing Atlassian's new navigation",
+        "url": "https://www.atlassian.com/blog/how-we-build/designing-atlassians-new-navigation"
+      },
+      {
+        "title": "Linear – How we redesigned the Linear UI",
+        "url": "https://linear.app/now/how-we-redesigned-the-linear-ui"
+      }
+    ]
+  },
+  {
+    "id": "nav-dropdown-desktop",
+    "category": "navigation",
+    "title": "Dropdown menu with submenus on desktop",
+    "platform": "desktop",
+    "problem": "How do you build a menu with flyout submenus (e.g. 'Move to ▸ Project A/B/C', 'Set status ▸') that doesn't fight the mouse?",
+    "bad": {
+      "title": "Instant hover menu that collapses on diagonal moves",
+      "description": "Hovering 'Products' instantly opens a dropdown (no delay) and it vanishes the moment the cursor leaves the trigger. Inside, hovering 'Move to' opens a submenu to the right; moving the cursor diagonally toward 'Project C' crosses 'Set status', which instantly swaps the submenu, so the user must trace an upside-down L. Merely sweeping across the nav bar on the way to the search box flashes three menus.",
+      "why": [
+        "Flicker: Baymard found 60% of sites lack a 300–500ms hover delay; users said 'This really annoys me. I would just probably leave the website now.'",
+        "Diagonal problem: the natural path to a submenu crosses sibling items (Kamens / Amazon).",
+        "Hover-only excludes touch and keyboard users (NN/g: 'Hover is not universally available').",
+        "Fitts's law: forcing an L-shaped path lengthens movement and narrows the effective target."
+      ]
+    },
+    "good": {
+      "title": "Click-to-open menu with safe-triangle submenus",
+      "description": "Clicking 'Products ▾' opens the menu (caret signals it); items marked with '▸' open submenus on hover with an invisible safe triangle from the cursor to the submenu's top and bottom corners, so diagonal moves keep the submenu open; leaving the triangle switches instantly. The menu closes on outside click or Esc (focus returns to the trigger); arrow keys, Enter, → / ← work, and shortcuts are right-aligned in gray.",
+      "why": [
+        "Safe triangle removes the diagonal problem without adding sluggish delays (Amazon, Linear, React Aria with 15° tolerance).",
+        "Click activation works for mouse, touch and keyboard and avoids accidental flicker.",
+        "Caret/chevron signifiers and visible shortcuts aid recognition over recall.",
+        "Keyboard model follows WAI-ARIA menu button pattern."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Click-to-open + safe-triangle submenus",
+        "when": "App menus, context menus, any nested command menu",
+        "tradeoffs": "Needs pointer-trajectory logic (Floating UI safePolygon, React Aria); one extra click vs hover."
+      },
+      {
+        "name": "Hover with intent delays (300–500ms in, ~500ms out)",
+        "when": "Marketing/e-commerce top nav where browsing by hover is expected",
+        "tradeoffs": "Simple, reduces flicker, but adds perceived lag; still needs a click/keyboard path."
+      },
+      {
+        "name": "Flatten: mega menu or drill-in panel instead of cascades",
+        "when": "Large IA (many categories) or touch-first; >1 submenu level",
+        "tradeoffs": "Shows everything at once (no cascades), but needs layout space and careful grouping; drill-in hides siblings."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "consistency-standards",
+      "recognition-over-recall",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "Ben Kamens – Breaking down Amazon's mega dropdown",
+        "url": "https://bjk5.com/post/44698559168/breaking-down-amazons-mega-dropdown"
+      },
+      {
+        "title": "Baymard – Drop-down menu flickering",
+        "url": "https://baymard.com/blog/dropdown-menu-flickering-issue"
+      },
+      {
+        "title": "React Aria – Creating a pointer-friendly submenu experience",
+        "url": "https://react-aria.adobe.com/blog/creating-a-pointer-friendly-submenu-experience"
+      },
+      {
+        "title": "Smashing – Better Context Menus With Safe Triangles",
+        "url": "https://www.smashingmagazine.com/2023/08/better-context-menus-safe-triangles/"
+      },
+      {
+        "title": "NN/g – Menu Design Checklist",
+        "url": "https://www.nngroup.com/articles/menu-design/"
+      },
+      {
+        "title": "WAI-ARIA APG – Menu Button",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/menu-button/"
+      }
+    ]
+  },
+  {
+    "id": "nav-menu-ios",
+    "category": "navigation",
+    "title": "Options menu on iOS (mobile web or app)",
+    "platform": "ios",
+    "problem": "How do you show 5–7 options for an item (Share, Duplicate, Move, Rename, Archive, Delete) on an iPhone?",
+    "bad": {
+      "title": "Shrunken desktop dropdown",
+      "description": "Tapping a tiny 20px '⋯' icon opens a desktop-style dropdown anchored to it: 13px text, 28px rows, no separators, Delete sitting between Rename and Archive in the same black text. When the icon is near the screen bottom the menu renders partly off-screen. There's no backdrop, and tapping outside sometimes triggers the item underneath.",
+      "why": [
+        "Targets far below 44pt cause mis-taps (Fitts's law); Delete next to Rename invites destructive errors.",
+        "Ignores iOS conventions (Jakob's law): users expect a native pull-down/context menu or action sheet.",
+        "No grouping or destructive styling — weak visual hierarchy.",
+        "Off-screen positioning and tap-through break the system status model."
+      ]
+    },
+    "good": {
+      "title": "Native-style menu / action sheet",
+      "description": "Tapping a 44×44pt '⋯' button opens an iOS-style pull-down menu (or a bottom sheet on mobile web): rounded panel over a dimmed backdrop, full-width 44pt rows with SF-style icons, grouped with separators (Share · Duplicate | Move… · Rename… | Archive · Delete). Delete is red, last, and tapping it shows an action sheet 'Delete “Q3 Plan”?' with a red Delete and a Cancel at the bottom. Long-pressing the row opens the same menu with a preview of the item.",
+      "why": [
+        "Matches iOS menus/context menus/action sheets — familiar and accessible.",
+        "Big rows and bottom placement fit the thumb zone.",
+        "Destructive actions separated, red, and confirmed (Apple: destructive last in context menus; confirm via action sheet).",
+        "Same options via button and long-press (NN/g: same items regardless of trigger)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Pull-down / context menu (UIMenu-style)",
+        "when": "User deliberately reveals options for an item (≥3 items)",
+        "tradeoffs": "Compact and native; long-press alone is undiscoverable, so always pair with a visible button."
+      },
+      {
+        "name": "Action sheet / bottom sheet with Cancel",
+        "when": "Choices that follow an intentional action (Delete draft? Save/Discard), or mobile web where native menus aren't available",
+        "tradeoffs": "Large, safe targets; interrupts flow; must not scroll (≤4 buttons on watchOS, keep short everywhere)."
+      },
+      {
+        "name": "Inline swipe actions / visible buttons",
+        "when": "1–2 very frequent actions on list rows (Archive, Delete)",
+        "tradeoffs": "Fastest for experts, but gestures are hidden accelerators; must duplicate in a menu."
+      }
+    ],
+    "principles": [
+      "fitts-law",
+      "jakobs-law",
+      "consistency-standards",
+      "gestalt-proximity"
+    ],
+    "sources": [
+      {
+        "title": "Apple HIG – Menus",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/menus"
+      },
+      {
+        "title": "Apple HIG – Context menus",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+      },
+      {
+        "title": "Apple HIG – Action sheets",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/action-sheets"
+      },
+      {
+        "title": "Apple HIG – Pull-down buttons",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+      },
+      {
+        "title": "NN/g – Contextual Menus",
+        "url": "https://www.nngroup.com/articles/contextual-menus/"
+      }
+    ]
+  },
+  {
+    "id": "nav-menu-android",
+    "category": "navigation",
+    "title": "Options menu on Android",
+    "platform": "android",
+    "problem": "How do you present a set of actions for an item on Android?",
+    "bad": {
+      "title": "iOS-styled centered alert with stacked buttons",
+      "description": "Tapping '⋮' pops a centered iOS-style alert box with 6 stacked blue text buttons and a 'Cancel' at the bottom; no icons, no scrim tap-to-dismiss, and the system Back gesture closes the whole screen instead of the dialog. Destructive 'Remove member' looks identical to 'Copy link'.",
+      "why": [
+        "Breaks Android conventions (Jakob's law): Material uses dropdown menus and modal bottom sheets.",
+        "Back doesn't dismiss the overlay — violates user control and Back expectations.",
+        "No visual hierarchy for destructive actions.",
+        "Centered dialog sits away from the thumb."
+      ]
+    },
+    "good": {
+      "title": "Material modal bottom sheet (or anchored menu)",
+      "description": "Tapping '⋮' raises a modal bottom sheet over a scrim, with a 48dp drag handle, a title row naming the item, then 56dp rows with leading icons (Share, Copy link, Move to…, Rename…) and, after a divider, 'Remove member' in error red. Tap scrim, drag down, or system Back dismisses it; predictive back previews the dismissal.",
+      "why": [
+        "Material: modal bottom sheets are the mobile alternative to menus/simple dialogs when extra room is needed.",
+        "Rows in thumb reach and ≥48dp targets.",
+        "Back, scrim tap and drag all dismiss — consistent with platform.",
+        "Divider + error color separates the destructive action."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Anchored dropdown/popup menu",
+        "when": "≤6 short text actions, triggered from an overflow ⋮ in the app bar or row",
+        "tradeoffs": "Compact and fast; small targets near top of screen; no room for descriptions."
+      },
+      {
+        "name": "Modal bottom sheet",
+        "when": "Actions with icons/descriptions, or share-like choices",
+        "tradeoffs": "Thumb-friendly and roomy; heavier transition; blocks content."
+      },
+      {
+        "name": "Standard (persistent) bottom sheet",
+        "when": "Supplementary controls that must coexist with content (map details, filters)",
+        "tradeoffs": "Non-blocking, but occupies screen permanently; not for one-off actions."
+      }
+    ],
+    "principles": [
+      "jakobs-law",
+      "consistency-standards",
+      "fitts-law",
+      "gestalt-proximity"
+    ],
+    "sources": [
+      {
+        "title": "Material Components Android – Bottom Sheet",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/BottomSheet.md"
+      },
+      {
+        "title": "Material Components Android – Menu",
+        "url": "https://github.com/material-components/material-components-android/blob/master/docs/components/Menu.md"
+      },
+      {
+        "title": "Android – Predictive back design",
+        "url": "https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back"
+      },
+      {
+        "title": "NN/g – User Control and Freedom",
+        "url": "https://www.nngroup.com/articles/user-control-and-freedom/"
+      }
+    ]
+  },
+  {
+    "id": "nav-breadcrumbs",
+    "category": "navigation",
+    "title": "Breadcrumbs in a deep hierarchy",
+    "platform": "all",
+    "problem": "How do you show where a page sits in Org › Team › Project › Folder › Doc and let users move up?",
+    "bad": {
+      "title": "History trail that wraps and links to itself",
+      "description": "Under the header: 'Home > Search results > Q3 Plan > Home > Marketing > Q3 Plan' — a record of the session clicks, all in the same blue link style including the current page, wrapping onto three lines on mobile with 12px tap targets. 'Marketing' is a label with no page, so clicking it 404s.",
+      "why": [
+        "NN/g: breadcrumbs must show hierarchy, not session history.",
+        "Current page as a link 'that does nothing'; non-pages linked.",
+        "Multiline, tiny mobile crumbs waste space and cause mis-taps (≥1cm targets).",
+        "Misrepresents the IA, weakening the user's mental model."
+      ]
+    },
+    "good": {
+      "title": "Hierarchy crumbs with collapse and sibling pickers",
+      "description": "Desktop: 'Acme ▸ Marketing ▸ Website relaunch ▸ Q3 Plan' — ancestors are links, the current page is bold plain text; when the trail exceeds the width the middle collapses to '…' which opens a menu of the hidden levels, and each crumb has a small ▾ to jump to siblings (other projects). Mobile: a single '‹ Website relaunch' back-to-parent link with a ≥44px target.",
+      "why": [
+        "Shows a single canonical path (location = visibility of system status).",
+        "Hackable up-navigation with one click; siblings reachable sideways (GitHub 2023).",
+        "Middle truncation keeps both root and current context.",
+        "Mobile shows only the parent per NN/g guideline 11."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Full location breadcrumb trail",
+        "when": "Desktop, ≥3 levels of hierarchy",
+        "tradeoffs": "Great orientation; needs truncation rules for long names and deep trees."
+      },
+      {
+        "name": "Parent-only back link ('‹ Parent')",
+        "when": "Mobile / narrow widths, iOS-style nav bars",
+        "tradeoffs": "Compact; loses view of the full path."
+      },
+      {
+        "name": "Breadcrumb with sibling switchers (path picker)",
+        "when": "Apps where users hop between peers (repos, projects, files)",
+        "tradeoffs": "Very efficient for experts; more complex to build and to make accessible."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "mental-model",
+      "fitts-law",
+      "recognition-over-recall"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Breadcrumbs: 11 Design Guidelines",
+        "url": "https://www.nngroup.com/articles/breadcrumbs/"
+      },
+      {
+        "title": "GitHub – Exploring GitHub with the redesigned navigation",
+        "url": "https://github.blog/news-insights/product-news/exploring-github-with-the-redesigned-navigation-now-in-public-beta/"
+      },
+      {
+        "title": "Apple HIG – Toolbars (navigation bar back button)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars"
+      }
+    ]
+  },
+  {
+    "id": "nav-tabs-overflow",
+    "category": "navigation",
+    "title": "Too many tabs",
+    "platform": "desktop",
+    "problem": "A project page has 11 sections (Overview, Issues, Board, Timeline, Docs, Files, Members, Automations, Integrations, Insights, Settings). How do you fit them?",
+    "bad": {
+      "title": "Two stacked rows of ALL-CAPS tabs",
+      "description": "Eleven ALL-CAPS tabs wrap into two rows; clicking 'INSIGHTS' on the top row swaps the rows so the selected row sits against the panel, moving everything under the cursor. The selected tab is only marked by a 1px slightly-darker gray, and narrow windows add a horizontal-scroll carousel with tiny arrows hiding the last four tabs.",
+      "why": [
+        "NN/g: stacked tabs destroy spatial memory; use a single row.",
+        "Carousel tabs hide options — 'out of sight is out of mind'.",
+        "Weak selection indicator (NN/g wants ≥2 cues) fails visibility of status.",
+        "All-caps reduces legibility; 11 equal choices slow decisions (Hick's law)."
+      ]
+    },
+    "good": {
+      "title": "Priority+ tabs with labeled 'More ▾'",
+      "description": "One row of sentence-case tabs shows as many as fit (Overview, Issues, Board, Timeline, Docs, Files), then a 'More ▾' tab listing the rest (Members, Automations, Integrations, Insights); if a hidden tab is active it appears in place of the last visible one and is highlighted. Selected tab = 2px accent underline + bold text; Settings lives as a gear button on the right, out of the tab set; arrow keys move between tabs.",
+      "why": [
+        "Most-used tabs always visible; the rest one labeled click away (Brad Frost Priority+).",
+        "Two selection indicators and stable positions preserve spatial memory.",
+        "Separating Settings (rare, admin) cuts the visible choice count (Hick's law, progressive disclosure).",
+        "Keyboard/ARIA tablist support."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Priority+ (visible tabs + 'More' overflow)",
+        "when": "6–12 peer views of the same object; responsive widths",
+        "tradeoffs": "Graceful degradation; overflow items less discoverable; needs priority order from usage data."
+      },
+      {
+        "name": "Move to a secondary vertical sidebar",
+        "when": "Many sections that act like pages (settings, admin areas)",
+        "tradeoffs": "Scales to dozens; costs width; feels like a page change rather than a view switch."
+      },
+      {
+        "name": "Consolidate / re-architect (merge views, view switcher)",
+        "when": "Tabs are variants of one dataset (List/Board/Timeline)",
+        "tradeoffs": "Fewer concepts; e.g. one 'View: Board ▾' control; requires IA work and tree testing."
+      }
+    ],
+    "principles": [
+      "hicks-law",
+      "progressive-disclosure",
+      "visibility-of-system-status",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Tabs, Used Right",
+        "url": "https://www.nngroup.com/articles/tabs-used-right/"
+      },
+      {
+        "title": "Brad Frost – Revisiting the Priority+ pattern",
+        "url": "https://bradfrost.com/blog/post/revisiting-the-priority-pattern/"
+      },
+      {
+        "title": "Apple HIG – Tab bars (avoid overflow tabs)",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars"
+      },
+      {
+        "title": "WAI-ARIA APG – Tabs",
+        "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/"
+      }
+    ]
+  },
+  {
+    "id": "nav-command-palette",
+    "category": "navigation",
+    "title": "Command palette (⌘K)",
+    "platform": "desktop",
+    "problem": "How do you let power users jump to any page or run any action without hunting through menus?",
+    "bad": {
+      "title": "Literal-match search box with no guidance",
+      "description": "⌘K opens a small empty input with no placeholder, no recents and no suggestions. Typing 'opn settngs' returns 'No results' (exact substring only); typing 'settings' returns 40 ungrouped results where the Settings page is item 23. Results show no shortcuts, Enter does nothing until you click, and Esc doesn't close it.",
+      "why": [
+        "Blank state gives no information scent and requires recall.",
+        "Not forgiving: no fuzzy match or synonyms (Superhuman principles 7–8).",
+        "Poor ranking buries the best match (Retool added a Top result section to fix this).",
+        "Doesn't teach shortcuts, so users never graduate to faster paths."
+      ]
+    },
+    "good": {
+      "title": "Fuzzy, ranked, shortcut-teaching palette",
+      "description": "⌘K (or a visible 'Search or jump to… ⌘K' button in the top bar) opens a centered 640px panel: empty state lists Recent (last 5 pages) and Suggested actions for the current context. Typing 'opn settngs' fuzzy-matches 'Open settings' as the Top result, then grouped sections (Pages, Issues, Actions, People) with icons; each action shows its shortcut right-aligned (e.g. 'Assign to me  I'). ↑/↓ moves, Enter runs, Tab narrows scope with a removable pill, Esc / ⌘K closes and restores focus.",
+      "why": [
+        "Flexibility & efficiency: one keystroke reaches everything; still optional (accelerator).",
+        "Recognition over recall: recents and suggestions before typing.",
+        "Forgiving fuzzy search + aliases match the user's vocabulary.",
+        "Shown shortcuts teach faster paths (Superhuman, Raycast)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Global command palette (nouns + verbs)",
+        "when": "Complex apps with many objects/actions and frequent users",
+        "tradeoffs": "Huge accelerator; invisible to novices unless a visible trigger exists; needs ranking and a command registry."
+      },
+      {
+        "name": "Contextual action panel (Raycast-style ⌘K on a selection)",
+        "when": "Lists where the user first selects an object then acts",
+        "tradeoffs": "Focused, short lists; requires selection model; another shortcut to learn."
+      },
+      {
+        "name": "Prominent global search with quick-jump results",
+        "when": "Mobile and mixed-skill audiences; content-heavy apps",
+        "tradeoffs": "Visible and familiar; slower for actions; fewer power features."
+      }
+    ],
+    "principles": [
+      "flexibility-efficiency",
+      "recognition-over-recall",
+      "information-scent",
+      "visibility-of-system-status"
+    ],
+    "sources": [
+      {
+        "title": "Superhuman – How to build a remarkable command palette",
+        "url": "https://blog.superhuman.com/how-to-build-a-remarkable-command-palette/"
+      },
+      {
+        "title": "Retool – Designing the command palette",
+        "url": "https://retool.com/blog/designing-the-command-palette"
+      },
+      {
+        "title": "Raycast manual – Action Panel",
+        "url": "https://manual.raycast.com/action-panel"
+      },
+      {
+        "title": "NN/g – UI Accelerators",
+        "url": "https://www.nngroup.com/articles/ui-accelerators/"
+      }
+    ]
+  },
+  {
+    "id": "nav-overflow-menu",
+    "category": "navigation",
+    "title": "Overflow '…' menu on list rows",
+    "platform": "desktop",
+    "problem": "Each row in a members/issues table has 6 actions. What stays visible and what goes in '…'?",
+    "bad": {
+      "title": "Everything hidden in a hover-only gear",
+      "description": "Each row shows nothing until hovered, then a faint 14px gear icon appears at the far right of a 1200px row. It opens a menu mixing row actions (Edit, Assign) with global ones (Export all, Workspace settings) and the most common action, Edit, is fifth. On touch devices the gear never appears.",
+      "why": [
+        "Hover-only icons are missed and unavailable on touch (NN/g guideline 3).",
+        "Gear signals settings, not item actions (NN/g: avoid gear/hamburger for contextual menus).",
+        "Mixing global + item actions muddles scope; primary action hidden.",
+        "Icon far from row content weakens proximity."
+      ]
+    },
+    "good": {
+      "title": "Primary action visible + labeled kebab next to it",
+      "description": "Each row shows an always-visible 'Edit' text button and a 32px '⋯' button (tooltip 'Member actions') right beside it; the menu lists Edit role…, Resend invite, Copy email | Remove from workspace (red, last, confirms). Right-clicking the row opens the same menu; keyboard: focus row, press Shift+F10 or the menu key.",
+      "why": [
+        "Frequent action stays visible (NN/g guideline 1, 8).",
+        "Kebab adjacent to its object communicates scope (proximity).",
+        "Specific tooltip label adds scent to a low-scent icon.",
+        "Same menu via button, right-click and keyboard — consistent, accessible."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Visible primary actions + '⋯' for the rest",
+        "when": "Rows/cards with 1–2 frequent and several rare actions",
+        "tradeoffs": "Clear priority; some horizontal space per row."
+      },
+      {
+        "name": "Bulk-select + action toolbar",
+        "when": "Actions often applied to many rows (archive, assign)",
+        "tradeoffs": "Efficient for batches; selection mode is a concept to learn; no per-row clutter."
+      },
+      {
+        "name": "Inline icon buttons revealed on hover/focus (with persistent ⋯)",
+        "when": "Dense tables where clutter matters (desktop only)",
+        "tradeoffs": "Clean at rest; must stay visible on focus and touch, otherwise undiscoverable."
+      }
+    ],
+    "principles": [
+      "gestalt-proximity",
+      "information-scent",
+      "progressive-disclosure",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – Contextual Menus: Guidelines (kebab/meatball)",
+        "url": "https://www.nngroup.com/articles/contextual-menus-guidelines/"
+      },
+      {
+        "title": "NN/g – Contextual Menus",
+        "url": "https://www.nngroup.com/articles/contextual-menus/"
+      },
+      {
+        "title": "Daniel Burka – Stop the overuse of overflow menus",
+        "url": "https://www.freecodecamp.org/news/stop-the-overuse-of-overflow-menus-5caa4b54e843"
+      },
+      {
+        "title": "Apple HIG – Pull-down buttons",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons"
+      }
+    ]
+  },
+  {
+    "id": "nav-context-menu",
+    "category": "navigation",
+    "title": "Right-click context menu in a web app",
+    "platform": "desktop",
+    "problem": "Should a web app hijack right-click, and what goes in it?",
+    "bad": {
+      "title": "Global right-click hijack with the only copy of actions",
+      "description": "Right-clicking anywhere (including links and selected text) shows a custom 22-item menu with three levels of submenus; the browser's 'Open link in new tab' and 'Copy' are gone. Several actions (Duplicate, Move to cycle) exist only in this menu and nowhere else in the UI. Unavailable items are listed but greyed with no reason.",
+      "why": [
+        "Context menus are hidden by default — Apple and NN/g: always provide the same actions in the visible UI.",
+        "Breaking native text/link behavior violates platform consistency.",
+        "22 items and nested submenus exceed guidance (≤10–12 items, ≤3 groups, 1 submenu level).",
+        "Inconsistent availability teaches users nothing."
+      ]
+    },
+    "good": {
+      "title": "Object-scoped context menu that mirrors visible actions",
+      "description": "Right-click on an issue row (only rows, cards, canvas — not text or links) opens an 8-item menu in 3 groups: Status ▸, Priority ▸, Assign… | Copy link, Copy branch name | Archive, Delete (red). Each item shows its shortcut (S, P, A, ⌘⇧C) so mouse users learn keys; every item also exists in the row's '⋯' and the detail page toolbar. Right-click on selected text still gives the browser menu.",
+      "why": [
+        "Accelerator, not the only path (NN/g UI accelerators).",
+        "Short, grouped, ordered by frequency; one submenu level.",
+        "Shows shortcuts to teach them (NN/g; Linear 'Invisible details').",
+        "Preserves native browser behaviors on text/links."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Object-scoped custom context menu",
+        "when": "Productivity apps with selectable objects (issues, files, canvas)",
+        "tradeoffs": "Fast for mouse users; must mirror visible actions and respect native menus elsewhere."
+      },
+      {
+        "name": "Native browser menu only + visible '⋯' buttons",
+        "when": "Content sites, simple apps, novice audiences",
+        "tradeoffs": "Zero surprise; slower for experts."
+      },
+      {
+        "name": "Long-press / ⋯ on touch with preview",
+        "when": "Touch platforms (iOS context menu, Android long-press)",
+        "tradeoffs": "Native feel; long-press is undiscoverable so a visible trigger must exist."
+      }
+    ],
+    "principles": [
+      "consistency-standards",
+      "flexibility-efficiency",
+      "hicks-law",
+      "jakobs-law"
+    ],
+    "sources": [
+      {
+        "title": "Apple HIG – Context menus",
+        "url": "https://developer.apple.com/design/human-interface-guidelines/context-menus"
+      },
+      {
+        "title": "NN/g – Contextual Menus",
+        "url": "https://www.nngroup.com/articles/contextual-menus/"
+      },
+      {
+        "title": "Linear – Invisible details",
+        "url": "https://linear.app/blog/invisible-details"
+      },
+      {
+        "title": "NN/g – UI Accelerators",
+        "url": "https://www.nngroup.com/articles/ui-accelerators/"
+      }
+    ]
+  },
+  {
+    "id": "nav-workspace-switcher",
+    "category": "navigation",
+    "title": "Workspace / organization switcher",
+    "platform": "desktop",
+    "problem": "A user belongs to 12 workspaces with different roles. How do they always know where they are and switch safely?",
+    "bad": {
+      "title": "Avatar menu that hides the tenant",
+      "description": "The current workspace name appears nowhere; switching lives in the top-right avatar menu alongside Profile, Billing, Invite, Theme and Log out, as an unsorted, unsearchable list of identical grey initials. After switching, the header updates but the issue list still shows the previous workspace's data for two seconds.",
+      "why": [
+        "No visible tenant = cross-tenant mistakes (posting in the wrong org).",
+        "Overloaded menu mixes identity, settings and switching (saasui.design anti-pattern).",
+        "12 unsearchable look-alikes defeat recognition.",
+        "Stale data after switch misreports system status."
+      ]
+    },
+    "good": {
+      "title": "Top-left switcher with distinct identity and search",
+      "description": "Top of the sidebar: a colored logo square + 'Acme Inc ▾'. Clicking (or ⌘O / via ⌘K 'Switch workspace') opens a popover with a search field, 'Recent' (3) then all workspaces alphabetically, each row with logo, name, your role badge (Admin / Member / Guest) and a ✓ on the current one; footer: '+ Create workspace' and '2 pending invites'. Switching shows a brief loading state, navigates to /globex/inbox, and the sidebar accent color changes.",
+      "why": [
+        "Distinct avatars/colors are 'the single cheapest, highest-value safeguard' against wrong-tenant actions.",
+        "Search + recents scale to dozens (recognition over recall).",
+        "Tenant in the URL makes links unambiguous and switching = navigation.",
+        "Clear loading state avoids stale-data confusion."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Sidebar-header dropdown switcher",
+        "when": "Most SaaS with 1–20 workspaces (Linear, Notion, Vercel)",
+        "tradeoffs": "Familiar and always visible; one click away rather than zero."
+      },
+      {
+        "name": "Persistent workspace rail (Slack/Discord icons column)",
+        "when": "Users actively work in several workspaces at once with unread signals",
+        "tradeoffs": "Zero-click switching with badges; costs ~70px; doesn't scale past ~10."
+      },
+      {
+        "name": "Switch via command palette / org page",
+        "when": "Power users or very many orgs (GitHub org list, ⌘K 'switch')",
+        "tradeoffs": "Scales infinitely; invisible to novices so keep a visible indicator of the current org."
+      }
+    ],
+    "principles": [
+      "visibility-of-system-status",
+      "recognition-over-recall",
+      "mental-model",
+      "consistency-standards"
+    ],
+    "sources": [
+      {
+        "title": "saasui.design – Workspace switcher UX patterns",
+        "url": "https://www.saasui.design/blog/saas-workspace-organization-switcher-ux-patterns"
+      },
+      {
+        "title": "SaaSFrame – Workspace switcher examples",
+        "url": "https://www.saasframe.io/patterns/workspace-switcher"
+      },
+      {
+        "title": "Slack – Overview of Slack's new design",
+        "url": "https://slack.com/intl/en-au/help/articles/16764236868755-An-overview-of-Slacks-new-design"
+      },
+      {
+        "title": "Clerk – Organization switcher",
+        "url": "https://clerk.com/components/organization-switcher"
+      }
+    ]
+  },
+  {
+    "id": "nav-deep-linking",
+    "category": "navigation",
+    "title": "URLs as state & the Back button",
+    "platform": "all",
+    "problem": "A user filters issues, opens one in a side panel, and wants to share exactly that view — then press Back.",
+    "bad": {
+      "title": "Single URL for everything",
+      "description": "The address bar always reads app.example.com/dashboard. Applying filters 'Assignee: me, Status: open', switching to Board view and opening issue ENG-123 in an overlay changes nothing in the URL; pressing Back leaves the app entirely; refreshing resets to the default list scrolled to top. 'Copy link' gives teammates the empty dashboard.",
+      "why": [
+        "Baymard: 59% of sites break Back expectations; 37% fail to close overlays on Back, 27% mishandle filter states.",
+        "Not shareable/persistent (NN/g URL as UI) — critical in multi-user apps.",
+        "Lost scroll/filters on refresh or Back breaks the user's mental model.",
+        "NN/g: Back that exits the page unexpectedly is a user-control failure."
+      ]
+    },
+    "good": {
+      "title": "Every meaningful view is a URL",
+      "description": "URL updates to /acme/issues?view=board&assignee=me&status=open, and opening the panel pushes /acme/issues/ENG-123?view=board&… . Back closes the panel first, then steps back through filter changes, restoring scroll position; hover/dropdown states create no history. 'Copy link' reproduces the exact view for a teammate, and the URL is readable and hackable (delete '/ENG-123' to return to the list).",
+      "why": [
+        "Back matches perceived pages (Baymard: pushState for perceived views, not trivial toggles).",
+        "Shareable, bookmarkable, refresh-safe state.",
+        "Readable, hackable URLs reinforce the IA.",
+        "Preserves context on return (scroll restoration)."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Path for resources + query string for view state",
+        "when": "Lists with filters/sorts/views and detail pages",
+        "tradeoffs": "Shareable and debuggable; must decide which state is URL-worthy; long URLs."
+      },
+      {
+        "name": "Route-backed overlays/panels (modal routes)",
+        "when": "Detail panels/drawers over a list",
+        "tradeoffs": "Back closes overlay, links open the item; needs a standalone fallback page for direct loads."
+      },
+      {
+        "name": "Saved views with short IDs (/views/abc123)",
+        "when": "Complex filter combos teams reuse",
+        "tradeoffs": "Short, nameable, permissioned links; another object to manage; may drift from live state."
+      }
+    ],
+    "principles": [
+      "mental-model",
+      "consistency-standards",
+      "visibility-of-system-status",
+      "flexibility-efficiency"
+    ],
+    "sources": [
+      {
+        "title": "Baymard – Back button expectations",
+        "url": "https://baymard.com/blog/back-button-expectations"
+      },
+      {
+        "title": "NN/g – URL as UI",
+        "url": "https://www.nngroup.com/articles/url-as-ui/"
+      },
+      {
+        "title": "NN/g – User Control and Freedom",
+        "url": "https://www.nngroup.com/articles/user-control-and-freedom/"
+      },
+      {
+        "title": "Smashing – Designing a better back button UX",
+        "url": "https://www.smashingmagazine.com/2022/08/designing-better-back-button-ux/"
+      }
+    ]
+  },
+  {
+    "id": "nav-settings",
+    "category": "navigation",
+    "title": "Settings information architecture",
+    "platform": "desktop",
+    "problem": "How do you organize 60+ settings across personal, workspace and billing scopes with role-based access?",
+    "bad": {
+      "title": "One long page, mixed scopes, unsaved surprises",
+      "description": "A single 8,000px 'Settings' page mixes 'Your avatar', 'Workspace SSO', 'Email notifications' and 'Delete workspace' in one list with no scope labels; a sticky 'Save' at the bottom applies everything, and navigating away silently discards changes. Members see admin settings as editable fields that error on save. No search, no URL per section.",
+      "why": [
+        "Mixing personal and workspace settings without scope labels is a named anti-pattern.",
+        "Destructive action buried among routine ones.",
+        "Hidden save state violates visibility of system status.",
+        "No search or deep links makes 60+ settings unfindable (search essential past ~30)."
+      ]
+    },
+    "good": {
+      "title": "Scoped settings sidebar with search and danger zone",
+      "description": "/acme/settings opens a left settings nav with a search field ('Search settings…') and groups: Account (Profile, Preferences, Notifications) · Workspace (General, Members, Teams, Integrations, Security & SSO) · Billing (Plan, Invoices); each page has its own URL. Toggles autosave with a 'Saved' toast; forms show an explicit Save with dirty-state warning. Admin-only pages show a lock icon and read-only fields with 'Only admins can change this'; 'Delete workspace' sits in a red-bordered Danger zone requiring the workspace name to be typed.",
+      "why": [
+        "Scopes mirror the user's mental model (me vs team vs money).",
+        "Sidebar scales; search + per-page URLs make settings findable and linkable.",
+        "Clear save model and role explanations show system status.",
+        "Danger zone with typed confirmation prevents catastrophic errors."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Settings sidebar grouped by scope",
+        "when": "Many settings across personal/workspace/org scopes (Linear, GitHub, Slack)",
+        "tradeoffs": "Scales; requires disciplined grouping (card sort) and per-page URLs."
+      },
+      {
+        "name": "Tabs on a single settings page",
+        "when": "≤5 sections, small apps",
+        "tradeoffs": "Simple; runs out of room fast."
+      },
+      {
+        "name": "Settings search / ⌘K-first with contextual 'gear' links",
+        "when": "Very large settings surfaces (OS-level, enterprise admin)",
+        "tradeoffs": "Fast if you know the term; needs synonyms; still need a browsable structure."
+      }
+    ],
+    "principles": [
+      "mental-model",
+      "progressive-disclosure",
+      "visibility-of-system-status",
+      "information-scent"
+    ],
+    "sources": [
+      {
+        "title": "saasui.design – Settings page UX patterns",
+        "url": "https://www.saasui.design/blog/saas-settings-page-ux-patterns"
+      },
+      {
+        "title": "SaaSFrame – Settings page design examples",
+        "url": "https://www.saasframe.io/blog/saas-settings-page-design-examples"
+      },
+      {
+        "title": "techinterview.org – Settings page architecture that scales",
+        "url": "https://www.techinterview.org/post/3233475401/build-settings-page-architecture-that-scales/?format=md"
+      },
+      {
+        "title": "Atlassian – Designing Atlassian's new navigation",
+        "url": "https://www.atlassian.com/blog/how-we-build/designing-atlassians-new-navigation"
+      }
+    ]
+  },
+  {
+    "id": "nav-keyboard-shortcuts",
+    "category": "navigation",
+    "title": "Keyboard shortcut discoverability",
+    "platform": "desktop",
+    "problem": "Your app has 40 shortcuts. How do users find out they exist?",
+    "bad": {
+      "title": "Shortcuts documented only in a help-center PDF",
+      "description": "Single-letter shortcuts (e, a, #) fire anywhere — even while typing in a comment — and are listed only in a help-center article. Menus and tooltips show no keys, Mac users see 'Ctrl+K', and ⌘C is overridden to 'copy issue ID'. There's no way to turn them off.",
+      "why": [
+        "NN/g: a cheat sheet is the last resort; show shortcuts inline and in tooltips.",
+        "Overriding well-known shortcuts breaks consistency.",
+        "Single-key shortcuts without an off switch fail WCAG 2.1.4 and fire accidentally.",
+        "Wrong OS modifiers undermine trust (Knock)."
+      ]
+    },
+    "good": {
+      "title": "Shortcuts taught in context",
+      "description": "Hovering 'Assign' shows a tooltip 'Assign  A'; menus show right-aligned gray keys; after a user assigns via mouse three times a small toast says 'Tip: press A to assign'. '?' opens a searchable shortcut sheet grouped by area, and the ⌘K palette shows each action's key. Keys use ⌘ on Mac and Ctrl on Windows, single-key shortcuts are disabled while focus is in a text field and can be turned off in Preferences.",
+      "why": [
+        "Gradual, in-context exposure (NN/g accelerators; Superhuman nudges).",
+        "Recognition: the key is shown where the action is.",
+        "Respects platform conventions and doesn't override standard keys.",
+        "Remains optional and accessible."
+      ]
+    },
+    "approaches": [
+      {
+        "name": "Inline display (menus, tooltips, palette)",
+        "when": "Always — baseline for any app with shortcuts",
+        "tradeoffs": "Low cost; passive, some users never notice."
+      },
+      {
+        "name": "Contextual nudges after slow-path use",
+        "when": "Core repeated actions for daily users",
+        "tradeoffs": "High learning impact; can annoy if too frequent — cap and allow dismiss."
+      },
+      {
+        "name": "'?' shortcut reference sheet",
+        "when": "Apps with many shortcuts and expert users (Gmail, GitHub, Linear)",
+        "tradeoffs": "Complete reference; only found by already-curious users."
+      }
+    ],
+    "principles": [
+      "flexibility-efficiency",
+      "recognition-over-recall",
+      "consistency-standards",
+      "progressive-disclosure"
+    ],
+    "sources": [
+      {
+        "title": "NN/g – UI Accelerators",
+        "url": "https://www.nngroup.com/articles/ui-accelerators/"
+      },
+      {
+        "title": "GitHub Primer – Keyboard shortcuts",
+        "url": "https://primer.style/accessibility/patterns/keyboard-shortcuts"
+      },
+      {
+        "title": "Knock – How to design great keyboard shortcuts",
+        "url": "https://knock.app/blog/how-to-design-great-keyboard-shortcuts"
+      },
+      {
+        "title": "Superhuman help – Shortcuts and Cmd+K",
+        "url": "https://help.superhuman.com/article/478-superhuman-command"
+      }
+    ]
+  }
+]
