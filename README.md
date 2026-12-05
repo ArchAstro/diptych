@@ -1,7 +1,9 @@
 # Diptych — a field guide to interface design
 
+**Live site:** [archastro.github.io/diptych](https://archastro.github.io/diptych/) · [iOS Liquid Glass](https://archastro.github.io/diptych/#/patterns/ios-liquid-glass) · [iPhone Duo vs iPhone](https://archastro.github.io/diptych/#/patterns/ios-duo)
+
 Research + an interactive site that shows **bad vs good** design for atomic scenarios
-in complex, multi-user web apps on desktop, iOS, Android and the mobile web.
+in complex, multi-user web apps on desktop, iOS (including Liquid Glass & iPhone Duo), Android and the mobile web.
 
 ```
 research/                 ← all research, written down with sources
