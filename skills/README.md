@@ -1,6 +1,6 @@
 # Diptych Design Skill Library
 
-A modular, progressive-disclosure skill library distilled from **16 research guides**, **169 HCI/design principles**, and **168 interactive Bad vs Good scenarios** covering complex, multi-user web apps across desktop, iOS, Android, and mobile web.
+A modular, progressive-disclosure skill library distilled from **18 research guides**, **181 HCI/design principles**, and **184 interactive Bad vs Good scenarios** covering complex, multi-user web apps and native iOS 26/27 Liquid Glass + iPhone Duo experiences.
 
 Built using the skill-authoring standards in `research/16-agent-design-skills.md`: trigger-rich routing descriptions, non-negotiable mechanical floors separated from taste, concrete Don't → Do pairs, exact mechanical numbers, and on-demand reference files.
 
@@ -29,12 +29,13 @@ skills/
         └── guide.md                 # Full research note with citations
 ```
 
-## Skill Index (17 skills)
+## Skill Index (18 skills)
 
 | Skill | Scope | Scenarios | Use when |
 |---|---|---:|---|
 | `diptych-design` | Router & build workflow | — | Building or redesigning any UI surface; routes to domain skills |
 | `diptych-review` | Adversarial audit | — | Reviewing a UI, PR, screenshot, or prototype for defects |
+| `diptych-ios` | iOS Liquid Glass & iPhone Duo | 16 | Liquid Glass chrome, Duo vs normal iPhone postures, folds, vertical strips, Split View |
 | `diptych-foundations` | Interaction psychology | 8 | Affordances, feedback, Hick's/Fitts's/Gestalt laws, undo vs confirm |
 | `diptych-navigation` | Navigation & IA | 14 | Sidebars, tabs, menus, breadcrumbs, command palettes, deep links |
 | `diptych-forms` | Forms & inputs | 14 | Labels, validation timing, errors, pickers, uploads, unsaved changes |
@@ -56,19 +57,19 @@ skills/
 Install the full library with [`npx skills`](https://skills.sh):
 
 ```sh
-npx skills add archastro/designer
+npx skills add archastro/diptych
 ```
 
 Install specific skills only:
 
 ```sh
-npx skills add archastro/designer --skill diptych-design --skill diptych-review
+npx skills add archastro/diptych --skill diptych-design --skill diptych-review --skill diptych-ios
 ```
 
 List all available skills in this repository:
 
 ```sh
-npx skills add archastro/designer --list
+npx skills add archastro/diptych --list
 ```
 
 ## Regenerate from canonical research

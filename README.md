@@ -21,20 +21,23 @@ research/                 ← all research, written down with sources
   14-design-systems.md    tokens, component APIs, docs, governance, 19 systems compared
   15-motion.md            easing, durations, springs, choreography + 13 techniques with code
   16-agent-design-skills.md  20 agent design skills mined: 67 techniques, conflicts, how to write one
-  principles*.json        169 principles across 7 files (ids unique, referenced by scenarios)
-  scenarios/*.json        168 atomic scenarios: problem, bad, good, 3 proven approaches, principles, sources
-  SCHEMA.md               scenario schema
+  17-ios-liquid-glass.md     iOS 26/27 Liquid Glass: control vs content, concentric chrome, legibility
+  18-iphone-duo.md           iPhone Duo vs normal iPhone: postures, folds, vertical strips, Split View
+  principles*.json           181 principles across 8 files (ids unique, referenced by scenarios)
+  scenarios/*.json           184 atomic scenarios: problem, bad, good, 3 proven approaches, principles, sources
+  SCHEMA.md                  scenario schema
 
 site/                     ← Vite + React + TS
   DEMOS.md                contract for building a live Bad/Good demo
-  src/demos/<category>/<scenario-id>.tsx   one live demo per scenario (auto-discovered)
+  src/demos/<category>/<scenario-id>.tsx   one live demo per scenario (auto-discovered, incl. Duo frame)
   src/demos/kit/          shared fictional product "Relay" (data, icons, primitives, CSS)
 
-skills/                   ← Modular Agent Skill library (17 skills, `npx skills` ready)
+skills/                   ← Modular Agent Skill library (18 skills, `npx skills` ready)
   README.md               skill index & `npx skills` install instructions
-  diptych-design/         router + build workflow + craft floor + anti-slop + 169 principles
+  diptych-design/         router + build workflow + craft floor + anti-slop + 181 principles
   diptych-review/         adversarial P0–P3 design review rubric + worked self-audit
-  diptych-<domain>/       15 self-contained domain skills (168 scenarios + guides)
+  diptych-ios/            iOS 26/27 Liquid Glass + iPhone Duo vs Normal iPhone (16 scenarios)
+  diptych-<domain>/       15 self-contained web/cross-platform domain skills (168 scenarios + guides)
 scripts/
   build-skills.mjs        regenerates domain skills & references from research/
 ```
@@ -42,14 +45,14 @@ scripts/
 ## Install Skills (`npx skills`)
 
 ```sh
-# Full library (17 skills)
-npx skills add archastro/designer
+# Full library (18 skills)
+npx skills add archastro/diptych
 
-# Core build + review skills only
-npx skills add archastro/designer --skill diptych-design --skill diptych-review
+# Core build + review + iOS/Duo skills
+npx skills add archastro/diptych --skill diptych-design --skill diptych-review --skill diptych-ios
 
 # List all available skills
-npx skills add archastro/designer --list
+npx skills add archastro/diptych --list
 ```
 
 ## Running a Design Review
@@ -60,7 +63,11 @@ Once installed, invoke the review skill directly in your coding agent:
    ```text
    /diptych-review Review this page/PR for accessibility, 320px overflow, dark mode, motion, and craft defects.
    ```
-2. **Targeted domain reviews** (load a focused checklist + Bad vs Good scenarios):
+2. **iOS Liquid Glass & iPhone Duo review**:
+   ```text
+   /diptych-ios Review this SwiftUI/UIKit view for Liquid Glass layering, vertical strip chrome, fold avoidance, and Duo postures.
+   ```
+3. **Targeted domain reviews** (load a focused checklist + Bad vs Good scenarios):
    - Accessibility & keyboard: `/diptych-accessibility`
    - Mobile web, touch targets & safe areas: `/diptych-mobile`
    - Anti-slop, spinner timing & polish details: `/diptych-craft`
@@ -68,7 +75,7 @@ Once installed, invoke the review skill directly in your coding agent:
    - Motion physics & reduced motion: `/diptych-motion`
    - Forms & validation: `/diptych-forms`
    - Tables, filters & dashboards: `/diptych-data`
-3. **Build or redesign with Diptych standards** (routes automatically to matching domain skills + craft floor):
+4. **Build or redesign with Diptych standards** (routes automatically to matching domain skills + craft floor):
    ```text
    /diptych-design Build <feature> following the craft floor and domain standards.
    ```

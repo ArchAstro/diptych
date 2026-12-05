@@ -284,6 +284,7 @@ const GROUP_ORDER = [
   ["systems", "Design Systems"],
   ["motion", "Motion"],
   ["craft", "Craft & Anti-Slop"],
+  ["ios", "iOS, Liquid Glass & Duo"],
   ["other", "Other Principles"],
 ];
 const knownKeys = new Set(GROUP_ORDER.map(([k]) => k));
@@ -412,6 +413,112 @@ ${tableRows}
   // 3d. references/guide.md (self-contained copy of canonical research note)
   const guideSrc = readFileSync(join(RESEARCH, dom.guide), "utf8");
   writeFileSync(join(refDir, "guide.md"), guideSrc);
+}
+
+// 3e. Build unified `diptych-ios` skill (iOS Liquid Glass + iPhone Duo vs Normal iPhone)
+{
+  const lgScenarios = JSON.parse(readFileSync(join(RESEARCH, "scenarios/ios-liquid-glass.json"), "utf8"));
+  const duoScenarios = JSON.parse(readFileSync(join(RESEARCH, "scenarios/ios-duo.json"), "utf8"));
+  const iosScenarios = [...lgScenarios, ...duoScenarios];
+  totalScenarios += iosScenarios.length;
+  totalSkills += 1;
+
+  const iosDir = join(SKILLS, "diptych-ios");
+  const iosRef = join(iosDir, "references");
+  mkdirSync(iosRef, { recursive: true });
+
+  const lgRows = lgScenarios
+    .map((s) => `| \`${s.id}\` | ${s.bad.title.replace(/\|/g, "\\|")} | ${s.good.title.replace(/\|/g, "\\|")} |`)
+    .join("\n");
+  const duoRows = duoScenarios
+    .map((s) => `| \`${s.id}\` | ${s.bad.title.replace(/\|/g, "\\|")} | ${s.good.title.replace(/\|/g, "\\|")} |`)
+    .join("\n");
+
+  const iosSkillMd = `---
+name: diptych-ios
+description: Design and review native iOS 26/27 apps using Liquid Glass and iPhone Duo vs Normal iPhone adaptation standards (${iosScenarios.length} Bad vs Good scenarios). Use when building or auditing SwiftUI/UIKit interfaces, Liquid Glass floating chrome, GlassEffectContainer, TabView(.sidebarAdaptable), NavigationSplitView, ArrangementView, iPhone Duo postures (Closed/Flat/Book/Table), vertical trailing strips, fold/seam avoidance, sheet displacement, or Duo Split View multitasking. Not for web-only mobile CSS (use diptych-mobile).
+---
+
+You are a principal Apple-platform design engineer specializing in **iOS 26/27 Liquid Glass** and **iPhone Duo vs Normal iPhone** adaptive interfaces.
+
+## Core Rules (non-negotiable)
+
+### Liquid Glass
+1. **Glass is for controls, never content.** Apply \`.glassEffect()\` / \`.buttonStyle(.glass)\` only to floating bars, toolbars, popovers, and primary pills; keep lists, cards, and media on opaque surfaces.
+2. **Never stack glass on glass.** Group sibling controls in one \`GlassEffectContainer\` instead of nesting translucent surfaces.
+3. **Tint restraint.** Keep navigation glass neutral; reserve tinted \`.glassProminent\` for one primary action.
+4. **Concentric chrome.** Nest floating radii cleanly (\`inner = outer - inset\`) and honor Reduce Transparency / Increase Contrast with opaque + 1px hairline fallbacks.
+
+### iPhone Duo vs Normal iPhone
+5. **Respect the vertical trailing strip.** On iPhone Duo, top + bottom bars merge into one trailing vertical Liquid Glass strip in every posture **except** inner portrait (\`669×951pt\`). Never hand-roll a horizontal \`UITabBar\`.
+6. **Adapt by geometry, not device checks.** Use \`TabView(.sidebarAdaptable)\`, \`NavigationSplitView\`, and \`ArrangementView\` — never branch on \`isDuo\` or drive layout from raw hinge angle.
+7. **Respect the \`.fold\` reserved region.** Use even columns (2 or 4) even when flat so the gutter lands on the hinge; never put buttons, sliders, or custom modals across an active fold.
+8. **Let system presentations displace.** Native sheets/alerts automatically slide off the fold (Book → trailing half; Table → sheet on bottom touch half, alert on top view half).
+9. **Table posture = view on top, touch on bottom.** Keep video/canvas unobstructed in the angled top half and move controls/scrubbers to the flat bottom half.
+10. **Title every strip item & read asymmetric Split View insets.** Vertical strips show icons only (overflow uses titles, low priority drops bottom → top); in Duo Split View, the leading app's strip sits on the **left** edge and the trailing app's sits on the **right**.
+
+## Liquid Glass — Don't → Do (${lgScenarios.length} scenarios)
+
+| Scenario ID | ✕ Don't | ✓ Do |
+|---|---|---|
+${lgRows}
+
+## iPhone Duo vs Normal iPhone — Don't → Do (${duoScenarios.length} scenarios)
+
+| Scenario ID | ✕ Don't | ✓ Do |
+|---|---|---|
+${duoRows}
+
+## Progressive Disclosure (load on demand)
+
+- **All ${iosScenarios.length} worked scenarios + 3 approaches + live demo paths**: read \`references/scenarios.md\`
+- **Liquid Glass deep guide**: read \`references/liquid-glass.md\`
+- **iPhone Duo vs Normal iPhone geometry & posture guide**: read \`references/iphone-duo.md\`
+- **Underlying iOS principles**: read \`references/principles.md\`
+
+**Reminder:** You will drift toward glass-on-glass cards, custom horizontal tab bars on Duo, odd 3-column grids that slice across the fold, and hardcoded right-edge padding in Split View. Don't.
+`;
+  writeFileSync(join(iosDir, "SKILL.md"), iosSkillMd);
+
+  const iosScenLines = [
+    `# iOS Liquid Glass & iPhone Duo — Worked Scenarios (${iosScenarios.length})`,
+    "",
+  ];
+  for (const s of iosScenarios) {
+    const demoRel = `site/src/demos/${s.category}/${s.id}.tsx`;
+    const hasLive = existsSync(join(ROOT, demoRel));
+    iosScenLines.push(`## ${s.title} (\`${s.id}\`)`);
+    iosScenLines.push(`**Category:** ${s.category} | **Platform:** ${s.platform} | **Principles:** ${s.principles.map((p) => `\`${p}\``).join(", ")}${hasLive ? ` | **Live demo:** \`${demoRel}\`` : ""}`);
+    iosScenLines.push("", `**Problem:** ${s.problem}`, "");
+    iosScenLines.push(`### ✕ Don't — ${s.bad.title}`, s.bad.description);
+    for (const w of s.bad.why) iosScenLines.push(`- ✕ ${w}`);
+    iosScenLines.push("", `### ✓ Do — ${s.good.title}`, s.good.description);
+    for (const w of s.good.why) iosScenLines.push(`- ✓ ${w}`);
+    iosScenLines.push("", "### Proven approaches", "| Approach | Use when | Trade-offs |", "|---|---|---|");
+    for (const a of s.approaches) {
+      iosScenLines.push(`| **${a.name.replace(/\|/g, "\\|")}** | ${a.when.replace(/\|/g, "\\|")} | ${a.tradeoffs.replace(/\|/g, "\\|")} |`);
+    }
+    if (s.sources?.length) {
+      iosScenLines.push("", `**Sources:** ${s.sources.map((src) => `[${src.title}](${src.url})`).join(" · ")}`);
+    }
+    iosScenLines.push("", "---", "");
+  }
+  writeFileSync(join(iosRef, "scenarios.md"), iosScenLines.join("\n"));
+
+  const iosUsed = new Set();
+  for (const s of iosScenarios) for (const pid of s.principles) iosUsed.add(pid);
+  for (const p of principles) if (p.category === "ios") iosUsed.add(p.id);
+  const iosPrinciples = [...iosUsed].map((id) => principleById.get(id)).filter(Boolean).sort((a, b) => a.name.localeCompare(b.name));
+  const iosPrLines = [`# iOS Liquid Glass & iPhone Duo — Principles (${iosPrinciples.length})`, ""];
+  for (const p of iosPrinciples) {
+    const src = p.source ? `\n  *Source:* [${p.source.title}](${p.source.url})` : "";
+    iosPrLines.push(`- **${p.name}** (\`${p.id}\`): ${p.summary}${src}`);
+  }
+  iosPrLines.push("");
+  writeFileSync(join(iosRef, "principles.md"), iosPrLines.join("\n"));
+
+  writeFileSync(join(iosRef, "liquid-glass.md"), readFileSync(join(RESEARCH, "17-ios-liquid-glass.md"), "utf8"));
+  writeFileSync(join(iosRef, "iphone-duo.md"), readFileSync(join(RESEARCH, "18-iphone-duo.md"), "utf8"));
 }
 
 // 4. Validate every SKILL.md has valid YAML frontmatter (name + description)

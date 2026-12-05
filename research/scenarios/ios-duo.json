@@ -1,0 +1,322 @@
+[
+  {
+    "id": "ios-duo-vertical-strip",
+    "category": "ios-duo",
+    "title": "Duo vertical trailing strip vs custom horizontal tab bar",
+    "platform": "ios",
+    "problem": "On a normal iPhone, navigation sits at the top and tabs sit at the bottom. On iPhone Duo (Closed 5.4″ outer display or Open landscape), how should system bars be arranged?",
+    "bad": {
+      "title": "Custom horizontal top + bottom bars fighting the Duo",
+      "description": "A hand-rolled UITabBar stays horizontal at the bottom while a custom header sits at the top on the 466×678pt outer display, squeezing content into a tiny horizontal letterbox and clashing with the Duo's vertical strip.",
+      "why": [
+        "Custom horizontal bars consume ~150pt of the shorter 678pt outer display height.",
+        "Fights muscle memory: every native Duo app merges top + bottom chrome into the right-edge vertical strip.",
+        "Leaves primary actions out of the right thumb's natural arc."
+      ]
+    },
+    "good": {
+      "title": "System vertical Liquid Glass strip on the trailing edge",
+      "description": "Top and bottom chrome merge into a single 56pt vertical Liquid Glass strip on the right edge: Status/Dynamic Island, Back, pinned primary action, toolbar icons, spacer, and tabs at the bottom in the right thumb zone. Toggle Normal iPhone ↔ Duo Closed to feel the adaptation.",
+      "why": [
+        "Reclaims 100% of vertical reading height on the outer 5.4″ screen.",
+        "Places Back, primary action, and tabs along one ergonomic right-thumb column.",
+        "Happens automatically when you use native TabView + NavigationStack instead of custom bars."
+      ]
+    },
+    "approaches": [
+      { "name": "Native TabView + Toolbar (automatic strip)", "when": "All standard iOS apps targeting both iPhone and iPhone Duo", "tradeoffs": "Zero custom layout code; requires titling every item for overflow menus." },
+      { "name": "Horizontal bars in inner portrait only", "when": "Duo Open in portrait (669×951pt) — the only Duo state with horizontal bars", "tradeoffs": "System switches axis automatically; never hardcode bar orientation." },
+      { "name": "Immersive full-bleed mode", "when": "Full-screen video or photo viewer with no interactive controls under the bar", "tradeoffs": "OK only when nothing tappable sits under the strip area; keep a floating Close pill." }
+    ],
+    "principles": ["duo-vertical-strip-axis", "fitts-law", "posture-driven-adaptation"],
+    "sources": [{ "title": "iPhone Duo System Bars (iOS 27.1)", "url": "https://developer.apple.com/design/human-interface-guidelines/layout" }]
+  },
+  {
+    "id": "ios-duo-tabs-to-sidebar",
+    "category": "ios-duo",
+    "title": "Tab bar adapting to floating Liquid Glass sidebar when unfolded",
+    "platform": "ios",
+    "problem": "A user unfolds iPhone Duo from the compact outer display (466pt) to the regular-width inner display (951pt). How should top-level tab navigation adapt?",
+    "bad": {
+      "title": "Stretched iPhone bottom tab bar across a 7.6″ screen",
+      "description": "Unfolding the Duo simply stretches the 4-tab bottom bar across 951pt of width with huge empty gaps between icons, leaving the wide canvas underused and forcing thumbs to reach across the fold.",
+      "why": [
+        "Stretching a phone layout wastes regular-width space and makes tab targets awkwardly spread out.",
+        "Breaks consistency with native iPadOS / iOS 27 regular-width apps.",
+        "Middle tabs land dangerously close to the center vertical fold."
+      ]
+    },
+    "good": {
+      "title": "TabView(.sidebarAdaptable): trailing strip closed → floating glass sidebar open",
+      "description": "Closed, tabs sit in the trailing vertical strip. Unfolded to regular width, the same Tab hierarchy automatically promotes to a floating Liquid Glass sidebar on the leading edge while content grids split evenly across the fold.",
+      "why": [
+        "Identical top-level sections in every posture — zero relearning when opening or closing the device.",
+        "Floating glass sidebar keeps navigation scannable with icons + full titles while leaving the fold clean.",
+        "One modifier (.tabViewStyle(.sidebarAdaptable)) handles Normal iPhone, Duo Closed, and Duo Open."
+      ]
+    },
+    "approaches": [
+      { "name": "TabView + .tabViewStyle(.sidebarAdaptable)", "when": "Apps with 4–7 top-level sections or secondary subsections", "tradeoffs": "Best open-state ergonomics; requires clear section titles." },
+      { "name": "Vertical strip (landscape) / floating bottom bar (portrait)", "when": "Focused 3–4 tab consumer apps that don't need a sidebar", "tradeoffs": "Maximizes canvas width; keep tab count ≤ 4." },
+      { "name": "Collapsible sidebar behind toggle", "when": "Inner portrait (669×951pt) where width is tighter than landscape", "tradeoffs": "Preserves two-column content room without losing sidebar access." }
+    ],
+    "principles": ["posture-driven-adaptation", "duo-vertical-strip-axis", "glass-for-controls-not-content"],
+    "sources": [{ "title": "Apple HIG – Tab Bars & Sidebars", "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars" }]
+  },
+  {
+    "id": "ios-duo-list-detail-fold",
+    "category": "ios-duo",
+    "title": "List + Detail snapping 50/50 across the Book fold",
+    "platform": "ios",
+    "problem": "An inbox or issue tracker shows a list and a detail view. How should it transition between Normal iPhone / Duo Closed and Duo Book posture (vertical fold)?",
+    "bad": {
+      "title": "Giant full-width list or column divider misaligned off the fold",
+      "description": "Unfolded in Book posture, either the list stretches across the entire 951pt screen (forcing a push transition to read one message) OR a fixed 320pt sidebar leaves the detail column straddling the center fold.",
+      "why": [
+        "A 320pt fixed list puts the detail view's headline and buttons directly across the physical crease.",
+        "Stretching a single-column list wastes the dual-pane advantage of opening the Duo.",
+        "Detail toolbar actions end up stranded far from the trailing vertical strip."
+      ]
+    },
+    "good": {
+      "title": "NavigationSplitView: push stack closed → 50/50 fold-aligned columns in Book",
+      "description": "Closed, NavigationSplitView collapses to a standard push stack. In Book posture, it snaps to two 50/50 columns with the divider directly on the fold: the list keeps its own horizontal header on the left half, while detail content owns the right half and contributes its actions to the trailing strip.",
+      "why": [
+        "Zero text or controls cross the physical hinge.",
+        "Same navigation hierarchy open and closed — state is preserved across folding.",
+        "Search stays anchored over the list column it actually filters."
+      ]
+    },
+    "approaches": [
+      { "name": "2-column NavigationSplitView (fold-snapped)", "when": "Inbox, messages, notes, issues, settings", "tradeoffs": "Ideal 50/50 balance in Book; collapses cleanly to push stack when closed." },
+      { "name": "3-column NavigationSplitView", "when": "Deep hierarchies (Accounts → Folders → Message)", "tradeoffs": "In Book, sidebar + list share the leading half while detail owns the trailing half." },
+      { "name": "System sidebar toggle for full-width detail", "when": "Code diffs or long documents needing full 7.6″ width", "tradeoffs": "Uses the system sidebar button (like Mail) rather than a custom collapse control." }
+    ],
+    "principles": ["fold-reserved-region", "posture-driven-adaptation", "duo-vertical-strip-axis"],
+    "sources": [{ "title": "Apple HIG – Split Views", "url": "https://developer.apple.com/design/human-interface-guidelines/split-views" }]
+  },
+  {
+    "id": "ios-duo-sheet-displacement",
+    "category": "ios-duo",
+    "title": "Sheets and alerts displacing cleanly off an active fold",
+    "platform": "ios",
+    "problem": "A user taps Share, Edit, or Delete while holding iPhone Duo in Book (vertical fold) or Table (horizontal fold) posture. Where should sheets and alerts appear?",
+    "bad": {
+      "title": "Custom centered modal straddling the physical hinge",
+      "description": "A hand-rolled overlay centers a 460pt modal and a Confirm/Delete alert dead-center across the screen, slicing the title, form inputs, and Delete button directly in half across the crease.",
+      "why": [
+        "Buttons sitting on the crease are awkward to tap and visually distorted when folded.",
+        "Custom overlays bypass iOS 27's automatic fold displacement.",
+        "In Table posture, putting a confirmation sheet on the angled top half makes typing and tapping painful."
+      ]
+    },
+    "good": {
+      "title": "System sheet/alert with automatic fold displacement",
+      "description": "Toggle Closed / Flat / Book / Table: in Flat, the sheet centers calmly; in Book, the sheet and alert slide off the fold onto the trailing half (or leading via .presentationPlacement); in Table, the sheet anchors to the bottom touch half while alerts move to the top viewing half.",
+      "why": [
+        "Zero controls ever land on the fold.",
+        "Table posture puts interactive sheets under the user's hands (bottom) and glanceable alerts in the eyeline (top).",
+        "Free when using native .sheet, .alert, .popover, and .contextMenu."
+      ]
+    },
+    "approaches": [
+      { "name": "Default system presentation displacement", "when": "90% of sheets, alerts, popovers, and context menus", "tradeoffs": "Automatic across all 4 postures; zero custom coordinate math." },
+      { "name": ".presentationPlacement(.leading / .trailing)", "when": "A sheet has a semantic side (e.g. inspector next to a canvas)", "tradeoffs": "Respects the user's spatial context while still avoiding the fold." },
+      { "name": "Coupled preview + context menu displacement", "when": "Long-pressing an item near the hinge", "tradeoffs": "Move preview and menu together onto the same half so they stay visually linked." }
+    ],
+    "principles": ["system-fold-displacement", "fold-reserved-region", "table-posture-view-touch-split"],
+    "sources": [{ "title": "Apple HIG – Sheets", "url": "https://developer.apple.com/design/human-interface-guidelines/sheets" }]
+  },
+  {
+    "id": "ios-duo-grid-even-columns",
+    "category": "ios-duo",
+    "title": "Even-column grids with a fold gutter (even when flat)",
+    "platform": "ios",
+    "problem": "A photo library, dashboard, or template gallery renders a card grid on iPhone Duo's inner display. How many columns should it use?",
+    "bad": {
+      "title": "Odd 3-column grid slicing the middle column across the hinge",
+      "description": "A 3-column grid looks fine on a flat tablet, but on iPhone Duo the entire middle column of photos, titles, and action buttons sits squarely over the vertical fold.",
+      "why": [
+        "Every row has a card bent in half when the user folds into Book posture.",
+        "Even when flat, the user can partially fold the device at any moment — reflowing from 3 to 2 columns mid-gesture causes jarring layout jumps.",
+        "Tap targets centered on the middle column land directly in the fold reserved region."
+      ]
+    },
+    "good": {
+      "title": "Even 2- or 4-column grid with the hinge gutter on center",
+      "description": "The grid uses 2 columns per half (4 total) with outer margins preserved and the center gutter widened to match the fold frame — even when flat. Folding into Book posture requires zero column reflow.",
+      "why": [
+        "Zero tiles ever cross the fold in either Flat or Book posture.",
+        "Folding feels continuous and rock-solid because no cards jump between rows.",
+        "Horizontal folds (Table/Portrait) let rows scroll smoothly through the crease without artificial gaps."
+      ]
+    },
+    "approaches": [
+      { "name": "Even columns (2 or 4) + widened center gutter", "when": "Card grids, photo galleries, dashboards on inner landscape/Book", "tradeoffs": "Eliminates fold crossing and posture-change reflow." },
+      { "name": "Single-column or 2-column compact grid", "when": "Duo Closed (466pt) or Normal iPhone (393pt)", "tradeoffs": "Maintains comfortable card width and tap targets." },
+      { "name": "Two-page book spread", "when": "Long-form books or slide decks in Book posture", "tradeoffs": "Each half acts as a page with the fold as the gutter; don't force pagination on continuous feeds." }
+    ],
+    "principles": ["fold-reserved-region", "posture-driven-adaptation"],
+    "sources": [{ "title": "iPhone Duo Grid & Fold Guidance", "url": "https://developer.apple.com/design/human-interface-guidelines/layout" }]
+  },
+  {
+    "id": "ios-duo-table-posture",
+    "category": "ios-duo",
+    "title": "Table posture: viewing surface on top, touch controls on bottom",
+    "platform": "ios",
+    "problem": "A user folds iPhone Duo horizontally into Table posture (like a mini laptop) to watch a video, review a prototype, or edit audio. Where do the media and controls go?",
+    "bad": {
+      "title": "Full-bleed video with play/scrubber centered on the horizontal crease",
+      "description": "The video spans both halves and places the play/pause button and timeline scrubber right across the horizontal fold, bending the subject and making scrubbing clumsy.",
+      "why": [
+        "The horizontal crease cuts straight through the video frame and play button.",
+        "Reaching up to tap controls on an angled top screen wobbles the device.",
+        "Ignores the ergonomic gift of Table posture: a built-in stand plus a flat touch deck."
+      ]
+    },
+    "good": {
+      "title": "Top half = unobstructed view, bottom half = stable glass touch deck",
+      "description": "In Table posture, the video/canvas moves cleanly into the angled top half while the scrubber, transport buttons, and queue move into the flat bottom half as a dedicated Liquid Glass touch surface. Move only the controls; keep the video steady.",
+      "why": [
+        "Top half stays 100% unobstructed and angled toward the user's eyes.",
+        "Bottom half acts as a rock-solid resting touch deck for scrubbing and playback controls.",
+        "Zero interactive controls cross the horizontal fold."
+      ]
+    },
+    "approaches": [
+      { "name": "Top view / bottom touch deck (Table posture)", "when": "Video players, camera preview, audio/video editors, presentations", "tradeoffs": "Highest ergonomic comfort; keep transitions smooth when folding from Flat." },
+      { "name": "Leading video / trailing controls (Book posture)", "when": "Vertical fold held like a book with right-thumb playback", "tradeoffs": "Keeps controls in the right thumb zone while media fills the left half." },
+      { "name": "Full-bleed + floating bottom glass controls (Flat)", "when": "Unfolded flat or normal iPhone landscape", "tradeoffs": "Maximizes canvas when no fold is active." }
+    ],
+    "principles": ["table-posture-view-touch-split", "fold-reserved-region", "posture-driven-adaptation"],
+    "sources": [{ "title": "iPhone Duo Table Posture Guidance", "url": "https://developer.apple.com/design/human-interface-guidelines/layout" }]
+  },
+  {
+    "id": "ios-duo-arrangement-overlay",
+    "category": "ios-duo",
+    "title": "ArrangementView(.overlay): floating card → side-by-side on fold",
+    "platform": "ios",
+    "problem": "A map, canvas, or design tool pairs a full-bleed background canvas with a foreground inspector/search card. How should it adapt from Normal iPhone / Flat to Book and Table postures?",
+    "bad": {
+      "title": "Floating inspector card stuck centered over the hinge",
+      "description": "A fixed floating card hovers in the center-bottom of the map across every posture, landing straight across the vertical fold in Book posture and obscuring the map's center pin.",
+      "why": [
+        "Leaves interactive search/filter controls straddling the vertical hinge.",
+        "Wastes the second half of the display instead of letting the map breathe.",
+        "Requires fragile manual coordinate hacks if not built on ArrangementView."
+      ]
+    },
+    "good": {
+      "title": "ArrangementView(.overlay) separating cleanly on active fold",
+      "description": "When Flat or Closed, the Liquid Glass panel floats over the map at the leading/bottom edge. Folded into Book, ArrangementView separates them side-by-side (panel leading, map trailing). Folded into Table, the map takes the top half and the panel takes the bottom touch half.",
+      "why": [
+        "One declarative container handles Closed, Flat, Book, and Table automatically.",
+        "Neither the map's focal point nor the inspector's controls ever sit on the crease.",
+        "Keeps the foreground panel in Liquid Glass as true control-layer chrome."
+      ]
+    },
+    "approaches": [
+      { "name": "ArrangementView(.overlay)", "when": "Foreground control panel over a map, canvas, or 3D viewport", "tradeoffs": "Automatic fold separation; never nest inside a ScrollView or wrap a NavigationSplitView." },
+      { "name": "ArrangementView(.split)", "when": "Two peer views that must stay visible together (e.g. editor + preview)", "tradeoffs": "Declare the primary view so it survives Closed + landscape." },
+      { "name": "Standard .inspector() modifier", "when": "Optional metadata sidebar that can be dismissed completely", "tradeoffs": "Best for document editors where the inspector isn't always open." }
+    ],
+    "principles": ["posture-driven-adaptation", "fold-reserved-region", "glass-for-controls-not-content"],
+    "sources": [{ "title": "iOS 27.1 ArrangementView Guidance", "url": "https://developer.apple.com/design/human-interface-guidelines/layout" }]
+  },
+  {
+    "id": "ios-duo-toolbar-overflow",
+    "category": "ios-duo",
+    "title": "Vertical strip priority, pinned primary action & overflow",
+    "platform": "ios",
+    "problem": "An editor has 6 toolbar actions plus 4 tabs. On iPhone Duo's 56pt vertical strip, vertical space is limited — how do you prevent clipped icons and mystery overflow?",
+    "bad": {
+      "title": "Unlabeled icon soup clipped at the bottom of the strip",
+      "description": "All 6 toolbar buttons and 4 tabs are crammed into the vertical strip with equal priority and no titles. On the 678pt outer display, Done gets pushed off-screen and the overflow menu shows blank or cryptic icons.",
+      "why": [
+        "Users lose their primary commit action (Done/Save) when height shrinks.",
+        "Without explicit visibilityPriority, critical actions like Undo disappear before rare actions like Export.",
+        "Missing item titles leave the ••• overflow menu unusable."
+      ]
+    },
+    "good": {
+      "title": "Pinned primary action, visibilityPriority, titled overflow & tab compression",
+      "description": "Done is pinned at the top (.topBarPinnedTrailing), frequent tools (Undo, Markup) carry high priority, low-priority items overflow cleanly bottom-to-top into ••• with full text titles, and editing mode can collapse tabs into a single switcher (.prefersToolbarItems).",
+      "why": [
+        "Primary and high-frequency actions never disappear regardless of posture.",
+        "Overflow menu is scannable because every ToolbarItem has a clear text title.",
+        "Wide controls (like segmented controls) stay in the content header instead of squeezing into a 56pt strip."
+      ]
+    },
+    "approaches": [
+      { "name": "Pinned primary + visibilityPriority overflow", "when": "Any screen with > 3 toolbar actions on Duo", "tradeoffs": "Predictable graceful degradation; requires assigning priorities thoughtfully." },
+      { "name": ".toolbarVerticalCompressionBehavior(.prefersToolbarItems)", "when": "Creation/editing screens where tools matter more than tab switching", "tradeoffs": "Collapses tabs to a 1-tap switcher so more tools stay visible." },
+      { "name": "Content-header segmented control", "when": "Wide controls (view switcher, filter segments)", "tradeoffs": "Keeps wide controls horizontal inside content rather than breaking the 56pt strip." }
+    ],
+    "principles": ["title-every-strip-item", "duo-vertical-strip-axis", "hicks-law"],
+    "sources": [{ "title": "Apple HIG – Toolbars", "url": "https://developer.apple.com/design/human-interface-guidelines/toolbars" }]
+  },
+  {
+    "id": "ios-duo-split-apps",
+    "category": "ios-duo",
+    "title": "Split View multitasking: asymmetric left/right vertical strips",
+    "platform": "ios",
+    "problem": "iPhone Duo brings side-by-side Split View to iPhone for the first time. Your app can run as either the leading (left) or trailing (right) app. What breaks if you hardcode right-edge padding?",
+    "bad": {
+      "title": "Hardcoded right-edge padding overlapping the left app's strip",
+      "description": "The app assumes the vertical strip is always on the right edge (padding-right: 64pt). When placed on the left half of Split View, iOS puts the leading app's strip on the LEFT edge — covering the app's leading text and leaving a 64pt dead gap on the right.",
+      "why": [
+        "Leading Split View apps place their vertical strip on the left outer edge; trailing apps place it on the right outer edge.",
+        "Hardcoded right-side offsets cause text overlap on the left and wasted space on the center divider.",
+        "Locking orientation or assuming fixed screen widths breaks ⅓ and ½ Split View resizing."
+      ]
+    },
+    "good": {
+      "title": "Asymmetric safeAreaInsets adapting to leading or trailing Split View",
+      "description": "Toggle Leading vs Trailing Split View: the app reads asymmetric safeAreaInsets automatically, insetting content away from whichever outer edge holds its vertical strip, and reflows cleanly down to ⅓ width with drag-and-drop support.",
+      "why": [
+        "Content never collides with the vertical strip on either side.",
+        "Works seamlessly across full-screen, 50/50 Split View, and ⅓/⅔ splits.",
+        "Respects user multitasking without portrait locks."
+      ]
+    },
+    "approaches": [
+      { "name": "Read asymmetric safeAreaInsets", "when": "Every iOS app supporting Duo / iPad multitasking", "tradeoffs": "Zero hardcoded edge assumptions; test both leading and trailing slots." },
+      { "name": "Responsive ⅓-width compact layout", "when": "App is resized to a narrow Split View column", "tradeoffs": "Collapses multi-column interiors smoothly without horizontal clipping." },
+      { "name": "Drag & drop between split apps", "when": "Tasks, notes, files, images, and links", "tradeoffs": "Turns Split View into a real workflow multiplier." }
+    ],
+    "principles": ["asymmetric-split-view-insets", "duo-vertical-strip-axis", "posture-driven-adaptation"],
+    "sources": [{ "title": "Apple HIG – Multitasking", "url": "https://developer.apple.com/design/human-interface-guidelines/multitasking" }]
+  },
+  {
+    "id": "ios-duo-subnav-adaptation",
+    "category": "ios-duo",
+    "title": "Sub-navigation inside a hub: drill-down vs segmented filters",
+    "platform": "ios",
+    "problem": "Inside a single tab (like Work, Settings, or Pull Requests), users switch between sub-views and open a detail item. When should you use drill-down vs segmented controls vs custom glass scope bars?",
+    "bad": {
+      "title": "Custom floating glass scope bar & overloaded title menu",
+      "description": "Separate settings sections are crammed into a non-standard floating glass scope bar above the list, or hidden inside the navigation title menu (which HIG reserves for document actions like Rename/Export).",
+      "why": [
+        "Custom glass scope bars don't adapt cleanly to Duo's narrow Closed display or 3-column Open layout.",
+        "Overloading the title menu for navigation breaks Apple HIG semantics and hides destinations.",
+        "Forces users to hunt for sub-pages instead of using familiar iOS Mail/Settings idioms."
+      ]
+    },
+    "good": {
+      "title": "Drill-down for separate pages; segmented control for filters of one list",
+      "description": "Switch between Settings (separate pages → drill-down: pages list when closed, 3-column pages | list | detail when open) and Pull Requests (filters of one list → segmented control 'Needs you · Mine · All' collapsing to a menu when narrow).",
+      "why": [
+        "Matches Apple's exact semantic split: peer pages use NavigationSplitView drill-down; list filters use segmented controls.",
+        "Every posture (Normal iPhone, Duo Closed, Duo Open) gets an idiomatic, zero-custom-chrome layout.",
+        "System sidebar toggle lets detail expand full-width when reading code diffs or long threads."
+      ]
+    },
+    "approaches": [
+      { "name": "Drill-down (NavigationSplitView)", "when": "Separate pages or distinct collections (Mailboxes, Settings, Workspaces)", "tradeoffs": "Best for 4+ distinct destinations; opens to 3 columns when unfolded." },
+      { "name": "Segmented control → menu fallback", "when": "2–4 filters of one shared list (Needs you · Mine · All)", "tradeoffs": "Fast 1-tap switching; gracefully falls back to a menu when narrow." },
+      { "name": "Searchable scope bar", "when": "Filtering only inside an active search session", "tradeoffs": "Use only within .searchable(), never as persistent top-level nav." }
+    ],
+    "principles": ["posture-driven-adaptation", "recognition-over-recall", "consistency-and-standards"],
+    "sources": [{ "title": "DuoKit SubNavListDetail & Apple HIG", "url": "https://developer.apple.com/design/human-interface-guidelines/segmented-controls" }]
+  }
+]

@@ -1,0 +1,194 @@
+[
+  {
+    "id": "ios-lg-control-not-content",
+    "category": "ios-liquid-glass",
+    "title": "Liquid Glass on controls, never on content cards",
+    "platform": "ios",
+    "problem": "You are updating an iOS workspace app to Liquid Glass. Where should glass surfaces be applied so the screen feels modern without turning into unreadable frosted soup?",
+    "bad": {
+      "title": "Glass stacked on glass on glass",
+      "description": "Every list card, status badge, header, and tab bar uses translucent blurred glass over a colorful gradient wallpaper. Text inside cards loses contrast as content scrolls behind it, and controls blend into the cards.",
+      "why": [
+        "Stacking glass on glass destroys figure-ground separation: users cannot tell navigation chrome from scrollable content.",
+        "Translucent cards over busy backgrounds drop body text contrast below 4.5:1.",
+        "Every surface competes for attention, making the floating toolbar feel heavy instead of weightless."
+      ]
+    },
+    "good": {
+      "title": "Opaque content layer under a floating Liquid Glass control layer",
+      "description": "Cards and list rows sit on crisp opaque surfaces with clean spacing. Only the floating top toolbar capsules, primary compose pill, and floating bottom tab bar use Liquid Glass, letting content glide cleanly underneath.",
+      "why": [
+        "Clear two-layer hierarchy: opaque content stays 100% legible while floating glass controls hover unmistakably above it.",
+        "Matches Apple's .glassEffect() / .buttonStyle(.glass) architecture and saves GPU overdraw.",
+        "Controls stand out immediately without heavy drop shadows or opaque chrome bars."
+      ]
+    },
+    "approaches": [
+      { "name": "Two-layer Liquid Glass (standard)", "when": "Any content-first iOS app (feeds, mail, docs, tasks)", "tradeoffs": "Best legibility and native feel; requires keeping card surfaces solid." },
+      { "name": "Clear glass over full-bleed media", "when": "Photos, maps, and video players with rich imagery behind controls", "tradeoffs": "Needs a subtle edge dimming scrim so icons stay legible over bright highlights." },
+      { "name": "Reduced-transparency opaque fallback", "when": "Accessibility Reduce Transparency or Increase Contrast is active", "tradeoffs": "Drops refraction in favor of solid surfaces + 1px hairline borders; must be tested." }
+    ],
+    "principles": ["glass-for-controls-not-content", "no-glass-on-glass", "figure-ground", "reduce-transparency-parity"],
+    "sources": [{ "title": "Apple HIG – Materials", "url": "https://developer.apple.com/design/human-interface-guidelines/materials" }]
+  },
+  {
+    "id": "ios-lg-floating-tab-search",
+    "category": "ios-liquid-glass",
+    "title": "Floating Liquid Glass tab bar with detached search",
+    "platform": "ios",
+    "problem": "An iOS app has 4 primary sections plus search, and users scroll long feeds. How should the bottom tab bar and search entry behave in Liquid Glass?",
+    "bad": {
+      "title": "Edge-to-edge opaque tab bar blocking the feed",
+      "description": "A heavy full-width opaque bottom bar pins 5 crowded tabs including Search, never minimizes on scroll, and eats 84pt of vertical reading space at all times.",
+      "why": [
+        "Wastes vertical viewport height during long reading or browsing sessions.",
+        "Cramming Search into an ordinary tab hides the system's dedicated floating search pattern.",
+        "Feels like an older iOS 16 bar bolted onto an iOS 26/27 app."
+      ]
+    },
+    "good": {
+      "title": "Floating glass tab capsule + detached search pill that minimizes on scroll",
+      "description": "The 4 primary destinations sit in a floating Liquid Glass capsule inset from the screen edges, paired with a separate circular glass Search pill on the trailing side. Scrolling down smoothly minimizes the bar into a compact pill.",
+      "why": [
+        "Detached Search (Tab(role: .search)) is immediately reachable by the right thumb without crowding primary tabs.",
+        "Minimizing on scroll (.tabBarMinimizeBehavior(.onScrollDown)) reclaims screen height while keeping navigation 1 tap away.",
+        "Content flows visibly beneath the inset capsule, reinforcing spatial depth."
+      ]
+    },
+    "approaches": [
+      { "name": "Floating capsule + detached search pill", "when": "3–4 peer destinations plus frequent search", "tradeoffs": "Native iOS 26+ idiom; keep tab labels short so the capsule stays balanced." },
+      { "name": "Sidebar-adaptable TabView", "when": "Apps that also run on iPad or iPhone Duo inner display", "tradeoffs": "Promotes cleanly to a floating sidebar on regular width with zero extra code." },
+      { "name": "Fixed compact bar (no minimize)", "when": "Short non-scrolling utility screens or live toolbars", "tradeoffs": "Avoids motion on screens that barely scroll." }
+    ],
+    "principles": ["concentric-chrome-geometry", "glass-for-controls-not-content", "fitts-law"],
+    "sources": [{ "title": "Apple HIG – Tab Bars", "url": "https://developer.apple.com/design/human-interface-guidelines/tab-bars" }]
+  },
+  {
+    "id": "ios-lg-legibility-tint",
+    "category": "ios-liquid-glass",
+    "title": "Glass tint restraint & legibility over busy media",
+    "platform": "ios",
+    "problem": "Floating glass buttons sit over scrolling photos and colored banners. How do you keep icons legible and highlight the primary action without turning the toolbar into a rainbow?",
+    "bad": {
+      "title": "Tinted rainbow pills and low-contrast clear glass",
+      "description": "Every toolbar button is tinted a different saturated color (blue Back, purple Filter, green Share, orange More), while a clear glass caption sits directly over a bright white photo highlight with no scrim.",
+      "why": [
+        "When every glass button is tinted, the primary action loses prominence (Von Restorff failure).",
+        "Clear glass over bright photography drops icon/text contrast below 3:1.",
+        "Saturated tint fills fight the underlying media instead of adapting to it."
+      ]
+    },
+    "good": {
+      "title": "Neutral glass for navigation, one prominent tint, subtle edge scrim",
+      "description": "Back, Share, and More use neutral adaptive Liquid Glass over a soft top edge feathering scrim. Only the single primary action ('Save') uses .buttonStyle(.glassProminent) with the brand accent tint.",
+      "why": [
+        "One prominent tinted pill gives the eye an unmistakable primary target.",
+        "Neutral glass + soft edge scrim guarantees ≥ 4.5:1 contrast over both bright and dark imagery.",
+        "Matches Apple's tint restraint rules and survives Reduce Transparency cleanly."
+      ]
+    },
+    "approaches": [
+      { "name": "Neutral glass + 1 prominent accent pill", "when": "Toolbars and sheets with one clear commit action", "tradeoffs": "Clear hierarchy; resists feature teams adding 'just one more' colored button." },
+      { "name": "Adaptive scroll-edge dimming scrim", "when": "Full-bleed photos, maps, or hero headers scrolling behind glass", "tradeoffs": "Preserves edge-to-edge feel while guaranteeing contrast on bright frames." },
+      { "name": "High-contrast opaque fallback", "when": "Reduce Transparency / Increase Contrast is enabled", "tradeoffs": "Switches glass to solid surface + 1px border automatically." }
+    ],
+    "principles": ["glass-tint-scarcity", "reduce-transparency-parity", "von-restorff"],
+    "sources": [{ "title": "Apple HIG – Materials", "url": "https://developer.apple.com/design/human-interface-guidelines/materials" }]
+  },
+  {
+    "id": "ios-lg-concentric-chrome",
+    "category": "ios-liquid-glass",
+    "title": "Concentric corner radii on floating sheets and pills",
+    "platform": "ios",
+    "problem": "A floating bottom card and its inner buttons sit inside a modern rounded iPhone screen. How should radii and edge margins relate to the display corners?",
+    "bad": {
+      "title": "Mismatched sharp corners jammed against the bezel",
+      "description": "A floating sheet uses an 8px border-radius with 4px outer margin against the 41px screen corner, and its inner button repeats the same 8px radius, creating awkward visual pinching at every corner.",
+      "why": [
+        "Non-concentric radii create uneven wedge-shaped gaps between the display bezel, sheet, and inner controls.",
+        "Tight 4px outer margins collide with the curved display corners on modern iPhones.",
+        "Breaks the organic, machined geometry that defines Liquid Glass."
+      ]
+    },
+    "good": {
+      "title": "Concentric nesting: inner radius = outer radius − padding",
+      "description": "The floating glass sheet sits 10px inside the 41px display corner with a 31px concentric radius, and its inner action capsule sits 10px inside that with a 21px (or full capsule) radius.",
+      "why": [
+        "Parallel curves keep an even ribbon of breathing room from bezel → sheet → control.",
+        "Feels native to iOS 26/27 hardware geometry without needing extra borders.",
+        "Eliminates corner clipping near the home indicator and curved screen edges."
+      ]
+    },
+    "approaches": [
+      { "name": "Strict concentric math (inner = outer − pad)", "when": "Floating sheets, grouped cards, and inset containers", "tradeoffs": "Requires knowing container padding; CSS/SwiftUI ContainerRelativeShape automates it." },
+      { "name": "Capsule pills inside rounded containers", "when": "Buttons, search bars, and floating toolbars", "tradeoffs": "Capsules harmonize naturally with any large outer radius." },
+      { "name": "Full-bleed attached sheet", "when": "Standard bottom sheets anchored to the bottom edge", "tradeoffs": "Top corners use large sheet radius while bottom corners match the device screen." }
+    ],
+    "principles": ["concentric-chrome-geometry", "concentric-radii"],
+    "sources": [{ "title": "Apple HIG – Layout", "url": "https://developer.apple.com/design/human-interface-guidelines/layout" }]
+  },
+  {
+    "id": "ios-lg-morphing-container",
+    "category": "ios-liquid-glass",
+    "title": "Grouping sibling controls in a GlassEffectContainer",
+    "platform": "ios",
+    "problem": "A toolbar has related actions (Bold, Italic, Link) plus an expandable contextual menu. Should each button be an isolated glass bubble or share a unified glass container?",
+    "bad": {
+      "title": "Disconnected glass bubbles with competing shadows",
+      "description": "Five separate circular glass buttons float with uneven gaps, each casting its own blur and shadow, and tapping More spawns a jarring detached rectangle.",
+      "why": [
+        "Isolated bubbles visually fragment related actions (violates Gestalt Proximity / Common Region).",
+        "Separate blur passes cost more GPU work and create harsh overlapping edges.",
+        "No spatial continuity when expanding or toggling secondary tools."
+      ]
+    },
+    "good": {
+      "title": "Unified GlassEffectContainer with fluid capsule grouping",
+      "description": "Related formatting tools live inside one shared Liquid Glass capsule (GlassEffectContainer) with a single coherent refraction surface; tapping More smoothly expands the capsule to reveal secondary tools.",
+      "why": [
+        "One shared glass capsule communicates functional grouping immediately.",
+        "Expanding in-place preserves spatial origin and feels fluid and physical.",
+        "Reduces visual noise from 5 competing chrome shapes to 1 calm pill."
+      ]
+    },
+    "approaches": [
+      { "name": "Shared GlassEffectContainer capsule", "when": "2–5 related toolbar actions or toggle groups", "tradeoffs": "Cleanest visual rhythm; keep group under 5 items before overflowing." },
+      { "name": "Split primary + secondary capsules", "when": "One primary commit action sits beside 2–3 utility actions", "tradeoffs": "Separates primary CTA from utilities without scattering individual buttons." },
+      { "name": "Morphing FAB → action sheet", "when": "Single create button expands into 3–4 creation types", "tradeoffs": "High delight; ensure instant fallback under Reduce Motion." }
+    ],
+    "principles": ["no-glass-on-glass", "gestalt-common-region", "glass-for-controls-not-content"],
+    "sources": [{ "title": "Apple SwiftUI – GlassEffectContainer", "url": "https://developer.apple.com/documentation/swiftui/" }]
+  },
+  {
+    "id": "ios-lg-reduce-transparency",
+    "category": "ios-liquid-glass",
+    "title": "Reduce Transparency & Increase Contrast fallback",
+    "platform": "ios",
+    "problem": "A user enables Reduce Transparency or Increase Contrast in iOS Accessibility settings. What happens to your Liquid Glass bars and floating pills?",
+    "bad": {
+      "title": "Hardcoded opacity blur that ignores accessibility settings",
+      "description": "Custom frosted bars keep `backdrop-filter: blur(18px)` at 55% opacity even when Reduce Transparency is on, leaving busy text bleeding through behind toolbar icons.",
+      "why": [
+        "Users enable Reduce Transparency specifically because translucent blur triggers visual fatigue or makes text unreadable.",
+        "Ignoring the OS preference breaks trust and fails iOS accessibility review.",
+        "Without a fallback border, opaque bars can merge invisibly into the page background."
+      ]
+    },
+    "good": {
+      "title": "Crisp opaque surface + 1px hairline border under Reduce Transparency",
+      "description": "Toggle Reduce Transparency: every Liquid Glass capsule switches cleanly to a solid high-contrast surface with a 1px `--line-strong` border and crisp ink, maintaining exact layout geometry and zero bleed-through.",
+      "why": [
+        "Guarantees 7:1+ contrast with zero background visual noise.",
+        "Preserves identical hit targets, radii, and layout — nothing jumps.",
+        "Respects both `@Environment(\\.accessibilityReduceTransparency)` in SwiftUI and `@media (prefers-reduced-transparency: reduce)` on the web."
+      ]
+    },
+    "approaches": [
+      { "name": "System .glassEffect() automatic fallback", "when": "Native SwiftUI / UIKit apps using Apple's glass APIs", "tradeoffs": "Free automatic compliance; still test in Simulator with Reduce Transparency on." },
+      { "name": "Token-swapped opaque surface + 1px border", "when": "Custom chrome or web/hybrid Liquid Glass components", "tradeoffs": "Requires an explicit media query or environment check, but gives exact contrast control." },
+      { "name": "Opaque-first with progressive glass enhancement", "when": "Content-heavy reading apps where legibility is paramount", "tradeoffs": "Safest baseline; glass is layered only when supported and permitted." }
+    ],
+    "principles": ["reduce-transparency-parity", "wcag-contrast", "glass-for-controls-not-content"],
+    "sources": [{ "title": "Apple HIG – Accessibility", "url": "https://developer.apple.com/design/human-interface-guidelines/accessibility" }]
+  }
+]

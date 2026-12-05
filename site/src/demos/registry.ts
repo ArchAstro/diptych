@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 
-export type FrameKind = "browser" | "iphone" | "android" | "phone-web";
+export type FrameKind = "browser" | "iphone" | "android" | "phone-web" | "duo";
 
 export interface DemoModule {
   Bad: ComponentType;

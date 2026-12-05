@@ -29,6 +29,9 @@ export function DeviceFrame({
   if (kind === "browser") {
     return <BrowserFrame height={height} url={url}>{children}</BrowserFrame>;
   }
+  if (kind === "duo") {
+    return <DuoFrame height={height}>{children}</DuoFrame>;
+  }
   return <PhoneFrame kind={kind}>{children}</PhoneFrame>;
 }
 
@@ -67,6 +70,34 @@ function BrowserFrame({ children, height, url }: { children: ReactNode; height: 
           </div>
         </div>
       </div>
+  );
+}
+
+function DuoFrame({ children, height = 400 }: { children: ReactNode; height?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const DUO_W = 540;
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const measure = (w: number) => setScale(w > 0 && w < DUO_W ? w / DUO_W : 1);
+    measure(el.getBoundingClientRect().width);
+    const ro = new ResizeObserver(([e]) => measure(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  const scaled = scale < 1;
+  return (
+    <div className="df df--duo">
+      <div ref={ref} className="df-duo__screen" style={{ height: height * scale }}>
+        <div
+          className="dk dk-ios dk-duo"
+          style={scaled ? { width: DUO_W, height, transform: `scale(${scale})`, transformOrigin: "0 0" } : { height }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
   );
 }
 

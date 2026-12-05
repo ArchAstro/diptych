@@ -17,6 +17,8 @@ export const CATEGORIES: Category[] = [
   { slug: "systems", index: "13", name: "Design Systems", blurb: "Tokens, components and governance that keep a hundred screens feeling like one product." },
   { slug: "motion", index: "14", name: "Motion", blurb: "Easing, timing, choreography and the techniques that make movement explain instead of decorate." },
   { slug: "craft", index: "15", name: "Craft & Techniques", blurb: "The moves the best teams and the best agent design skills use to make interfaces feel exceptional." },
+  { slug: "ios-liquid-glass", index: "16", name: "iOS Liquid Glass", blurb: "Floating control chrome, concentric geometry, tint restraint and Reduce Transparency parity." },
+  { slug: "ios-duo", index: "17", name: "iPhone Duo vs iPhone", blurb: "Postures, folds, vertical trailing strips, 50/50 split views and adaptive iOS chrome." },
 ];
 
 export const PLATFORM_LABEL: Record<string, string> = {

@@ -1,0 +1,230 @@
+/* Shared iPhone Duo vs Normal iPhone demo primitives */
+.duo-stage {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #f2f2f7;
+  color: #111318;
+  font-family: -apple-system, "SF Pro Text", system-ui, sans-serif;
+  overflow: hidden;
+}
+.duo-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 10px;
+  background: #e5e7eb;
+  border-bottom: 1px solid #d1d5db;
+  font-size: 10.5px;
+  flex: none;
+  z-index: 20;
+}
+.duo-seg {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 999px;
+  background: #d1d5db;
+}
+.duo-seg button {
+  border: 0;
+  background: transparent;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #374151;
+  cursor: pointer;
+}
+.duo-seg button.is-on {
+  background: #fff;
+  color: #111318;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+}
+.duo-canvas {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  overflow: hidden;
+}
+.duo-canvas--col {
+  flex-direction: column;
+}
+/* Visual fold crease */
+.duo-fold-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgb(15 23 42 / 0.14) 45%, rgb(255 255 255 / 0.6) 50%, rgb(15 23 42 / 0.14) 55%, transparent);
+  pointer-events: none;
+  z-index: 15;
+}
+.duo-fold-h {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 14px;
+  transform: translateY(-50%);
+  background: linear-gradient(180deg, transparent, rgb(15 23 42 / 0.16) 45%, rgb(255 255 255 / 0.6) 50%, rgb(15 23 42 / 0.16) 55%, transparent);
+  pointer-events: none;
+  z-index: 15;
+}
+.duo-fold-badge {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgb(15 23 42 / 0.72);
+  color: #fff;
+  font-size: 9px;
+  font-family: ui-monospace, monospace;
+  letter-spacing: 0.04em;
+  z-index: 16;
+  pointer-events: none;
+}
+.duo-fold-badge--h {
+  top: 50%;
+  left: auto;
+  right: 8px;
+  transform: translateY(-50%);
+}
+/* Vertical Liquid Glass strip (Duo signature chrome) */
+.duo-strip {
+  width: 48px;
+  flex: none;
+  margin: 6px;
+  padding: 6px 4px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.85);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  z-index: 12;
+}
+.duo-strip__time {
+  font-size: 10px;
+  font-weight: 700;
+  color: #111318;
+  padding: 2px 0;
+}
+.duo-strip__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #374151;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.duo-strip__btn.is-on {
+  background: rgb(37 99 235 / 0.14);
+  color: #1d4ed8;
+}
+.duo-strip__btn--primary {
+  background: #2563eb;
+  color: #fff;
+  box-shadow: 0 2px 8px rgb(37 99 235 / 0.35);
+}
+.duo-strip__spacer { flex: 1; }
+.duo-sidebar {
+  width: 142px;
+  flex: none;
+  margin: 8px 0 8px 8px;
+  padding: 10px 8px;
+  border-radius: 18px;
+  background: rgb(255 255 255 / 0.78);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgb(255 255 255 / 0.9);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.07);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.duo-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 0;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #374151;
+  text-align: left;
+  cursor: pointer;
+}
+.duo-sidebar__item.is-on {
+  background: rgb(37 99 235 / 0.13);
+  color: #1d4ed8;
+}
+.duo-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  font-size: 11.5px;
+}
+.duo-card h4 {
+  margin: 0 0 3px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+}
+.duo-card p {
+  margin: 0;
+  color: #5b6270;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.duo-warn-box {
+  outline: 2px dashed #dc2626;
+  outline-offset: -2px;
+  background: #fef2f2 !important;
+}
+.duo-warn-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+}
+.duo-ok-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 9.5px;
+  font-weight: 700;
+  font-family: ui-monospace, monospace;
+}
+.duo-phone-shell {
+  width: 218px;
+  margin: 8px auto;
+  border-radius: 22px;
+  background: #f2f2f7;
+  border: 2px solid #9ca3af;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+}

@@ -51,6 +51,32 @@
   overflow: hidden;
 }
 
+/* ── iPhone Duo (open/foldable hardware bezel) ───────── */
+.df--duo {
+  width: 100%;
+  padding: 10px;
+  border-radius: 34px;
+  background: linear-gradient(145deg, oklch(0.32 0.01 260), oklch(0.18 0.01 260));
+  box-shadow:
+    var(--shadow-3),
+    inset 0 0 0 1.5px oklch(0.5 0.01 260),
+    inset 0 0 0 3px oklch(0.15 0.01 260);
+}
+.df-duo__screen {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #f5f5f7;
+  transform: translateZ(0);
+  clip-path: inset(0 round 24px);
+}
+.df--duo * {
+  scrollbar-width: none;
+}
+.df--duo *::-webkit-scrollbar {
+  display: none;
+}
+
 /* ── Phone ───────────────────────────────────────────── */
 .df--phone {
   width: 300px;

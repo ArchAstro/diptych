@@ -15,6 +15,7 @@ const GROUPS: { key: string; name: string; blurb: string }[] = [
   { key: "systems", name: "Design systems", blurb: "Tokens, component APIs, theming and governance." },
   { key: "motion", name: "Motion", blurb: "Physics, easing, choreography, frequency budgets and reduced motion." },
   { key: "craft", name: "Craft & anti-slop", blurb: "Finishing details, restraint, perceived speed and taste." },
+  { key: "ios", name: "iOS, Liquid Glass & Duo", blurb: "Floating control chrome, fold reserved regions, vertical strips and posture adaptation." },
   { key: "other", name: "Other principles", blurb: "Patterns of thought from interaction design practice." },
 ];
 

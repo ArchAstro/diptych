@@ -55,6 +55,7 @@ Load the specific skill(s) that match the components you are touching:
 | Token architecture, component APIs, icon sets, docs, governance | `diptych-systems` |
 | Easing, durations, springs, FLIP, choreography, reduced motion | `diptych-motion` |
 | Spinner delay, focus after delete, scroll restore, prefetch, tooltips | `diptych-craft` |
+| Native iOS 26/27 Liquid Glass, iPhone Duo postures, folds & vertical strips | `diptych-ios` |
 
 ## References (load on demand)
 
