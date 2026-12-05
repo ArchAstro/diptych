@@ -26,7 +26,7 @@ research/                 ← all research, written down with sources
   17-ios-liquid-glass.md     iOS 26/27 Liquid Glass: control vs content, concentric chrome, legibility
   18-iphone-duo.md           iPhone Duo vs normal iPhone: postures, folds, vertical strips, Split View
   principles*.json           181 principles across 8 files (ids unique, referenced by scenarios)
-  scenarios/*.json           184 atomic scenarios: problem, bad, good, 3 proven approaches, principles, sources
+  scenarios/*.json           185 atomic scenarios: problem, bad, good, 3 proven approaches, principles, sources
   SCHEMA.md                  scenario schema
 
 site/                     ← Vite + React + TS
@@ -38,7 +38,7 @@ skills/                   ← Modular Agent Skill library (18 skills, `npx skill
   README.md               skill index & `npx skills` install instructions
   diptych-design/         router + build workflow + craft floor + anti-slop + 181 principles
   diptych-review/         adversarial P0–P3 design review rubric + worked self-audit
-  diptych-ios/            iOS 26/27 Liquid Glass + iPhone Duo vs Normal iPhone (16 scenarios)
+  diptych-ios/            iOS 26/27 Liquid Glass + iPhone Duo vs Normal iPhone (17 scenarios)
   diptych-<domain>/       15 self-contained web/cross-platform domain skills (168 scenarios + guides)
 scripts/
   build-skills.mjs        regenerates domain skills & references from research/

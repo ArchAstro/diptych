@@ -1,6 +1,6 @@
 # Diptych Design Skill Library
 
-A modular, progressive-disclosure skill library distilled from **18 research guides**, **181 HCI/design principles**, and **184 interactive Bad vs Good scenarios** covering complex, multi-user web apps and native iOS 26/27 Liquid Glass + iPhone Duo experiences.
+A modular, progressive-disclosure skill library distilled from **18 research guides**, **181 HCI/design principles**, and **185 interactive Bad vs Good scenarios** covering complex, multi-user web apps and native iOS 26/27 Liquid Glass + iPhone Duo experiences.
 
 Built using the skill-authoring standards in `research/16-agent-design-skills.md`: trigger-rich routing descriptions, non-negotiable mechanical floors separated from taste, concrete Don't → Do pairs, exact mechanical numbers, and on-demand reference files.
 
@@ -35,7 +35,7 @@ skills/
 |---|---|---:|---|
 | `diptych-design` | Router & build workflow | — | Building or redesigning any UI surface; routes to domain skills |
 | `diptych-review` | Adversarial audit | — | Reviewing a UI, PR, screenshot, or prototype for defects |
-| `diptych-ios` | iOS Liquid Glass & iPhone Duo | 16 | Liquid Glass chrome, Duo vs normal iPhone postures, folds, vertical strips, Split View |
+| `diptych-ios` | iOS Liquid Glass & iPhone Duo | 17 | Liquid Glass chrome, triple-deep TabSection nav, Duo vs normal iPhone postures, folds, vertical strips, Split View |
 | `diptych-foundations` | Interaction psychology | 8 | Affordances, feedback, Hick's/Fitts's/Gestalt laws, undo vs confirm |
 | `diptych-navigation` | Navigation & IA | 14 | Sidebars, tabs, menus, breadcrumbs, command palettes, deep links |
 | `diptych-forms` | Forms & inputs | 14 | Labels, validation timing, errors, pickers, uploads, unsaved changes |

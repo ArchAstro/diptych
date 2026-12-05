@@ -1,4 +1,4 @@
-# iOS Liquid Glass & iPhone Duo — Worked Scenarios (16)
+# iOS Liquid Glass & iPhone Duo — Worked Scenarios (17)
 
 ## Liquid Glass on controls, never on content cards (`ios-lg-control-not-content`)
 **Category:** ios-liquid-glass | **Platform:** ios | **Principles:** `glass-for-controls-not-content`, `no-glass-on-glass`, `figure-ground`, `reduce-transparency-parity` | **Live demo:** `site/src/demos/ios-liquid-glass/ios-lg-control-not-content.tsx`
@@ -165,6 +165,34 @@ Toggle Reduce Transparency: every Liquid Glass capsule switches cleanly to a sol
 | **Opaque-first with progressive glass enhancement** | Content-heavy reading apps where legibility is paramount | Safest baseline; glass is layered only when supported and permitted. |
 
 **Sources:** [Apple HIG – Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility)
+
+---
+
+## Triple-deep menus in Liquid Glass (Domains → Sub-pages → Content) (`ios-lg-triple-deep-nav`)
+**Category:** ios-liquid-glass | **Platform:** ios | **Principles:** `glass-for-controls-not-content`, `no-glass-on-glass`, `posture-driven-adaptation`, `recognition-over-recall` | **Live demo:** `site/src/demos/ios-liquid-glass/ios-lg-triple-deep-nav.tsx`
+
+**Problem:** A complex multi-product app (like Stripe: Payments → Disputes, Billing → Invoices, Developers → Webhooks) has 3 levels: top-level domains, sub-sections, and main content. How do you model this cleanly in Liquid Glass without stacking glass bars?
+
+### ✕ Don't — Stacked glass bars + nested accordion drawer
+A floating glass bottom tab bar holds top-level domains, a second floating glass pill strip at the top scrolls sub-sections horizontally, and a third glass filter bar floats below that — burying the main content under three competing translucent layers.
+- ✕ Stacking three floating glass chrome layers steals ~40% of the screen and violates 'never stack glass on glass'.
+- ✕ Horizontal scrolling sub-nav pills hide sibling destinations off-screen and fail to adapt when unfolded.
+- ✕ Users lose spatial orientation between domain (L1), sub-section (L2), and content (L3).
+
+### ✓ Do — Single Liquid Glass TabSection sidebar (open) → clean drill-down stack (compact)
+Toggle Open (Duo/iPad) vs Compact (iPhone): on regular width, one floating Liquid Glass sidebar uses collapsible TabSection headers (Payments, Billing, Developers) with sub-pages nested inside, beside an opaque L3 main content canvas. On compact width, the floating glass tab bar (plus detached Search) opens a clean drill-down list → detail stack with zero stacked glass bars.
+- ✓ All navigation lives in ONE Liquid Glass layer while L3 main content stays crisp and opaque.
+- ✓ Collapsible TabSections expose L1 domains and L2 sub-pages simultaneously in 1 tap on wide screens.
+- ✓ Identical SwiftUI TabView(.sidebarAdaptable) + TabSection hierarchy adapts automatically from iPhone to iPhone Duo and iPad.
+
+### Proven approaches
+| Approach | Use when | Trade-offs |
+|---|---|---|
+| **TabView(.sidebarAdaptable) + TabSection (recommended)** | Multi-product SaaS apps (Stripe, Linear, GitHub) with 3–6 domains and 2–5 sub-pages each | Single native glass sidebar when wide; clean tab + drill-down when compact. Keep section depth to 2 levels inside the sidebar. |
+| **3-column NavigationSplitView (Domains \| List \| Detail)** | Email, docs, or settings where users constantly scan lists alongside details | Great for rapid list triage; collapses to a 3-deep push stack when compact. |
+| **Top-level tabs + detached Search jump** | Compact phones where power users jump directly to deep sub-pages (e.g. 'Webhooks') | Tab(role: .search) bypasses 2 taps of drill-down without adding chrome. |
+
+**Sources:** [Apple HIG – Sidebars & Tab Bars](https://developer.apple.com/design/human-interface-guidelines/sidebars) · [SwiftUI – TabSection & sidebarAdaptable](https://developer.apple.com/documentation/swiftui/tabsection)
 
 ---
 

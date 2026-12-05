@@ -61,6 +61,16 @@ Companion files: [principles-ios.json](./principles-ios.json) · [scenarios/ios-
 
 ---
 
+## 5. Triple-Deep Navigation (Domains → Sub-Pages → Main Content)
+
+Complex multi-product apps (like Stripe: `Payments → Disputes → Dispute #418`, `Billing → Invoices → INV-204`, `Developers → Webhooks`) have **three levels**: top-level domains (L1), sub-sections within a domain (L2), and the main content/detail canvas (L3).
+
+- **Regular width (iPhone Duo Open / iPad):** Use `TabView` with `.tabViewStyle(.sidebarAdaptable)` and `TabSection` groups. A **single floating Liquid Glass sidebar** hosts collapsible L1 section headers with L2 items nested inside, while the **opaque main content canvas** (L3 list + detail) fills the remaining space cleanly. Never stack a horizontal glass sub-tab bar on top of a glass sidebar.
+- **Compact width (Normal iPhone / Duo Closed):** The same `TabView` + `NavigationStack` collapses cleanly: the floating glass tab bar (or Duo trailing strip) holds the 3–4 primary domains (plus detached `Tab(role: .search)` to jump straight to any L2/L3 page), and tapping a domain opens its L2 sub-pages as a clean drill-down list before pushing L3 content.
+- **Keep navigation in one glass layer:** Never stack a glass tab bar + glass sub-nav pill strip + glass filter bar over scrolling content.
+
+---
+
 ## Sources
 - Apple Human Interface Guidelines — Materials & Liquid Glass: https://developer.apple.com/design/human-interface-guidelines/materials
 - Apple Human Interface Guidelines — Tab Bars & Toolbars: https://developer.apple.com/design/human-interface-guidelines/tab-bars
