@@ -25,7 +25,23 @@ function SpecMock({ side, tone }: { side: Scenario["bad"]; tone: "bad" | "good" 
   );
 }
 
-function Pane({ s, tone, fig, demo, loading }: { s: Scenario; tone: "bad" | "good"; fig: string; demo?: DemoModule; loading: boolean }) {
+function Pane({
+  s,
+  tone,
+  fig,
+  demo,
+  loading,
+  err,
+  onRetry,
+}: {
+  s: Scenario;
+  tone: "bad" | "good";
+  fig: string;
+  demo?: DemoModule;
+  loading: boolean;
+  err: boolean;
+  onRetry: () => void;
+}) {
   const [nonce, setNonce] = useState(0);
   const side = s[tone];
   const Comp = demo ? (tone === "bad" ? demo.Bad : demo.Good) : null;
@@ -58,6 +74,11 @@ function Pane({ s, tone, fig, demo, loading }: { s: Scenario; tone: "bad" | "goo
             <DemoBoundary key={nonce}>
               <Comp key={nonce} />
             </DemoBoundary>
+          ) : err ? (
+            <div className="demo-error" role="alert">
+              <p>Couldn’t load this interactive demo.</p>
+              <button type="button" className="btn" onClick={onRetry}>Retry</button>
+            </div>
           ) : loading ? (
             <div className="demo-loading" role="status" aria-label="Loading demo" />
           ) : (
@@ -80,19 +101,29 @@ function Pane({ s, tone, fig, demo, loading }: { s: Scenario; tone: "bad" | "goo
 export function Diptych({ s, capture = false, onReady }: { s: Scenario; capture?: boolean; onReady?: (ok: boolean) => void }) {
   const [view, setView] = useState<"bad" | "good">("bad");
   const [demo, setDemo] = useState<DemoModule | undefined>(() => cachedDemo(s.id));
-  const loading = !demo && hasDemo(s.id);
+  const [err, setErr] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const loading = !demo && !err && hasDemo(s.id);
   useEffect(() => {
     let live = true;
     setDemo(cachedDemo(s.id));
-    loadDemo(s.id).then((m) => {
-      if (!live) return;
-      setDemo(m);
-      onReady?.(!!m);
-    });
+    setErr(false);
+    loadDemo(s.id)
+      .then((m) => {
+        if (!live) return;
+        setDemo(m);
+        onReady?.(!!m);
+      })
+      .catch(() => {
+        if (!live) return;
+        setErr(true);
+        onReady?.(false);
+      });
     return () => {
       live = false;
     };
-  }, [s.id]);
+  }, [s.id, attempt]);
+  const retry = () => setAttempt((a) => a + 1);
   const hint = demo?.meta?.hint;
   const fig = `${Number(categoryOf(s.category)?.index ?? 0)}.${scenariosIn(s.category).findIndex((x) => x.id === s.id) + 1}`;
   return (
@@ -146,8 +177,8 @@ export function Diptych({ s, capture = false, onReady }: { s: Scenario; capture?
       </div>}
       {capture && hint && <p className="diptych-hint capture-hint"><span className="diptych-hint__icon" aria-hidden>↳</span> {hint}</p>}
       <div className={`diptych ${capture ? "diptych--capture" : ""}`} data-view={view}>
-        <Pane s={s} tone="bad" fig={fig} demo={demo} loading={loading} />
-        <Pane s={s} tone="good" fig={fig} demo={demo} loading={loading} />
+        <Pane s={s} tone="bad" fig={fig} demo={demo} loading={loading} err={err} onRetry={retry} />
+        <Pane s={s} tone="good" fig={fig} demo={demo} loading={loading} err={err} onRetry={retry} />
       </div>
     </div>
   );

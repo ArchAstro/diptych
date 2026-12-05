@@ -113,6 +113,14 @@
   color: var(--ink-2);
   text-decoration: none;
 }
+@media (pointer: coarse) {
+  .rdoc__mobile-toc summary,
+  .rdoc__mobile-toc a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+}
 @media (max-width: 1000px) {
   .rdoc__grid { grid-template-columns: 1fr; }
   .rdoc__toc { display: none; }

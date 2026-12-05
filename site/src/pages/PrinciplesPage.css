@@ -74,6 +74,14 @@
   cursor: pointer;
   text-decoration: underline;
 }
+@media (pointer: coarse) {
+  .principle__more {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 8px;
+  }
+}
 .principle__used .eyebrow { margin-right: 4px; }
 .principle__src { color: var(--ink-3); font-size: 12px; text-decoration: underline; align-self: flex-start; }
 @media (hover: hover) and (pointer: fine) {

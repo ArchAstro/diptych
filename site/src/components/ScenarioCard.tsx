@@ -4,7 +4,7 @@ import { PLATFORM_LABEL } from "../lib/data";
 import { hasDemo } from "../demos/registry";
 import "./ScenarioCard.css";
 
-export function ScenarioCard({ s, i = 0, headingLevel = "h3" }: { s: Scenario; i?: number; headingLevel?: "h2" | "h3" }) {
+export function ScenarioCard({ s, i = 0, headingLevel = "h3" }: { s: Scenario; i?: number; headingLevel?: "h2" | "h3" | "h4" }) {
   const live = hasDemo(s.id);
   const Heading = headingLevel;
   return (

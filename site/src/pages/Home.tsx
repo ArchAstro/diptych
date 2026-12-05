@@ -173,7 +173,7 @@ export function Home() {
               </div>
               <div className="scard-grid">
                 {items.map((s) => (
-                  <ScenarioCard key={s.id} s={s} />
+                  <ScenarioCard key={s.id} s={s} headingLevel="h4" />
                 ))}
               </div>
             </div>

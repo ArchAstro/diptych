@@ -178,7 +178,7 @@
   background: var(--surface);
   color: var(--ink-3);
   min-width: 240px;
-  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease;
 }
 .filterbar__search:focus-within {
   border-color: var(--accent);
