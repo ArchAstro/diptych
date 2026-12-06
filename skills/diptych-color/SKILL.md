@@ -10,9 +10,11 @@ You are applying Diptych's **Color Systems, OKLCH & Contrast** standards.
 1. Author palettes and gradients in OKLCH so lightness steps are perceptually uniform across hues.
 2. Tint neutrals subtly (chroma 0.004–0.015) instead of lifeless pure greys.
 3. Spend one sharp accent color; let neutrals carry 90%+ of the surface.
-4. Verify categorical data-viz and status palettes under deuteranopia/protanopia/tritanopia + pair with patterns/labels.
-5. Compute foreground ink contrast dynamically (WCAG / APCA) for user-generated or tenant brand colors.
-6. Never place grey text on colored surfaces — use a hue-matched low-chroma tint or verified high-contrast white/ink.
+4. Never put the solid accent on status pills, idle indicators or badges; it belongs to the single primary action per viewport.
+5. When changing a palette, screenshot the densest screen and migrate every leftover legacy hue (message bubbles, info banners, embedded widgets); a token swap that leaves old colors on the busiest surface is unfinished.
+6. Verify categorical data-viz and status palettes under deuteranopia/protanopia/tritanopia + pair with patterns/labels.
+7. Compute foreground ink contrast dynamically (WCAG / APCA) for user-generated or tenant brand colors.
+8. Never place grey text on colored surfaces — use a hue-matched low-chroma tint or verified high-contrast white/ink.
 
 ## Don't → Do Quick Reference (10 scenarios)
 

@@ -21,7 +21,7 @@ Triage table columns: `Surface · User-time % · Bucket · Protected behaviors (
 
 ## 2. Capability Parity Ledger (for every PROTECT / TUNE / UNIFY surface)
 
-Written into `design-harness/DESIGN_CONTRACTS.md`, linked from the owning ticket:
+Written into `design-harness/DESIGN_CONTRACTS.md` **as this table**, linked from the owning ticket. A prose bullet list of protected behaviors is not a ledger: each row needs a trigger a script can fire and a state it can assert.
 
 | Capability / Control | Current trigger & location | Edge states & shortcuts | Disposition | Target location |
 |---|---|---|---|---|
@@ -39,5 +39,7 @@ Written into `design-harness/DESIGN_CONTRACTS.md`, linked from the owning ticket
 ## 3. Non-Regression Rules (enforced by the harness)
 
 - Silent feature regression = **P0**. Nothing in the ledger disappears unless marked `DELETE` with user approval.
-- Every ticket owning a ledger surface has a **Parity Check** exit criterion: drive each row live (keyboard + edge states) against **seeded, populated data** and record PASS in the close reason.
+- Every ticket owning a ledger surface has a **Parity Check** exit criterion: drive each row **in the browser** (keyboard + edge states) against **seeded, populated data** and record PASS in the close reason. Unit tests are supporting evidence, not a Parity Check.
 - Unify the grammar, don't dumb down the tool: hide *noise* (redundant borders, duplicate labels, competing accents), never hide primary capabilities behind mystery icons or 3-deep menus.
+- **Collapsing is hiding.** A control the user must act on (answering a question, approving, replying) may not be collapsed by default to save height. If a redesign adds a click before a primary action, that is a ledger row and a user decision, not a layout detail.
+- **One thing, one place.** When the same item appears in two or more places on one screen (inline marker, summary pill, side panel), UNIFY it: pick the home and remove the rest.

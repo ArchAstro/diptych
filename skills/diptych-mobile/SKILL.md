@@ -13,6 +13,8 @@ You are applying Diptych's **Mobile Web, Touch Targets & Safe Areas** standards.
 4. Set mobile form inputs to `≥ 16px` font-size to prevent iOS Safari auto-zoom on focus.
 5. Never hide actions behind `:hover` on touch devices; gate all hover styles with `@media (hover: hover) and (pointer: fine)`.
 6. Prefer bottom sheets over centered modals on phones, and place primary actions in the lower thumb zone.
+7. On phones the primary action (composer, send, approve) is visible without scrolling and never covered by a bottom bar or floating launcher; fixed + sticky chrome stays ≤ 30% of viewport height.
+8. Check compact headers for overlap, not just overflow: at 320 and 390 no control may sit on top of another and the title keeps at least ~12 readable characters. Collapse secondary actions into one overflow menu before shrinking the title.
 
 ## Don't → Do Quick Reference (10 scenarios)
 

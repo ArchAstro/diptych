@@ -41,6 +41,8 @@ When the real stack is cheap to run locally: a `seed:<scenario>` script that wri
 3. **Interactive**: the fixture answers writes, not only reads. A composer that can't send is not a tested composer.
 4. **One switch**: a single query param / env var turns it on; the harness capture script sets it automatically.
 5. **Checked in**: the fixture layer ships with the overhaul PR and becomes the permanent visual-testing substrate (Storybook-free, route-level).
+6. **Never in the production bundle.** The switch must be dead code in a production build: load the fixture module through a dynamic `import()` behind a build-time flag (`import.meta.env.DEV`, `process.env.NODE_ENV !== "production"`, or a dedicated `VITE_FIXTURE` build), never an unconditional import in the app entry. A `?fixture=` param that works in production lets any visitor swap the real API for fake data. **Prove it**: build for production, then confirm the scenario names do not appear in the output (`grep -r "dense-thread" dist/` returns nothing) and that `?fixture=dense` changes nothing. Record the result in the `00-fixtures` close.
+7. **Neutral identities.** Fixture users, orgs and emails are invented (`Ada Example`, `ada@example.test`). Never the real name, handle or email of the user or a teammate.
 
 ## 3. Usability Probes (run on every surface, every viewport — these replace "0 overflows")
 
@@ -56,10 +58,24 @@ Mechanical overflow/contrast/44px checks stay, but each ticket **also** asserts 
 | **Content density** | Visible message/row count at 390×852 ≥ the baseline's count (the overhaul must not show *less*). |
 | **Back/scroll** | Navigate away and Back → scroll position and open dock restored. |
 
+| **No overlap** | No two interactive elements' rects intersect (unless one contains the other), and no interactive element's center is covered by another element. Run it on every header, toolbar and message row. Overflow checks do not catch this: a button drawn on top of its neighbor has zero horizontal overflow. |
+| **Nav collision** | No two children of a header/nav overlap, and no nav label or title is clipped below a readable minimum (`scrollWidth > clientWidth` with fewer than ~12 visible characters is a FAIL). |
+
+Also capture at `1024×768` and `1280×800`: crowded top bars fail between tablet and wide desktop, where the base viewport set has no sample.
+
+### A probe must be able to fail
+The first probes written for this skill included one hard-coded to `pass: true` and a "primary action" selector that matched the first link on the page. They reported 120/120 PASS while the mobile header had one button drawn over another and CI later found four shell regressions.
+1. Use `diptych-review/scripts/probes.mjs` (the sibling skill; shared with reviews) as the implementation; do not re-derive the probes from this table.
+2. Each route declares its **own** `primary:` selector and `job:` steps in `probes.config.json` (kept beside `DESIGN_CONTRACTS.md`). A generic `button, a[href]` fallback is invalid.
+3. **Chrome budget** sums every `position: fixed | sticky` element found in the DOM, not a hand-written list of selectors, so new chrome added by the overhaul is counted.
+4. **Content density** compares against the baseline's `report.json` and fails below it. It is never a constant.
+5. **Mutation check, once per probe**: run it against a deliberately broken state (hide the primary control, add a 400px fixed header, absolutely position one button over another) and confirm it reports FAIL. Log the mutation results in the journal. A probe that has never failed is not evidence.
+6. `can_complete_job` runs at every viewport, not only the largest and smallest.
+
 A failed probe is a **P0** on that ticket. Screenshots from a failed probe still go into the journal, labeled `FAIL`, so the user sees it.
 
 ## 4. What to add to the harness
 
-- `design-journal/capture.mjs` gains `--scenario <name>` and runs every probe, writing `report.json` with per-probe pass/fail per viewport.
+- `design-journal/capture.mjs` gains `--scenario <name>` and `--baseline <dir>`, imports `diptych-review/scripts/probes.mjs`, and runs every probe, writing `report.json` with per-probe pass/fail per viewport. One capture script per run: extend it rather than writing one-off `node -e` browser scripts for each question.
 - `DESIGN_CONTRACTS.md` → *Verification Environment* names the fixture tier, the switch, and the scenario per ticket.
 - Ticket template → `Scenario:` line and probes in Exit Criteria (see `design-harness.md`).

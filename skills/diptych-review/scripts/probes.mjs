@@ -1,0 +1,290 @@
+#!/usr/bin/env node
+/**
+ * Diptych usability probes (Playwright).
+ *
+ * Mechanical checks that an "overflow = 0" pass does not catch: controls drawn
+ * on top of each other, clipped nav labels, chrome eating the viewport, a
+ * primary action that is off-screen or covered, focus hidden behind bars.
+ *
+ * Library:
+ *   import { runProbes } from ".../diptych-review/scripts/probes.mjs";
+ *   const result = await runProbes(page, { primary: "#composer textarea", baseline: { density: 6 }, density: ".message" });
+ *   // result = { pass, probes: [{ name, pass, detail }] }
+ *
+ * CLI (needs `playwright` resolvable from the current directory):
+ *   node probes.mjs --url http://localhost:5173/threads/1?fixture=dense \
+ *     --primary "#composer textarea" [--density ".message" --baseline-density 6] \
+ *     [--viewports 320x800,390x852,669x951,951x669,768x1024,1024x768,1280x800,1440x900] \
+ *     [--themes light,dark] [--out report.json]
+ * Exits 1 when any probe fails.
+ *
+ * Every probe returns FAIL when it cannot measure (missing selector, no rows).
+ * A probe that cannot fail is not evidence: run the mutation check in
+ * `selftest.mjs` after changing this file.
+ */
+
+export const DEFAULT_VIEWPORTS = [
+  "320x800", "390x852", "669x951", "951x669", "768x1024", "1024x768", "1280x800", "1440x900",
+];
+
+/** Runs inside the page. Keep it self-contained: no closures over module scope. */
+function probeInPage(config) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const phone = vw <= 480;
+  const INTERACTIVE =
+    'a[href], button, input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="tab"], [role="link"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
+
+  const visible = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return false;
+    const s = getComputedStyle(el);
+    if (s.visibility === "hidden" || s.display === "none" || Number(s.opacity) === 0) return false;
+    return r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw;
+  };
+  const label = (el) => {
+    const text = (el.getAttribute("aria-label") || el.textContent || el.getAttribute("title") || "").trim().replace(/\s+/g, " ").slice(0, 40);
+    const id = el.id ? `#${el.id}` : "";
+    const cls = typeof el.className === "string" && el.className ? `.${el.className.trim().split(/\s+/)[0]}` : "";
+    return `${el.tagName.toLowerCase()}${id}${cls}${text ? ` "${text}"` : ""}`;
+  };
+  const intersect = (a, b) => {
+    const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    return w > 2 && h > 2 ? w * h : 0;
+  };
+  const probes = [];
+  const add = (name, pass, detail) => probes.push({ name, pass: Boolean(pass), detail });
+
+  // 1. Horizontal overflow.
+  const de = document.documentElement;
+  add("no_horizontal_overflow", de.scrollWidth <= de.clientWidth, { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth });
+
+  // 2. No overlap between interactive controls.
+  const controls = [...document.querySelectorAll(INTERACTIVE)].filter(visible);
+  const overlaps = [];
+  for (let i = 0; i < controls.length && overlaps.length < 20; i++) {
+    for (let j = i + 1; j < controls.length; j++) {
+      const a = controls[i];
+      const b = controls[j];
+      if (a.contains(b) || b.contains(a)) continue;
+      const ra = a.getBoundingClientRect();
+      const rb = b.getBoundingClientRect();
+      const area = intersect(ra, rb);
+      if (!area) continue;
+      const smaller = Math.min(ra.width * ra.height, rb.width * rb.height);
+      if (area / smaller >= 0.15) overlaps.push({ a: label(a), b: label(b), coveredShare: Number((area / smaller).toFixed(2)) });
+    }
+  }
+  // 2b. A control whose center is covered by an unrelated element.
+  const occluded = [];
+  for (const el of controls) {
+    const r = el.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    if (cx < 0 || cy < 0 || cx >= vw || cy >= vh) continue;
+    const top = document.elementFromPoint(cx, cy);
+    if (!top || top === el || el.contains(top) || top.contains(el)) continue;
+    // A label covering its own input, or an overlay that forwards clicks, is fine.
+    if (top.closest("label") && top.closest("label").contains(el)) continue;
+    if (getComputedStyle(top).pointerEvents === "none") continue;
+    occluded.push({ control: label(el), coveredBy: label(top) });
+    if (occluded.length >= 20) break;
+  }
+  add("no_overlap", overlaps.length === 0 && occluded.length === 0, { overlaps, occluded, controlsChecked: controls.length });
+
+  // 3. Nav collision: children of header/nav overlapping, or titles clipped to a stub.
+  const bars = [...document.querySelectorAll('header, nav, [role="banner"], [role="navigation"], [role="toolbar"]')].filter(visible);
+  const collisions = [];
+  const clipped = [];
+  for (const bar of bars) {
+    const kids = [...bar.children].filter(visible);
+    for (let i = 0; i < kids.length; i++) {
+      for (let j = i + 1; j < kids.length; j++) {
+        if (intersect(kids[i].getBoundingClientRect(), kids[j].getBoundingClientRect())) {
+          collisions.push({ bar: label(bar), a: label(kids[i]), b: label(kids[j]) });
+        }
+      }
+    }
+    for (const el of bar.querySelectorAll("h1, h2, h3, a, button, [class*='title']")) {
+      if (!visible(el) || el.children.length > 0) continue;
+      const text = (el.textContent || "").trim();
+      if (text.length < 12 || el.scrollWidth <= el.clientWidth + 1) continue;
+      const visibleChars = Math.floor(text.length * (el.clientWidth / el.scrollWidth));
+      if (visibleChars < (config.minTitleChars ?? 12)) clipped.push({ el: label(el), visibleChars, fullLength: text.length });
+    }
+  }
+  add("nav_collision", collisions.length === 0 && clipped.length === 0, { collisions: collisions.slice(0, 20), clipped: clipped.slice(0, 20) });
+
+  // 4. Chrome budget: every fixed/sticky element, found by computed style.
+  const rows = new Uint8Array(vh);
+  const chrome = [];
+  for (const el of document.querySelectorAll("body *")) {
+    const pos = getComputedStyle(el).position;
+    if (pos !== "fixed" && pos !== "sticky") continue;
+    if (!visible(el)) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < vw * 0.5) continue; // floating buttons are not bars
+    if (pos === "sticky" && r.top > 1 && r.bottom < vh - 1 && !(config.countStickyMidPage ?? false)) continue;
+    const from = Math.max(0, Math.floor(r.top));
+    const to = Math.min(vh, Math.ceil(r.bottom));
+    for (let y = from; y < to; y++) rows[y] = 1;
+    chrome.push({ el: label(el), position: pos, height: Math.round(r.height) });
+  }
+  const chromePx = rows.reduce((a, b) => a + b, 0);
+  const budget = config.chromeBudget ?? (phone ? 0.3 : 0.2);
+  add("chrome_budget", chromePx / vh <= budget, { share: Number((chromePx / vh).toFixed(3)), budget, chrome });
+
+  // 5. Primary action reachable: in the viewport without scrolling, and not covered.
+  if (!config.primary) {
+    add("primary_action_reachable", false, { error: "no `primary` selector declared for this route; a generic fallback is not allowed" });
+  } else {
+    const el = document.querySelector(config.primary);
+    if (!el) {
+      add("primary_action_reachable", false, { error: `selector matched nothing: ${config.primary}` });
+    } else {
+      const r = el.getBoundingClientRect();
+      const inView = r.top >= 0 && r.left >= 0 && r.bottom <= vh && r.right <= vw && r.width > 0 && r.height > 0;
+      const top = inView ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+      const unoccluded = Boolean(top && (top === el || el.contains(top) || top.contains(el)));
+      add("primary_action_reachable", inView && unoccluded, {
+        rect: { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) },
+        viewport: { vw, vh }, inView, unoccluded, coveredBy: top && !unoccluded ? label(top) : null,
+      });
+    }
+  }
+
+  // 6. Content density against the baseline. Never a constant.
+  if (config.density) {
+    const count = [...document.querySelectorAll(config.density)].filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.height > 0 && r.top < vh && r.bottom > 0;
+    }).length;
+    const base = config.baseline && typeof config.baseline.density === "number" ? config.baseline.density : null;
+    add("content_density", base !== null && count > 0 && count >= base, {
+      visibleRows: count, baseline: base, error: base === null ? "no baseline density supplied" : undefined,
+    });
+  }
+
+  // 7. Touch targets on phones.
+  if (phone) {
+    const small = controls
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ el, r }) => (r.width < 44 || r.height < 44) && !el.closest("p, li, td") )
+      .map(({ el, r }) => ({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) }));
+    add("touch_targets", small.length === 0, { undersized: small.slice(0, 20), count: small.length });
+  }
+  return probes;
+}
+
+/** Tab through the page; each focused element must be inside the viewport and not under fixed chrome. */
+async function focusProbe(page, config) {
+  const maxTabs = config.maxTabs ?? 25;
+  const obscured = [];
+  let primaryAt = null;
+  for (let i = 1; i <= maxTabs; i++) {
+    await page.keyboard.press("Tab");
+    const info = await page.evaluate((primary) => {
+      const el = document.activeElement;
+      if (!el || el === document.body) return null;
+      const r = el.getBoundingClientRect();
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const inView = r.top >= 0 && r.bottom <= vh && r.left >= 0 && r.right <= vw;
+      const top = inView ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+      const covered = Boolean(top && top !== el && !el.contains(top) && !top.contains(el));
+      const name = `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""} "${(el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30)}"`;
+      return { name, inView, covered, isPrimary: primary ? el.matches(primary) || Boolean(el.closest(primary)) : false };
+    }, config.primary ?? null);
+    if (!info) continue;
+    if (!info.inView || info.covered) obscured.push({ tab: i, el: info.name, inView: info.inView, covered: info.covered });
+    if (info.isPrimary && primaryAt === null) primaryAt = i;
+  }
+  const out = [{ name: "focus_unobscured", pass: obscured.length === 0, detail: { obscured: obscured.slice(0, 20), tabs: maxTabs } }];
+  if (config.primary && config.primaryWithinTabs) {
+    out.push({ name: "keyboard_path", pass: primaryAt !== null && primaryAt <= config.primaryWithinTabs, detail: { primaryAt, limit: config.primaryWithinTabs } });
+  }
+  return out;
+}
+
+/**
+ * @param {import("playwright").Page} page  already navigated, at the viewport under test
+ * @param {{primary?: string, density?: string, baseline?: {density?: number}, chromeBudget?: number,
+ *          minTitleChars?: number, maxTabs?: number, primaryWithinTabs?: number, skipFocus?: boolean}} config
+ */
+export async function runProbes(page, config = {}) {
+  const probes = await page.evaluate(probeInPage, config);
+  if (!config.skipFocus) probes.push(...(await focusProbe(page, config)));
+  return { pass: probes.every((p) => p.pass), probes };
+}
+
+function parseArgs(argv) {
+  const args = {};
+  for (let i = 0; i < argv.length; i++) {
+    if (!argv[i].startsWith("--")) continue;
+    const key = argv[i].slice(2);
+    const next = argv[i + 1];
+    if (next === undefined || next.startsWith("--")) args[key] = true;
+    else { args[key] = next; i++; }
+  }
+  return args;
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (!args.url) {
+    console.error("usage: probes.mjs --url <url> --primary <selector> [--density <selector> --baseline-density <n>] [--viewports WxH,...] [--themes light,dark] [--out report.json]");
+    process.exit(2);
+  }
+  const { createRequire } = await import("node:module");
+  const { pathToFileURL } = await import("node:url");
+  const { writeFileSync } = await import("node:fs");
+  let chromium;
+  try {
+    const require = createRequire(pathToFileURL(`${process.cwd()}/`).href);
+    ({ chromium } = require("playwright"));
+  } catch {
+    console.error("playwright is not resolvable from the current directory; run from a project that has it installed.");
+    process.exit(2);
+  }
+  const viewports = String(args.viewports || DEFAULT_VIEWPORTS.join(",")).split(",");
+  const themes = String(args.themes || "light,dark").split(",");
+  const config = {
+    primary: typeof args.primary === "string" ? args.primary : undefined,
+    density: typeof args.density === "string" ? args.density : undefined,
+    baseline: args["baseline-density"] ? { density: Number(args["baseline-density"]) } : undefined,
+  };
+  const browser = await chromium.launch();
+  const results = [];
+  try {
+    for (const theme of themes) {
+      for (const vp of viewports) {
+        const [width, height] = vp.split("x").map(Number);
+        const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme });
+        const page = await context.newPage();
+        const consoleErrors = [];
+        page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); });
+        page.on("pageerror", (e) => consoleErrors.push(String(e).slice(0, 200)));
+        await page.goto(args.url, { waitUntil: "networkidle" });
+        const result = await runProbes(page, config);
+        result.probes.push({ name: "no_console_errors", pass: consoleErrors.length === 0, detail: { consoleErrors: consoleErrors.slice(0, 20) } });
+        result.pass = result.probes.every((p) => p.pass);
+        results.push({ viewport: vp, theme, ...result });
+        await context.close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  const failed = results.filter((r) => !r.pass);
+  const report = { url: args.url, generatedAt: new Date().toISOString(), total: results.length, failed: failed.length, results };
+  if (typeof args.out === "string") writeFileSync(args.out, JSON.stringify(report, null, 2));
+  for (const r of results) {
+    const bad = r.probes.filter((p) => !p.pass).map((p) => p.name);
+    console.log(`${r.pass ? "PASS" : "FAIL"}  ${r.viewport.padEnd(9)} ${r.theme.padEnd(5)} ${bad.join(", ")}`);
+  }
+  process.exit(failed.length ? 1 : 0);
+}
+
+if (import.meta.url === (await import("node:url")).pathToFileURL(process.argv[1] ?? "").href) {
+  await main();
+}

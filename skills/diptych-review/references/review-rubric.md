@@ -43,3 +43,29 @@
 - `box-shadow` is never animated directly (fade a `::after` pseudo-element instead).
 - Theme toggles suppress transitions for 1 frame.
 - Back navigation (`POP`) restores scroll position; filter state lives in the URL.
+
+### Overlap, Crowding & Chrome (measured, not eyeballed)
+- No two interactive elements' rects intersect unless one contains the other; no control's center is covered by another element (`scripts/probes.mjs` → `no_overlap`). **P0** when it hides or blocks a control.
+- No header/nav/toolbar children overlap; no title or label is clipped to fewer than ~12 visible characters (`nav_collision`). Check `320`, `390`, `768`, `1024`, `1280`, `1440`.
+- A crowded bar is fixed by moving items out (utility links into the account menu, labels to icons with tooltips when tight), not by `overflow: hidden` or a one-off breakpoint.
+- Fixed + sticky chrome ≤ 30% of viewport height on phones, ≤ 20% on desktop, summed over every fixed/sticky element found by computed style.
+- The route's primary action (composer, New, Approve) is in the viewport without scrolling and not covered by a bar or floating button.
+- Floating launchers (chat, assistant, feedback) never cover list content or the bottom bar's last tab.
+
+### Redundancy & Hidden Actions
+- One item, one place: the same question, status or count shown as an inline marker **and** a summary pill **and** a side panel is a **P2**; name the home and remove the rest.
+- An action the user is being asked to take (answer, approve, reply) is never collapsed by default to save height.
+- Used destinations are not buried: anything with meaningful user-time keeps a visible one-tap path, not ⌘K-only or menu-only.
+- Destructive or exit actions (Sign out, Delete) never sit above the page's content on mobile.
+
+### Palette Integrity
+- Every hue on the densest screen is in the token contract. Legacy message bubbles, info banners and third-party widgets in an old hue are **P2** each.
+- The solid accent is spent on the single primary action per viewport; status pills, idle indicators and badges do not use it.
+
+### Evidence & Shipping Hygiene (PR and verification reviews)
+- Proof is captured at or after the last structural commit; stale screenshots or live runs → **BLOCK** until re-run.
+- Verification scripts contain no checks that cannot fail (constants, catch-all selectors, hand-picked chrome lists).
+- At least one real-backend run on the head commit; console errors explained.
+- Remote CI on the head SHA is green, including e2e; tests were not edited to route around a regression.
+- Fixture/mock backends and debug query params are excluded from production builds (**P0** if reachable in production); fixture identities are invented.
+- Tickets or checks marked "verified" by the same agent that wrote the code are reported as self-verified.

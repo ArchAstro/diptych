@@ -28,6 +28,8 @@ Produce the **Noun → Job map**:
 
 **Reduction target:** the new top-level must have *fewer* destinations than the old one. If the count didn't drop, you reorganized, you didn't overhaul.
 
+**Reduction is not burial.** Add a `New path` column to the map: clicks from home, and whether the path is visible. A destination with more than ~5% of user-time may not become ⌘K-only or menu-only; it keeps a visible one-tap path (chip, tab, inline section). Fewer top-level items achieved by hiding used features is a regression with a smaller nav.
+
 ## 3. The 7 Macro Diagnostic Lenses
 
 Score `PASS / WEAK / BROKEN` with `file:line` + screenshot evidence:
@@ -38,7 +40,7 @@ Score `PASS / WEAK / BROKEN` with `file:line` + screenshot evidence:
 4. **Chrome-to-content ratio** — % of viewport that is content vs headers, nested borders, breadcrumbs, filler badges.
 5. **Visual voice** — swap the logo: could this be any SaaS?
 6. **Cross-device posture** — designed for a thumb, or a squished desktop?
-7. **Adjacent-chrome collision** — do neighboring surfaces fight? (shell sidebar + settings sidebar = two rails; page header under app header; dock tabs beside page tabs). Every new chrome element must be checked against what it sits next to.
+7. **Adjacent-chrome collision** — do neighboring surfaces fight? (shell sidebar + settings sidebar = two rails; page header under app header; dock tabs beside page tabs). Every new chrome element must be checked against what it sits next to. **Measure it**: the No-overlap and Nav-collision probes (`fixture-backend.md` §3) at every viewport including 1024 and 1280. A crowded bar patched with `overflow: hidden` or a one-off breakpoint is still crowded: move items out (utility links into the account menu, labels to icons with tooltips when tight).
 
 ## 4. Output
 

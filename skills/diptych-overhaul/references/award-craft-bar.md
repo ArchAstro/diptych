@@ -31,9 +31,12 @@ Use this rubric in **Phase 2** (evaluating concepts), **Phase 4** (verifying eve
 
 Before running the final `diptych-review`, walk every route in the browser at `1440px` and `320px` and answer:
 
+Each removal is a **visible element on a named route**, logged as `route · element · before crop · after crop`. Dead code, unused CSS and refactors are worth doing but do not count toward "≥ 1 per screen".
+
 - [ ] **Remove one box**: Find at least one card/container per screen that can become open whitespace + a single `1px` hairline rule.
 - [ ] **Remove one label**: Cut redundant eyebrows, "Welcome to...", or labels that repeat the heading 12px below.
-- [ ] **Remove one competing accent**: Verify only one primary action per viewport claims the accent color.
+- [ ] **Remove one competing accent**: Verify only one primary action per viewport claims the accent color. Status pills, badges and idle indicators never use the solid accent.
+- [ ] **Hunt legacy color**: Screenshot the densest surface and list every hue that is not in the token contract (old message bubbles, info banners, third-party widgets). Each one is migrated or justified.
 - [ ] **Check alignment edges**: Trace vertical alignment lines down the page — do left edges snap to a small, disciplined set of grid rails?
 - [ ] **Check worst-case copy**: Test long titles, empty states, and 0-result filters — does the elegance hold up when the data isn't curated?
 - [ ] **Check first 3 seconds**: Does the page feel calm, confident, and unmistakably made by a human who cared?

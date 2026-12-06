@@ -4,7 +4,7 @@ A recolor that passes every mechanical check is the most common way an "overhaul
 
 ## 1. Reskin Detector (mechanical, run before any human judgment)
 
-Compute from `git diff <baseline>..HEAD` scoped to the UI:
+Compute from `git diff <baseline>..HEAD` scoped to the UI. Run `node <skill>/scripts/reskin-detector.mjs --base <sha> --ui-root <dir> --nav-file <path> --surface-dir <dir>`; it prints the signals below as JSON with a smell count.
 
 | Signal | Reskin smell | Required for an overhaul |
 |---|---|---|
@@ -15,6 +15,10 @@ Compute from `git diff <baseline>..HEAD` scoped to the UI:
 | Routes | Same count | Fewer |
 
 Two or more smells → **the ticket/phase FAILS** regardless of overflow/contrast/touch results. Log the detector output in the journal.
+
+- **Do not substitute your own checks.** DOM assertions that restate the ticket's goals ("left rail count = 0", "header is 48px") are exit criteria, not the detector. The detector reads the diff.
+- **Tokens-only tickets** (01) are exempt, but must be labeled `TOKENS-ONLY` and never count as a surface ticket.
+- **The gate does not expire at G4.** Any later request that touches a surface ("update the marketing page to match", "redo the header") is a surface ticket: run the detector and the Stranger Test before committing. A follow-up that changes one CSS file and is mostly color literals is a reskin, whatever it was asked for.
 
 ## 2. Stranger Test (human judgment, every surface ticket)
 
@@ -37,6 +41,6 @@ Concepts must differ in **structure**, not palette. Reject a concept set unless 
 
 ## 4. Independence of the Final Verdict (Phase 5)
 
-- The final `diptych-review` is run against **populated data**, on **every** top-level destination and the densest surface, at `320/768/1440` × light/dark.
-- The repo's own CI/test/lint gates must be green **before** the verdict is written. A red CI is a `BLOCK`.
+- The final `diptych-review` is **loaded with the skill tool in a fresh verifier** (not recalled from memory, not run by the agent that built the tickets) and run against **populated data**, on **every** top-level destination and the densest surface, at `320/768/1440` × light/dark.
+- The repo's own CI/test/lint gates must be green **before** the verdict is written. This means the **remote** CI run on the head SHA; local green does not count. A red or pending CI is a `BLOCK`.
 - The verdict section of the journal must include the Reskin Detector table and the three Stranger Test answers per surface. "7/7 verified" with no evidence is not a verdict.

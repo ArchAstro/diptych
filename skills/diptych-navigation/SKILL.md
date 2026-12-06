@@ -12,7 +12,9 @@ You are applying Diptych's **Navigation, Menus & Information Architecture** stan
 3. Keep command palettes (⌘K) instant (0ms open/close, keyboard-first, real links, result count announced).
 4. On desktop menus, open on mousedown/click cleanly, support arrow keys + Escape, and avoid dead hover gaps.
 5. Never let tabs wrap into two rows or hide overflow without a clear scroll cue or overflow menu.
-6. Keep settings organized by user mental model with search, not by backend database tables.
+6. Measure bar crowding at every width from 320 to 1440 (including 1024 and 1280): no two header/nav children may overlap and no title may clip to a stub. Uncrowd by moving utility links into the account menu and collapsing labels to icons with tooltips, not with `overflow: hidden`.
+7. Reducing top-level destinations must not bury used features: anything with meaningful user-time keeps a visible one-tap path (chip, tab, inline section), never ⌘K-only.
+8. Keep settings organized by user mental model with search, not by backend database tables.
 
 ## Don't → Do Quick Reference (14 scenarios)
 
