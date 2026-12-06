@@ -35,4 +35,8 @@ You are applying Diptych's **Typography, Fluid Scales & Internationalization** s
 - **Underlying HCI principles for typography**: read `references/principles.md`
 - **Deep research notes & citations**: read `references/guide.md`
 
+## Storybook
+
+**If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
 **Reminder:** You will drift toward `px` font sizes that break user zoom, `1.5` line-height on huge headings, proportional digits in tables, and untracked ALL CAPS. Don't.

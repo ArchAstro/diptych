@@ -18,6 +18,7 @@ Why this skill exists: superficial visual checks miss the defects that actually 
 
 1. **Read `references/review-rubric.md`** for exact thresholds and checkable rules.
 2. **Inspect the code** (tokens, base CSS, layout, interactive components, pages, data/search logic).
+   - **If the repo has a Storybook** (`.storybook/`): open the stories for every changed component and review each state there (loading, empty, error, long content, narrow viewport), not only the page. A changed component with no story for the state it changed, or story tests not run in CI, is a **P2** finding. `diptych-storybook/scripts/storybook-audit.mjs` lists components without stories.
 3. **Render and measure** in a real headless browser at `320px` and `1440px` (light + dark + reduced motion):
    - Run `scripts/probes.mjs` (overflow, **no-overlap**, **nav-collision**, chrome budget, primary action reachable, focus unobscured, touch targets) with the route's own `--primary` selector. Add `390`, `768`, `1024` and `1280` when the UI has a top bar or a dense header: bars crowd between tablet and wide desktop. Overflow = 0 does not mean nothing overlaps.
    - Check zero console exceptions; a non-zero count in someone else's report is a finding to explain, not a number to accept.

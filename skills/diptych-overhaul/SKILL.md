@@ -39,6 +39,7 @@ Record the user's own words verbatim at the top of the journal. Answers you wrot
 
 ## Phase 1 — See, Map, Triage, Diagnose (G1, G2)
 Load `references/fixture-backend.md`, `references/ia-and-usability-audit.md`, `references/triage-and-parity.md`. Load with the skill tool: `diptych-navigation`, `diptych-mobile`.
+0. **Existing Storybook?** If `.storybook/` exists, read its stories for the primitives and dense components first: it is the fastest way to see states, and its fixtures are the starting point for the fixture layer (share them, do not duplicate). Token and primitive tickets verify against the story set, and every ticket updates the stories of the components it changes.
 1. **Seeing gate**: if any route or the densest surface cannot be shown populated, interactive, and in worst-case content, **build the fixture layer first** (Tier A/B/C) and check it in, **excluded from production builds** (`fixture-backend.md` §2). Capture the scenario name with every screenshot.
 2. **Map**: route inventory with job, depth, overlap, user-time %.
 3. **Noun→Job map**: which nouns secretly serve which jobs; proposed job-shaped destinations; **reduction target** (fewer top-level items than today).
@@ -93,6 +94,7 @@ Full protocol in `references/run-state.md`. In short:
 | Tables, filters, forms, states | `diptych-data` + `diptych-forms` + `diptych-feedback` |
 | WCAG, focus, ARIA | `diptych-accessibility` |
 | Finishing, subtraction | `diptych-craft` + `diptych-systems` |
+| Component workshop, state coverage, isolating components | `diptych-storybook` |
 | Final gate | `diptych-review` |
 
 ## References

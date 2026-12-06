@@ -39,4 +39,8 @@ You are applying Diptych's **Multi-User Collaboration, Permissions & Sync** stan
 - **Underlying HCI principles for collaboration**: read `references/principles.md`
 - **Deep research notes & citations**: read `references/guide.md`
 
+## Storybook
+
+**If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
 **Reminder:** You will drift toward raw 40-checkbox permission tables, silent last-write-wins overwrites, and jarring live-list jumps. Don't.

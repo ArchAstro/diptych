@@ -31,6 +31,14 @@ skills/
 │       ├── design-harness.md
 │       ├── artboard-and-journal.md
 │       └── award-craft-bar.md
+├── diptych-storybook/       # Systematic Storybook: taxonomy, permutation matrix, isolation refactors
+│   ├── SKILL.md
+│   ├── references/
+│   │   ├── component-taxonomy.md
+│   │   ├── permutation-matrix.md
+│   │   ├── refactoring-for-stories.md
+│   │   └── storybook-setup.md
+│   └── scripts/storybook-audit.mjs
 └── diptych-<domain>/        # 15 self-contained domain skills (168 scenarios total)
     ├── SKILL.md                     # Triggers, rules, Don't → Do quick table
     └── references/
@@ -39,13 +47,14 @@ skills/
         └── guide.md                 # Full research note with citations
 ```
 
-## Skill Index (19 skills)
+## Skill Index (20 skills)
 
 | Skill | Scope | Scenarios | Use when |
 |---|---|---:|---|
 | `diptych-design` | Router & build workflow | — | Building or redesigning any UI surface; routes to domain skills |
 | `diptych-review` | Adversarial audit | — | Reviewing a UI, PR, screenshot, or prototype for defects |
 | `diptych-overhaul` | Full-site IA & overhaul harness | — | Rethinking an entire product: hard user gates that cannot be pre-filled, fixture backend + usability probes, jobs-to-be-done IA, structurally distinct concepts, parity ledger, anti-reskin gate (scripted), design harness with independent verification, resumable run state with cleanup, visual journal |
+| `diptych-storybook` | Systematic Storybook & state coverage | — | Setting up or extending Storybook for an app: component taxonomy, permutation matrix per type, refactoring seams so components render in isolation, stories as interaction/a11y/layout tests, resumable coverage ledger |
 | `diptych-ios` | iOS Liquid Glass & iPhone Duo | 17 | Liquid Glass chrome, triple-deep TabSection nav, Duo vs normal iPhone postures, folds, vertical strips, Split View |
 | `diptych-foundations` | Interaction psychology | 8 | Affordances, feedback, Hick's/Fitts's/Gestalt laws, undo vs confirm |
 | `diptych-navigation` | Navigation & IA | 14 | Sidebars, tabs, menus, breadcrumbs, command palettes, deep links |

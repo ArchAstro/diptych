@@ -39,4 +39,8 @@ You are applying Diptych's **Data Display, Tables, Filters & Dashboards** standa
 - **Underlying HCI principles for data**: read `references/principles.md`
 - **Deep research notes & citations**: read `references/guide.md`
 
+## Storybook
+
+**If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
 **Reminder:** You will drift toward 'No data' empty states, centered numeric columns, and dashboards full of unlabeled vanity cards. Don't.

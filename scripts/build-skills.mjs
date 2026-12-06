@@ -315,7 +315,7 @@ writeFileSync(join(SKILLS, "diptych-design/references/principles-index.md"), pIn
 
 // 3. Build all 15 domain skills
 let totalScenarios = 0;
-let totalSkills = 3; // diptych-design + diptych-review + diptych-overhaul
+let totalSkills = 4; // diptych-design + diptych-review + diptych-overhaul + diptych-storybook
 
 for (const dom of DOMAIN_META) {
   const scenPath = join(RESEARCH, "scenarios", `${dom.slug}.json`);
@@ -354,6 +354,10 @@ ${tableRows}
 - **Full worked scenarios + 3 proven approaches + live demo pointers**: read \`references/scenarios.md\`
 - **Underlying HCI principles for ${dom.slug}**: read \`references/principles.md\`
 - **Deep research notes & citations**: read \`references/guide.md\`
+
+## Storybook
+
+**If the repo has a Storybook** (a \`.storybook/\` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load \`diptych-storybook\`.
 
 **Reminder:** ${dom.reminder}
 `;

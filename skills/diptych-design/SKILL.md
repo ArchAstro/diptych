@@ -56,6 +56,11 @@ Load the specific skill(s) that match the components you are touching:
 | Easing, durations, springs, FLIP, choreography, reduced motion | `diptych-motion` |
 | Spinner delay, focus after delete, scroll restore, prefetch, tooltips | `diptych-craft` |
 | Native iOS 26/27 Liquid Glass, iPhone Duo postures, folds & vertical strips | `diptych-ios` |
+| Storybook setup, story coverage, state permutations, making components isolatable | `diptych-storybook` |
+
+## Storybook
+
+**If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
 
 ## References (load on demand)
 

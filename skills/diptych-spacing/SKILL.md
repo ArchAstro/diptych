@@ -35,4 +35,8 @@ You are applying Diptych's **Spacing, Layout, Density & Logical Properties** sta
 - **Underlying HCI principles for spacing**: read `references/principles.md`
 - **Deep research notes & citations**: read `references/guide.md`
 
+## Storybook
+
+**If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
 **Reminder:** You will drift toward equal padding and gap everywhere, child margins instead of container gap, and identical outer/inner border-radii. Don't.
