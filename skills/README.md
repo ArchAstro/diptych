@@ -25,7 +25,9 @@ skills/
 │   ├── SKILL.md
 │   └── references/
 │       ├── ia-and-usability-audit.md
+│       ├── fixture-backend.md
 │       ├── triage-and-parity.md
+│       ├── anti-reskin-gate.md
 │       ├── design-harness.md
 │       ├── artboard-and-journal.md
 │       └── award-craft-bar.md
@@ -43,7 +45,7 @@ skills/
 |---|---|---:|---|
 | `diptych-design` | Router & build workflow | — | Building or redesigning any UI surface; routes to domain skills |
 | `diptych-review` | Adversarial audit | — | Reviewing a UI, PR, screenshot, or prototype for defects |
-| `diptych-overhaul` | Full-site IA & overhaul harness | — | Rethinking an entire site: intake, macro IA audit, concept artboard, beads-style design harness, visual design journal |
+| `diptych-overhaul` | Full-site IA & overhaul harness | — | Rethinking an entire product: hard user gates, fixture backend + usability probes, jobs-to-be-done IA, structurally distinct concepts, parity ledger, anti-reskin gate, design harness, visual journal |
 | `diptych-ios` | iOS Liquid Glass & iPhone Duo | 17 | Liquid Glass chrome, triple-deep TabSection nav, Duo vs normal iPhone postures, folds, vertical strips, Split View |
 | `diptych-foundations` | Interaction psychology | 8 | Affordances, feedback, Hick's/Fitts's/Gestalt laws, undo vs confirm |
 | `diptych-navigation` | Navigation & IA | 14 | Sidebars, tabs, menus, breadcrumbs, command palettes, deep links |

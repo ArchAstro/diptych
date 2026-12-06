@@ -1,46 +1,45 @@
 # Macro IA & Usability Audit Protocol
 
-Use this during **Phase 1** of `diptych-overhaul` to diagnose structural problems before proposing concepts. Ignore minor pixel polish here — hunt for architectural defects that make the whole site feel wrong.
+Use during **Phase 1**. Ignore pixel polish — hunt the structural defects that make the whole product feel like "a bunch of separate things".
+
+## 0. Prerequisite: Populated, Worst-Case Data
+
+**Do not audit or baseline an empty account.** The first ArchDev run captured every baseline on "0 threads / repositories unavailable" and then verified the overhaul against the same blank screens. Before any screenshot:
+- Seed (or sign into) an account with realistic volume: ≥ 20 list items, long titles, a live thread with ≥ 15 messages and open dock tabs, ≥ 1 populated PR diff, at least one error/partial state.
+- Record the seed command/fixture in `DESIGN_CONTRACTS.md` → *Verification Environment* so every ticket uses the same data.
 
 ## 1. Site Inventory & IA Tree
 
-Inspect router config, navigation components, and live pages to produce a complete map:
+For every route: **job (one verb)**, entry points, click depth from home, overlap with other routes, **user-time %** (estimate from analytics or ask the user). Draw the tree.
 
-```text
-/ (Landing — job: explain + route)
-├── /features (orphan? overlaps with /?)
-├── /docs
-│   ├── /docs/getting-started
-│   └── /docs/api
-└── /settings (4 levels deep, organized by DB table instead of user task)
-```
+## 2. Jobs-to-be-Done Lens (the lens that was missing)
 
-For every route, record:
-- **Primary job (one verb)**: What is the user trying to accomplish here?
-- **Entry points**: How do users arrive? (Top nav, CTA, search, deep link, or orphaned?)
-- **Click depth from Home**: Flag anything > 2 clicks for core tasks.
-- **Overlap / Redundancy**: Pages that answer the same question or split one mental task across two URLs.
+Most product IA is a filing cabinet: nav items named after database tables (`Threads · Projects · Tasks · Loops · PRs · Code · Artifacts · Insights`). Reordering a filing cabinet is not an overhaul.
 
-## 2. The 6 Macro Diagnostic Lenses
+Ask instead: **what are the 3–5 jobs a user shows up to do?** e.g. *Catch up on what happened · Direct the agent · Review & ship · Fix what broke · Configure*. A job-shaped destination (like a "Catch up" feed that merges PR activity, thread updates, and CI) solves a problem; a noun-shaped one makes the user assemble the answer across tabs.
 
-Score each lens `PASS`, `WEAK`, or `BROKEN` with concrete evidence (`file:line` + screenshot ref):
+Produce the **Noun → Job map**:
 
-1. **5-Second Comprehension**: Looking at the first viewport (`1440×900` and `390×844`), can a first-time visitor state *what this is*, *who it's for*, and *what to click next* without scrolling?
-2. **IA & Navigation Clarity**: Do nav labels match the user's mental model? Are top-level destinations ≤ 5–6? Are primary actions distinct from utility links?
-3. **Hierarchy & Focal Point**: Is there **one** unmistakable visual anchor per viewport, or are 4 elements screaming at the same volume?
-4. **Chrome-to-Content Ratio**: What percentage of the viewport is real content/utility vs decorative headers, nested card borders, redundant breadcrumbs, and filler badges?
-5. **Visual Voice & Originality**: Does the typography, color, and layout belong specifically to this subject — or could you swap the logo for any random SaaS and nobody would notice?
-6. **Cross-Device Posture**: Does mobile feel designed for a thumb (appropriate nav posture, stacked hierarchy, zero clipped frames), or is it a squished desktop page?
+| Today (noun) | Job it secretly serves | Proposed job-shaped home | Fate |
+|---|---|---|---|
+| `/threads`, `/tasks`, `/loops` | Direct & watch agent work | **Work** (one list, filter chips for kind) | MERGE |
+| `/pulls`, `/catch-up`, `/actions` | Review & ship | **Ship** (catch-up feed + review queue) | MERGE |
+| `/insights/*`, `/metrics` | Understand trends | Fold into Home as a strip | DELETE routes |
 
-## 3. Macro Diagnosis Output Format
+**Reduction target:** the new top-level must have *fewer* destinations than the old one. If the count didn't drop, you reorganized, you didn't overhaul.
 
-Add this table directly to `design-journal/index.html` (and summarize for the user):
+## 3. The 7 Macro Diagnostic Lenses
 
-| # | Lens | Status | What's broken today | Structural fix (not a band-aid) |
-|---|---|---|---|---|
-| 1 | 5-Second Comprehension | BROKEN | Generic headline + 3 abstract cards hide the real product | Lead with a live interactive specimen of the product |
-| 2 | IA & Navigation | WEAK | 9 top-level links, 3 overlap | Collapse to 4 clear destinations + instant ⌘K search |
+Score `PASS / WEAK / BROKEN` with `file:line` + screenshot evidence:
 
-## 4. Proposed IA Diff (Before → After)
+1. **5-second comprehension** — first viewport at `1440×900` and `390×844`: what is this, who's it for, what do I click?
+2. **IA shape** — noun-organized or job-organized? Top-level count? Duplicated intent across routes?
+3. **Hierarchy & focal point** — one anchor per viewport, or four elements at the same volume?
+4. **Chrome-to-content ratio** — % of viewport that is content vs headers, nested borders, breadcrumbs, filler badges.
+5. **Visual voice** — swap the logo: could this be any SaaS?
+6. **Cross-device posture** — designed for a thumb, or a squished desktop?
+7. **Adjacent-chrome collision** — do neighboring surfaces fight? (shell sidebar + settings sidebar = two rails; page header under app header; dock tabs beside page tabs). Every new chrome element must be checked against what it sits next to.
 
-Always show explicitly what is being **kept**, **merged**, **renamed**, or **deleted** before designing concepts. Deleting a bad page is worth ten redesigns of it.
+## 4. Output
+
+Diagnosis table (lens · status · what's broken · *structural* fix) and the **Before → After IA diff** (kept / merged / renamed / deleted) go into the journal **and** are shown to the user before Phase 2. Deleting a bad destination beats redesigning it.

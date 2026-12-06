@@ -29,7 +29,7 @@ Build a real, interactive HTML artboard — **not** wireframes, **not** prose bu
    - **Signature Element**: The one memorable move unique to this concept.
    - **Trade-offs**: Honest 1-line pro/con so the user makes an informed call.
 3. **Live Interactive Mock Canvas**:
-   - Renders the proposed **Navigation/IA shell** + **Primary landing/workspace screen** using real copy and real data from the user's site.
+   - Renders the proposed **IA shell** + the **densest working surface** (threads/feed/inbox — not just the landing page) **populated** with the `dense` fixture scenario's real data.
    - Interactive enough to feel the rhythm (clickable nav/tabs, real hover/press states, real typography).
 4. **IA Diff Panel**:
    - Side-by-side **Current IA → Proposed IA** diagram highlighting merged, renamed, and deleted routes.
@@ -51,8 +51,11 @@ A clean, editorial, single-file HTML timeline that updates automatically after e
 5. **Subtractive Pass Log**: Explicit list of every redundant border, wrapper, badge, and word deleted in `98-subtractive-pass`.
 6. **Final Audit Verdict**: Summary table from `99-final-diptych-review` (`APPROVE`).
 
-## 3. Screenshot Capture Discipline
+## 3. Screenshot & Probe Capture Discipline
 
-- Always use an **isolated headless browser profile** for automated captures (never pollute the user's main browser profile).
-- Capture identical routes and viewport widths (`320×800`, `768×1024`, `1440×900`) for baseline and after-shots so visual diffs are apples-to-apples.
-- Open `design-journal/artboard.html` and `design-journal/index.html` in the user's main browser at Phase 2 (for concept selection) and Phase 5 (for final walkthrough).
+- Always use an **isolated headless browser profile**; hand finished pages back to the user's main Chrome.
+- Every capture runs with a named fixture scenario (`capture.mjs --scenario dense,worst-case`) and records it in `report.json` next to the PNGs. **Never capture an empty account.**
+- Viewports: `320×800`, `390×852` (iPhone 16 Pro), `669×951` (Duo inner portrait), `951×669` (Duo inner landscape), `768×1024`, `1440×900`; light + dark. Identical set for baseline and after.
+- `report.json` carries per-viewport **usability probes** (`fixture-backend.md` §3), not just overflow. The journal renders failed probes in red next to the screenshot — a failing shot is evidence, not something to hide.
+- Journal ticket cards show: before/after pair, probe scorecard, Reskin Detector smells, Stranger Test answers, commit SHA.
+- Open `artboard.html` at G3 and `index.html` at G4 in the user's main browser.
