@@ -31,6 +31,7 @@ const page = (extraCss = "", extraHtml = "") => `<!doctype html><meta name="view
 const config = { primary: "#composer", density: ".message", baseline: { density: 6 } };
 const cases = [
   ["sound page", "", "", null],
+  ["control scrolled out of an inner scroll box, text below it (exempt)", "main { height: 300px }", `<div style="position:absolute;top:360px;left:8px;width:200px;height:50px;overflow:auto;background:#fff"><button>Row 1</button><button style="display:block;margin-top:30px">Row 2</button></div><p style="position:absolute;top:410px;left:8px;width:200px;height:80px;margin:0;background:#fff">Text under the box</p>`, null],
   ["button drawn over its neighbor", "#new { position: relative; left: -40px }", "", "no_overlap"],
   ["400px fixed header", "header { position: fixed; left: 0; right: 0; height: 400px }", "", "chrome_budget"],
   ["primary control hidden", "#composer { display: none }", "", "primary_action_reachable"],

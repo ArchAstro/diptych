@@ -135,12 +135,24 @@ function probeInPage(config) {
     }
   }
   // 2b. A control whose center is covered by an unrelated element.
+  // Scrolled out of an inner scroll box (a table body, a list): whatever is drawn at that point is
+  // not covering the control, the control simply is not there until its own box scrolls.
+  const clippedByScroller = (el, x, y) => {
+    for (let n = el.parentElement; n && n !== document.documentElement && n !== document.body; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.overflowX === "visible" && s.overflowY === "visible") continue;
+      const c = n.getBoundingClientRect();
+      if (x < c.left || x >= c.right || y < c.top || y >= c.bottom) return true;
+    }
+    return false;
+  };
   const occluded = [];
   for (const el of controls) {
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
     if (cx < 0 || cy < 0 || cx >= vw || cy >= vh) continue;
+    if (clippedByScroller(el, cx, cy)) continue;
     const top = document.elementFromPoint(cx, cy);
     if (!top || top === el || el.contains(top) || top.contains(el)) continue;
     // A label covering its own input, or an overlay that forwards clicks, is fine.
