@@ -56,6 +56,17 @@
   --measure: 68ch;
   --page-max: 1360px;
 
+  /* workbench shell + control sizes (overhaul: Concept A) */
+  --rail-w: 272px;
+  --tabbar-h: 56px;
+  --text-ui: 0.875rem;
+  --text-ui-sm: 0.8125rem;
+  --text-label: 0.75rem;
+  --ctl-h: 32px;
+  --ctl-h-touch: 44px;
+  --radius-ctl: 8px;
+  --radius-panel: 12px;
+
   /* radii */
   --radius-xs: 4px;
   --radius-sm: 8px;

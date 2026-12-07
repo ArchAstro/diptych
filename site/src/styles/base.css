@@ -319,3 +319,35 @@ p {
     transform: none;
   }
 }
+
+/* workbench primitives ------------------------------------------------- */
+.label {
+  font: 500 var(--text-label) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.ctl {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--ctl-h);
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-ctl);
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 500 var(--text-ui-sm) / 1 var(--font-text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.ctl:active { background: var(--bg-sunk); }
+@media (hover: hover) and (pointer: fine) {
+  .ctl:hover { color: var(--ink); border-color: var(--line-strong); }
+}
+@media (pointer: coarse) {
+  .ctl { min-height: var(--ctl-h-touch); }
+}
+.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
