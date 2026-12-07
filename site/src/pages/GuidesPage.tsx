@@ -3,7 +3,7 @@ import { Link, useLocation, useParams } from "react-router-dom";
 import { marked } from "marked";
 import { RESEARCH_DOCS, loadResearchBody } from "../lib/data";
 import { NotFound } from "./NotFound";
-import "./ResearchPage.css";
+import "./GuidesPage.css";
 
 function decode(t: string) {
   return t
@@ -22,35 +22,34 @@ function slugify(t: string) {
 
 export function ResearchIndex() {
   useEffect(() => {
-    document.title = "Research — Diptych";
+    document.title = "Guides — Diptych";
     return () => { document.title = "Diptych — a field guide to interface design"; };
   }, []);
 
   return (
-    <div className="page research">
-      <header className="research__head">
-        <p className="eyebrow rise">Primary notes</p>
-        <h1 className="rise" style={{ ["--i" as string]: 1 }}>Research</h1>
-        <p className="rise" style={{ ["--i" as string]: 2 }}>
-          Everything this guide is built on: dense notes gathered from books, papers, design systems and practitioners,
-          with sources linked inline. The patterns are the summary; this is the evidence.
+    <div className="guides">
+      <header className="guides__head">
+        <h1>Guides</h1>
+        <p>
+          The research the patterns are built on: {RESEARCH_DOCS.length} long-form guides gathered from books, papers,
+          design systems and practitioners, with sources linked inline.
         </p>
       </header>
       <ol className="rlist">
         {RESEARCH_DOCS.map((d, i) => {
           const words = d.words;
           return (
-            <li key={d.slug} className="rise" style={{ ["--i" as string]: Math.min(i + 3, 6) }}>
-              <Link to={`/research/${d.slug}`} className="rlist__item">
+            <li key={d.slug}>
+              <Link to={`/guides/${d.slug}`} className="rlist__item">
                 <span className="rlist__n">{d.number}</span>
                 <span className="rlist__title">{d.title}</span>
-                <span className="rlist__meta">{Math.max(1, Math.round(words / 230))} min read · {words.toLocaleString()} words</span>
+                <span className="rlist__meta">{Math.max(1, Math.round(words / 230))} min</span>
               </Link>
             </li>
           );
         })}
       </ol>
-      {RESEARCH_DOCS.length === 0 && <p className="research__empty">Research notes are being written.</p>}
+      {RESEARCH_DOCS.length === 0 && <p className="guides__empty">Guides are being written.</p>}
     </div>
   );
 }
@@ -94,20 +93,20 @@ export function ResearchDocPage() {
       const text = this.parser.parseInline(tokens);
       // cross-links between notes ("07-visual-design.md#color") → in-app routes preserving #anchor
       const local = href.match(/^(?:\.\/)?(\d+-[\w-]+)\.md(#.*)?$/);
-      if (local) return `<a href="#/research/${local[1]}${local[2] ?? ""}">${text}</a>`;
+      if (local) return `<a href="#/guides/${local[1]}${local[2] ?? ""}">${text}</a>`;
       const ext = /^https?:/.test(href);
       return `<a href="${href}"${title ? ` title="${title}"` : ""}${ext ? ' target="_blank" rel="noreferrer"' : ""}>${text}${ext ? '<span class="visually-hidden"> (opens in new tab)</span>' : ""}</a>`;
     };
     const md = body.replace(/^#\s+.+\n/, "");
     const rawHtml = marked.parse(md, { renderer, gfm: true, async: false }) as string;
     // Wrap tables in a scrollable container so <table> keeps native table semantics
-    const html = rawHtml.replace(/<table>/g, '<div class="prose__table-wrap"><table>').replace(/<\/table>/g, "</table></div>");
+    const html = rawHtml.replace(/<table>/g, '<div class="prose__table-wrap" role="region" aria-label="Table, scrolls sideways" tabindex="0"><table>').replace(/<\/table>/g, "</table></div>");
     return { html, toc };
   }, [doc, body]);
 
   useEffect(() => {
     if (!doc) return;
-    document.title = `${doc.title} — Diptych research`;
+    document.title = `${doc.title} — Diptych guides`;
     return () => { document.title = "Diptych — a field guide to interface design"; };
   }, [doc]);
 
@@ -143,23 +142,18 @@ export function ResearchDocPage() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     el.focus({ preventScroll: true });
-    history.replaceState(null, "", `#/research/${doc.slug}#${id}`);
+    history.replaceState(null, "", `#/guides/${doc.slug}#${id}`);
   };
 
   return (
-    <div className="page rdoc">
-      <nav className="crumbs" aria-label="Breadcrumb">
-        <Link to="/research">Research</Link>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">{doc.title}</span>
-      </nav>
+    <div className="rdoc">
       <div className="rdoc__grid">
         <aside className="rdoc__toc" aria-label="On this page">
-          <p className="eyebrow">On this page</p>
+          <p className="label">On this page</p>
           <ul>
             {h2s.map((t) => (
               <li key={t.id}>
-                <a href={`#/research/${doc.slug}#${t.id}`} aria-current={active === t.id ? "true" : undefined} onClick={jumpTo(t.id)}>
+                <a href={`#/guides/${doc.slug}#${t.id}`} aria-current={active === t.id ? "true" : undefined} onClick={jumpTo(t.id)}>
                   {t.text}
                 </a>
               </li>
@@ -168,17 +162,16 @@ export function ResearchDocPage() {
         </aside>
         <article>
           <header className="rdoc__head">
-            <span className="rdoc__n">{doc.number}</span>
+            <p className="rdoc__id num"><Link to="/guides">Guides</Link> <span aria-hidden="true">/</span> {doc.number} <span aria-hidden="true">·</span> {Math.max(1, Math.round(doc.words / 230))} min read</p>
             <h1>{doc.title}</h1>
-            <p className="rdoc__meta">{doc.words.toLocaleString()} words · {Math.max(1, Math.round(doc.words / 230))} min read</p>
           </header>
           {h2s.length > 0 && (
             <details className="rdoc__mobile-toc">
-              <summary className="eyebrow">On this page ({h2s.length} sections)</summary>
+              <summary className="label">On this page ({h2s.length} sections)</summary>
               <ul>
                 {h2s.map((t) => (
                   <li key={t.id}>
-                    <a href={`#/research/${doc.slug}#${t.id}`} onClick={jumpTo(t.id)}>{t.text}</a>
+                    <a href={`#/guides/${doc.slug}#${t.id}`} onClick={jumpTo(t.id)}>{t.text}</a>
                   </li>
                 ))}
               </ul>
@@ -186,35 +179,40 @@ export function ResearchDocPage() {
           )}
           {err ? (
             <div className="prose prose--error" role="alert">
-              <p>Couldn’t load this research note. Check your connection and try again.</p>
+              <p>Couldn’t load this guide. Check your connection and try again.</p>
               <button type="button" className="btn" onClick={loadDoc}>Retry</button>
             </div>
           ) : body == null ? (
-            <div className="prose prose--loading" role="status" aria-busy="true">Loading note…</div>
+            <div className="prose prose--loading" role="status" aria-busy="true">Loading guide…</div>
           ) : (
-            <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+            <div
+              className="prose"
+              // A link focused inside a wide table can sit past the edge of its scroll box: bring it fully into view.
+              onFocus={(e) => { if (e.target instanceof HTMLElement && e.target.closest(".prose__table-wrap, pre")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); }}
+              dangerouslySetInnerHTML={{ __html: html }}
+            />
           )}
-          <nav className="catpage__pager" aria-label="Adjacent research notes">
+          <nav className="gpager" aria-label="Adjacent guides">
             {prev ? (
-              <Link to={`/research/${prev.slug}`} className="catpage__next">
-                <span className="eyebrow">← Previous note · {prev.number}</span>
-                <span className="catpage__next-name">{prev.title}</span>
+              <Link to={`/guides/${prev.slug}`} className="gpager__link">
+                <span className="label">Previous · {prev.number}</span>
+                <span className="gpager__name">{prev.title}</span>
               </Link>
             ) : (
-              <Link to="/research" className="catpage__next">
-                <span className="eyebrow">← All notes</span>
-                <span className="catpage__next-name">Back to Research</span>
+              <Link to="/guides" className="gpager__link">
+                <span className="label">Index</span>
+                <span className="gpager__name">All guides</span>
               </Link>
             )}
             {next ? (
-              <Link to={`/research/${next.slug}`} className="catpage__next catpage__next--right">
-                <span className="eyebrow">Next note · {next.number} →</span>
-                <span className="catpage__next-name">{next.title}</span>
+              <Link to={`/guides/${next.slug}`} className="gpager__link gpager__fwd">
+                <span className="label">Next · {next.number}</span>
+                <span className="gpager__name">{next.title}</span>
               </Link>
             ) : (
-              <Link to="/research" className="catpage__next catpage__next--right">
-                <span className="eyebrow">Done reading</span>
-                <span className="catpage__next-name">Back to Research →</span>
+              <Link to="/guides" className="gpager__link gpager__fwd">
+                <span className="label">End</span>
+                <span className="gpager__name">All guides</span>
               </Link>
             )}
           </nav>

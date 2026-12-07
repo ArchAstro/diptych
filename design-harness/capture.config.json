@@ -41,15 +41,15 @@
     },
     {
       "name": "research",
-      "path": "#/research",
+      "path": "#/guides",
       "primary": ".rlist__item",
       "waitFor": ".rlist"
     },
     {
       "name": "research-doc",
-      "path": "#/research/08-mobile-web",
+      "path": "#/guides/08-mobile-web",
       "primary": ".rdoc__head",
-      "waitFor": ".rdoc__head"
+      "waitFor": ".prose h2"
     },
     {
       "name": "scenario-phone",

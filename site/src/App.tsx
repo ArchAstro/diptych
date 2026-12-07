@@ -6,8 +6,8 @@ import { Home } from "./pages/Home";
 import { ScenarioPage } from "./pages/ScenarioPage";
 import { LibraryPage } from "./pages/LibraryPage";
 import { SkillsPage } from "./pages/SkillsPage";
-const ResearchIndex = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchIndex })));
-const ResearchDocPage = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchDocPage })));
+const ResearchIndex = lazy(() => import("./pages/GuidesPage").then((m) => ({ default: m.ResearchIndex })));
+const ResearchDocPage = lazy(() => import("./pages/GuidesPage").then((m) => ({ default: m.ResearchDocPage })));
 import { NotFound } from "./pages/NotFound";
 import { CapturePage } from "./pages/CapturePage";
 // Overhaul concept mocks: development only, never in the production bundle.
