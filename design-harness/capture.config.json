@@ -23,14 +23,14 @@
     {
       "name": "scenario",
       "path": "#/p/data-bulk-actions",
-      "primary": ".pane__stage",
-      "waitFor": ".pane__body"
+      "primary": ".pane__head",
+      "waitFor": ".spine"
     },
     {
       "name": "scenario-duo",
       "path": "#/p/ios-duo-arrangement-overlay",
-      "primary": ".pane__stage",
-      "waitFor": ".pane__body"
+      "primary": ".pane__head",
+      "waitFor": ".spine"
     },
     {
       "name": "principles",
@@ -49,6 +49,12 @@
       "path": "#/research/08-mobile-web",
       "primary": ".rdoc__head",
       "waitFor": ".rdoc__head"
+    },
+    {
+      "name": "scenario-phone",
+      "path": "#/p/mobile-tap-targets",
+      "primary": ".pane__head",
+      "waitFor": ".spine"
     }
   ],
   "viewports": [
@@ -64,5 +70,6 @@
   "themes": [
     "light",
     "dark"
-  ]
+  ],
+  "specimen": ".dk"
 }

@@ -33,6 +33,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   const [active, setActive] = useState(0);
   const nav = useNavigate();
   const listRef = useRef<HTMLUListElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const restore = useRef<HTMLElement | null>(document.activeElement as HTMLElement);
   const navigating = useRef(false);
   const ignoreMouse = useRef(false);
@@ -53,6 +54,9 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     document.body.style.overflow = "hidden";
     const r = restore.current;
+    // Focus here, not with autoFocus: an effect re-runs when React remounts (StrictMode), so the
+    // cleanup's focus restore below can never leave the open palette without focus.
+    inputRef.current?.focus();
     return () => {
       document.body.style.overflow = "";
       if (!navigating.current) r?.focus?.();
@@ -93,7 +97,7 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         <div className="cp__input">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm8 2-3.8-3.8" /></svg>
           <input
-            autoFocus
+            ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Search patterns, principles, research…"
