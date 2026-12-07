@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { CATEGORIES, PLATFORM_LABEL, PRINCIPLES, PRINCIPLE_BY_ID, SCENARIOS, categoryOf } from "../lib/data";
 import type { Principle, Scenario } from "../lib/types";
@@ -73,6 +73,16 @@ export function LibraryPage() {
   const platform = params.get("platform") ?? "";
   const principle = params.get("principle") ?? "";
 
+  // The box owns its text: the URL follows it. Reading the value back from the URL on every key
+  // lets a render that still has the previous ?q= overwrite letters typed since.
+  const [text, setText] = useState(q);
+  const inputRef = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (document.activeElement !== inputRef.current) setText(q);
+  }, [q]);
+  /** Clear filters removes itself from the page: put focus in the filter box, not nowhere. */
+  const afterClear = () => { setText(""); inputRef.current?.focus({ preventScroll: true }); };
+
   const set = (patch: Record<string, string>) => {
     const next = new URLSearchParams(params);
     for (const [k, v] of Object.entries(patch)) {
@@ -145,8 +155,9 @@ export function LibraryPage() {
           <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm8 2-3.8-3.8" /></svg>
           <input
             type="search"
-            value={q}
-            onChange={(e) => set({ q: e.target.value, principle: "" })}
+            ref={inputRef}
+            value={text}
+            onChange={(e) => { setText(e.target.value); set({ q: e.target.value, principle: "" }); }}
             placeholder={lens === "principle" ? "Filter principles" : "Filter patterns"}
             enterKeyHint="search"
             autoComplete="off"
@@ -173,7 +184,7 @@ export function LibraryPage() {
             {PLATFORM_ORDER.filter((p) => p !== "all").map((p) => <option key={p} value={p}>{PLATFORM_LABEL[p]}</option>)}
           </select>
         </label>
-        {filtered && <Link className="ctl lib__clear" to={libraryUrl({ lens: lens === "topic" ? undefined : lens })} replace>Clear filters</Link>}
+        {filtered && <Link className="ctl lib__clear" to={libraryUrl({ lens: lens === "topic" ? undefined : lens })} replace onClick={afterClear}>Clear filters</Link>}
       </div>
 
       {principle && !soloPrinciple && (
@@ -184,7 +195,7 @@ export function LibraryPage() {
         <div className="lib__empty">
           <p>Nothing matches {q ? <>“{q}”</> : "these filters"}{topic ? <> in {categoryOf(topic)?.name ?? topic}</> : null}{platform ? <> on {PLATFORM_LABEL[platform] ?? platform}</> : null}.</p>
           <p className="lib__empty-actions">
-            <Link className="ctl" to={libraryUrl({ lens: lens === "topic" ? undefined : lens })} replace>Clear filters</Link>
+            <Link className="ctl" to={libraryUrl({ lens: lens === "topic" ? undefined : lens })} replace onClick={afterClear}>Clear filters</Link>
             {lens !== "principle" && q && <Link className="ctl" to={libraryUrl({ lens: "principle", q })} replace>Look for “{q}” in principles</Link>}
           </p>
         </div>

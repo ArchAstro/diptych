@@ -13,6 +13,15 @@ import { CATEGORIES, PRINCIPLES } from "./lib/data";
 import { CapturePage } from "./pages/CapturePage";
 
 const scrollPositions = new Map<string, number>();
+/**
+ * The scroll position of the page on screen. One listener for the app's life: while a navigation
+ * is in flight (`frozen`) scroll events are ignored, because the incoming page fires them (a
+ * shorter document clamps the scroll) before any effect of ours has run.
+ */
+const live = { key: "", y: 0, frozen: false };
+if (typeof window !== "undefined") {
+  window.addEventListener("scroll", () => { if (!live.frozen) live.y = window.scrollY; }, { passive: true });
+}
 
 function RouteEffects() {
   const { pathname, hash, key } = useLocation();
@@ -20,17 +29,18 @@ function RouteEffects() {
   const firstMount = useRef(true);
   const prevPath = useRef(pathname);
 
-  // Save on scroll only. Saving in the cleanup would run after the next page has rendered and
-  // record that page's (clamped) position under this page's key.
-  useEffect(() => {
-    const save = () => { scrollPositions.set(key, window.scrollY); };
-    window.addEventListener("scroll", save, { passive: true });
-    return () => window.removeEventListener("scroll", save);
-  }, [key]);
+  // During render, before the new page reaches the DOM: file the outgoing page's position and stop listening.
+  if (live.key !== key) {
+    if (live.key) scrollPositions.set(live.key, live.y);
+    live.key = key;
+    live.frozen = true;
+  }
 
   // Runs once per history entry. navType is read, not a dependency: it changing on its own
   // (a filter writing ?q= with replace) is not a navigation.
   useEffect(() => {
+    // Whatever happens below, start tracking this page once its scroll position has been set.
+    const track = () => { live.y = window.scrollY; live.frozen = false; };
     const samePage = prevPath.current === pathname;
     prevPath.current = pathname;
     const first = firstMount.current;
@@ -38,7 +48,7 @@ function RouteEffects() {
 
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
-      if (el) { el.scrollIntoView(); return; }
+      if (el) { el.scrollIntoView(); track(); return; }
     }
     if (navType === "POP") {
       const saved = scrollPositions.get(key);
@@ -48,17 +58,20 @@ function RouteEffects() {
         let raf = 0;
         const go = () => {
           window.scrollTo(0, saved);
-          if (Math.abs(window.scrollY - saved) > 2 && tries++ < 20) raf = requestAnimationFrame(go);
+          if (Math.abs(window.scrollY - saved) > 2 && tries++ < 40) raf = requestAnimationFrame(go);
+          else track();
         };
         go();
-        return () => cancelAnimationFrame(raf);
+        return () => { cancelAnimationFrame(raf); };
       }
       window.scrollTo(0, 0);
+      track();
       return;
     }
     // Same page, new query string (filters, lenses): keep the scroll position and the focus.
-    if (samePage && navType === "REPLACE") return;
+    if (samePage && navType === "REPLACE") { track(); return; }
     window.scrollTo(0, 0);
+    track();
     if (!first) document.getElementById("main")?.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, hash, key]);

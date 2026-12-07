@@ -89,6 +89,11 @@ await row("16", "typing in the Library filter keeps focus (real keys, not fill)"
   assert(await p.evaluate(() => window.scrollY) > 0, "lens change jumped to the top");
   return "q=table, focus kept on input and on Group by";
 });
+await row("17", "screenshot page #/capture/:id still shows both demos side by side", async () => {
+  await go(p, "#/capture/data-bulk-actions", ".pane .dk");
+  const panes = await p.evaluate(() => [...document.querySelectorAll(".pane")].map((e) => { const r = e.getBoundingClientRect(); const d = e.querySelector(".dk")?.getBoundingClientRect(); return [Math.round(r.width), Math.round(d?.height ?? 0)]; }));
+  assert(panes.length === 2 && panes.every(([w, dk]) => w > 500 && dk > 300), JSON.stringify(panes)); return JSON.stringify(panes);
+});
 await row(12, "old research URL lands on the guide", async () => {
   await go(p, "#/research/08-mobile-web"); await p.waitForFunction(() => /#\/guides\/08-mobile-web/.test(location.hash)); await p.waitForSelector("main h1");
   return (await p.locator("main h1").first().innerText()).slice(0, 40);

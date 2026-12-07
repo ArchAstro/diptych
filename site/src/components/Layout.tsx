@@ -82,7 +82,9 @@ const SECTIONS = [
 export function Layout() {
   const { effective, toggle } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const { pathname } = useLocation();
+  const { pathname, key: locationKey } = useLocation();
+  // Any navigation (a result, Back, Forward) closes search: it must not sit over a different page.
+  useEffect(() => setPaletteOpen(false), [locationKey]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

@@ -2,8 +2,9 @@
 .bench-wrap { container-type: inline-size; display: flex; flex-direction: column; gap: var(--space-2); }
 .bench { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius-panel); overflow: clip; background: var(--bg-sunk); }
 /* Both pane headers sit in one grid row, so a title that wraps on one side keeps the two aligned. */
-.bench { grid-template-rows: auto 1fr; }
-.pane { min-width: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.pane { min-width: 0; display: flex; flex-direction: column; }
+.bench:not(.bench--capture) { grid-template-rows: auto 1fr; }
+.bench:not(.bench--capture) > .pane { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
 .pane + .pane { border-inline-start: 1px solid var(--line); }
 .pane__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: var(--space-3); min-height: 48px; padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4); background: var(--surface); border-block-end: 1px solid var(--line); }
 .pane__verdict { font: 600 var(--text-label) / 1 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
@@ -27,8 +28,8 @@
 
 @container (max-width: 760px) {
   .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 2px; background: var(--bg-sunk); border-radius: var(--radius-ctl); box-shadow: 0 0 0 1px var(--line); position: sticky; top: var(--space-2); z-index: 5; }
-  .bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-  .pane { display: flex; flex-direction: column; grid-row: auto; }
+  .bench, .bench:not(.bench--capture) { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .bench:not(.bench--capture) > .pane { display: flex; flex-direction: column; grid-row: auto; }
   .bench[data-view="bad"] .pane--good, .bench[data-view="good"] .pane--bad { display: none; }
   .pane + .pane { border: 0; }
   .pane__head { grid-template-columns: minmax(0, 1fr) auto; padding-inline-start: var(--space-3); }
