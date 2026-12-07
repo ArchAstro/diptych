@@ -15,6 +15,9 @@ You are applying Diptych's **Mobile Web, Touch Targets & Safe Areas** standards.
 6. Prefer bottom sheets over centered modals on phones, and place primary actions in the lower thumb zone.
 7. On phones the primary action (composer, send, approve) is visible without scrolling and never covered by a bottom bar or floating launcher; fixed + sticky chrome stays ≤ 30% of viewport height.
 8. Check compact headers for overlap, not just overflow: at 320 and 390 no control may sit on top of another and the title keeps at least ~12 readable characters. Collapse secondary actions into one overflow menu before shrinking the title.
+9. A group of options (composer footer, filter row, toolbar) wraps as rows on phones with each label on one line (`white-space: nowrap`) and the primary action at the trailing edge of the last row; never one control per row, never a label wrapped inside a control.
+10. Measure phones under touch emulation (Playwright `hasTouch: true`), or `(pointer: coarse)` and `(hover: none)` CSS never runs. A 24–32px visual control may keep its size when a pseudo-element extends its hit area to 44px and no `overflow` ancestor clips it.
+11. Anything hidden at a breakpoint is removed from the tab order too (`display: none` or `hidden`), not squeezed to zero width: a focus stop nobody can see is a keyboard trap in practice.
 
 ## Don't → Do Quick Reference (10 scenarios)
 
@@ -40,5 +43,9 @@ You are applying Diptych's **Mobile Web, Touch Targets & Safe Areas** standards.
 ## Storybook
 
 **If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
+## Look Closely (component level)
+
+A page screenshot is too small to show a control sitting 3px low or a label that wrapped. After building or changing a component, run `node <diptych-review>/scripts/component-lens.mjs --url <route or story iframe URL> --selector "<component>" --states default,hover,focus` at 390 and 1440 (`<diptych-review>` is the sibling skill's directory). Open each 2x crop, compare the component with its row peers and with the same component elsewhere, and fix what you see before reporting done.
 
 **Reminder:** You will drift toward `100vh`, 14px mobile inputs that trigger iOS zoom, sticky hover states, and centered desktop modals on phones. Don't.

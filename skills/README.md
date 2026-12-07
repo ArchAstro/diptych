@@ -18,9 +18,14 @@ skills/
 │       └── principles-index.md      # All 169 principles grouped by topic
 ├── diptych-review/          # Adversarial UI/PR audit (P0–P3 + Block/Approve)
 │   ├── SKILL.md
-│   └── references/
-│       ├── review-rubric.md
-│       └── site-self-audit.md
+│   ├── references/
+│   │   ├── review-rubric.md
+│   │   └── site-self-audit.md
+│   └── scripts/
+│       ├── capture.mjs          # routes × viewports × themes: shots, probes, SHA, --baseline, --lens
+│       ├── probes.mjs           # overlap, nav collision, chrome budget, reachability, touch hit areas, focus
+│       ├── component-lens.mjs   # per-component 2x crops + peer alignment/consistency measurements
+│       └── selftest.mjs         # mutation check for every probe and lens finding
 ├── diptych-overhaul/        # Full-site IA, usability & visual overhaul harness + journal
 │   ├── SKILL.md
 │   └── references/
@@ -90,6 +95,17 @@ List all available skills in this repository:
 
 ```sh
 npx skills add archastro/diptych --list
+```
+
+## Developing the skills locally
+
+Installed copies (`~/.agents/skills`, `~/.claude/skills`) do not follow a checkout of this repo. After editing a skill:
+
+```sh
+node scripts/build-skills.mjs            # regenerate the domain skills
+node scripts/install-local.mjs           # sync into the local agent directories (--check lists drift)
+# from a project where `playwright` resolves:
+node <repo>/skills/diptych-review/scripts/selftest.mjs
 ```
 
 ## Regenerate from canonical research

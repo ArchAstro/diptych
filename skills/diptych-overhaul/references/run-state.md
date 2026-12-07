@@ -59,6 +59,13 @@ Every session, including the first, runs this before anything else (`node <skill
 4. **Say what you found** in two lines (phase, ticket, next action) and continue from `Next action`. Never regenerate tickets, contracts or the artboard that already exist: an interrupted run continues, it does not restart.
 5. If the instruction you were given looks truncated (starts mid-word, no verb), ask for it again. `STATE.md` tells you where the run is; it does not tell you what the user just asked.
 
+### Adopting a harness that has no `STATE.md`
+A run started by an older version of this skill, or a branch you were asked to take over, may have `DESIGN_CONTRACTS.md`, `state.json` and `tickets/` but no spine. `status` reports this as `run: "unadopted"`. Do not start Phase 0 and do not work outside the harness:
+1. `node <skill>/scripts/run-state.mjs adopt` writes `STATE.md` from `state.json`, the ticket files and `git log`, with every piece of evidence marked STALE until re-captured.
+2. Read it, correct what it guessed (phase, current ticket, gates you can confirm from the journal), and write `PROTOCOL.md` if it is missing.
+3. Commit the state files. An untracked harness is invisible to the next session and to reviewers; `status` reports it as a problem.
+4. Each follow-up fix becomes a ticket (`NN-followup-<what>`) with the usual exit criteria.
+
 ## 3. During the run: write state at every step
 
 - **Gate asked** → `STATE.md` `Open gate:` names it and `Status: blocked` on the user. **Gate answered** → the Gates row, with who decided.

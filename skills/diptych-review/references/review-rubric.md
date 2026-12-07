@@ -52,6 +52,21 @@
 - The route's primary action (composer, New, Approve) is in the viewport without scrolling and not covered by a bar or floating button.
 - Floating launchers (chat, assistant, feedback) never cover list content or the bottom bar's last tab.
 
+### Component-Level Craft (crop and measure each component; `scripts/component-lens.mjs`)
+- Controls in one row share a center line and a text line (≤ 1.5px). A control that sits low is a **P2**.
+- Controls of one kind in a row share height, type size, line height and radius. A control added later that differs from its neighbors is a **P2**; a look-alike that is not the design-system primitive its neighbors use is a **P2** even when the pixels match.
+- Gaps between neighbors in a row follow one value, apart from a deliberate split between leading and trailing groups.
+- No label wraps to a second line inside a button, select or tab; no label is clipped without a full-text fallback (title, tooltip).
+- On phones, a group of options wraps as rows; three or more narrow controls stacked one per row is a **P2**.
+- Every control shows a focus indicator in the focus crop and a distinct hover state on fine pointers.
+- A focus stop that is zero-size or clipped away by an ancestor is a **P1**: the keyboard user lands on nothing.
+- A link that jumps to a control ("Answer below") works when the target's container is collapsed.
+- Touch targets are judged by hit area under touch emulation: a 24px icon with a 44px pseudo-element target passes; the same icon with a 36px target, or with the extension clipped by `overflow`, fails.
+
+### Attribution (PR reviews)
+- Every finding is reproduced on the merge-base and tagged `introduced`, `worsened` or `pre-existing`. Pre-existing findings are listed separately and do not move the verdict.
+- Probe failures are compared with a merge-base report (`--baseline`); only new failures are the change's.
+
 ### Redundancy & Hidden Actions
 - One item, one place: the same question, status or count shown as an inline marker **and** a summary pill **and** a side panel is a **P2**; name the home and remove the rest.
 - An action the user is being asked to take (answer, approve, reply) is never collapsed by default to save height.
@@ -59,7 +74,7 @@
 - Destructive or exit actions (Sign out, Delete) never sit above the page's content on mobile.
 
 ### Palette Integrity
-- Every hue on the densest screen is in the token contract. Legacy message bubbles, info banners and third-party widgets in an old hue are **P2** each.
+- Every hue on the densest screen is in the token contract. Resolve the colour to its token before flagging it: legacy message bubbles and third-party widgets in an old hue are **P2** each; a banner or badge using the design system's status tokens (info, success, warning, danger) is in contract, whatever its hue.
 - The solid accent is spent on the single primary action per viewport; status pills, idle indicators and badges do not use it.
 
 ### Evidence & Shipping Hygiene (PR and verification reviews)
@@ -67,5 +82,6 @@
 - Verification scripts contain no checks that cannot fail (constants, catch-all selectors, hand-picked chrome lists).
 - At least one real-backend run on the head commit; console errors explained.
 - Remote CI on the head SHA is green, including e2e; tests were not edited to route around a regression.
+- No test file still asserts the nav, routes or labels the change removed; suites outside every CI lane are run by hand and reported.
 - Fixture/mock backends and debug query params are excluded from production builds (**P0** if reachable in production); fixture identities are invented.
 - Tickets or checks marked "verified" by the same agent that wrote the code are reported as self-verified.

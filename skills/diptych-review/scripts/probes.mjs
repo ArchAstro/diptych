@@ -15,8 +15,18 @@
  *   node probes.mjs --url http://localhost:5173/threads/1?fixture=dense \
  *     --primary "#composer textarea" [--density ".message" --baseline-density 6] \
  *     [--viewports 320x800,390x852,669x951,951x669,768x1024,1024x768,1280x800,1440x900] \
- *     [--themes light,dark] [--out report.json]
- * Exits 1 when any probe fails.
+ *     [--themes light,dark] [--out report.json] [--baseline base-report.json]
+ * Exits 1 when any probe fails. With --baseline (a report from the same routes
+ * on the merge-base), exits 1 only for failures the baseline does not have, and
+ * prints the rest as KNOWN, so a regression is not buried under old debt.
+ *
+ * Deliberate exemptions (each has a mutation case in selftest.mjs):
+ *   - no_overlap ignores content that is merely scrolled under fixed/sticky
+ *     chrome, as long as scrolling brings the control clear of it.
+ *   - no_overlap ignores a small control lying wholly inside a larger sibling
+ *     when the small one takes its own taps (row link + trailing menu button).
+ *   - touch_targets measures the hit area, not the box: a 24px icon whose
+ *     pseudo-element extends the target to 44px passes.
  *
  * Every probe returns FAIL when it cannot measure (missing selector, no rows).
  * A probe that cannot fail is not evidence: run the mutation check in
@@ -26,6 +36,15 @@
 export const DEFAULT_VIEWPORTS = [
   "320x800", "390x852", "669x951", "951x669", "768x1024", "1024x768", "1280x800", "1440x900",
 ];
+
+/**
+ * Browser context for a viewport. Phone widths get touch emulation, so `(pointer: coarse)`
+ * and `(hover: none)` rules apply: without it a 390px run measures the desktop pointer's CSS.
+ */
+export function contextOptions(viewport, theme = "light", scale = 1) {
+  const [width, height] = viewport.split("x").map(Number);
+  return { viewport: { width, height }, colorScheme: theme, deviceScaleFactor: scale, hasTouch: width <= 480 };
+}
 
 /** Runs inside the page. Keep it self-contained: no closures over module scope. */
 function probeInPage(config) {
@@ -55,6 +74,31 @@ function probeInPage(config) {
   };
   const probes = [];
   const add = (name, pass, detail) => probes.push({ name, pass: Boolean(pass), detail });
+  /** Inside fixed or sticky chrome (a bar, a floating launcher). */
+  const inChrome = (el) => {
+    for (let n = el; n && n !== document.documentElement; n = n.parentElement) {
+      const pos = getComputedStyle(n).position;
+      if (pos === "fixed" || pos === "sticky") return true;
+    }
+    return false;
+  };
+  const hitsSelf = (el, x, y) => {
+    const top = document.elementFromPoint(x, y);
+    return Boolean(top && (top === el || el.contains(top) || top.contains(el)));
+  };
+  /** Content under a bar is only a defect if scrolling cannot bring it clear. Scroll is restored. */
+  const reachableAfterScroll = (el) => {
+    const saved = [];
+    for (let n = el.parentElement; n; n = n.parentElement) saved.push([n, n.scrollTop, n.scrollLeft]);
+    const wx = window.scrollX;
+    const wy = window.scrollY;
+    el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+    const r = el.getBoundingClientRect();
+    const ok = hitsSelf(el, r.left + r.width / 2, r.top + r.height / 2);
+    for (const [n, t, l] of saved) { n.scrollTop = t; n.scrollLeft = l; }
+    window.scrollTo({ left: wx, top: wy, behavior: "instant" });
+    return ok;
+  };
 
   // 1. Horizontal overflow.
   const de = document.documentElement;
@@ -63,17 +107,31 @@ function probeInPage(config) {
   // 2. No overlap between interactive controls.
   const controls = [...document.querySelectorAll(INTERACTIVE)].filter(visible);
   const overlaps = [];
-  for (let i = 0; i < controls.length && overlaps.length < 20; i++) {
+  let layered = 0;
+  for (let i = 0; i < controls.length && overlaps.length < 50; i++) {
     for (let j = i + 1; j < controls.length; j++) {
       const a = controls[i];
       const b = controls[j];
       if (a.contains(b) || b.contains(a)) continue;
+      // One in chrome, one in scrolling content: judged below by whether it can scroll clear.
+      if (inChrome(a) !== inChrome(b)) continue;
       const ra = a.getBoundingClientRect();
       const rb = b.getBoundingClientRect();
       const area = intersect(ra, rb);
       if (!area) continue;
       const smaller = Math.min(ra.width * ra.height, rb.width * rb.height);
-      if (area / smaller >= 0.15) overlaps.push({ a: label(a), b: label(b), coveredShare: Number((area / smaller).toFixed(2)) });
+      const share = area / smaller;
+      if (share < 0.15) continue;
+      // A small control sitting wholly inside a larger sibling and taking its own taps
+      // (a row link with a trailing menu button) is a layered target, not a collision.
+      const [small, sr] = ra.width * ra.height <= rb.width * rb.height ? [a, ra] : [b, rb];
+      if (share >= 0.98) {
+        const top = document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height / 2);
+        const big = small === a ? b : a;
+        // Fails only when the larger sibling itself is drawn over the small one; anything else covering it is the occlusion check's call.
+        if (!top || !(top === big || big.contains(top))) { layered++; continue; }
+      }
+      overlaps.push({ a: label(a), b: label(b), coveredShare: Number(share.toFixed(2)) });
     }
   }
   // 2b. A control whose center is covered by an unrelated element.
@@ -88,10 +146,11 @@ function probeInPage(config) {
     // A label covering its own input, or an overlay that forwards clicks, is fine.
     if (top.closest("label") && top.closest("label").contains(el)) continue;
     if (getComputedStyle(top).pointerEvents === "none") continue;
+    if (inChrome(top) && !inChrome(el) && reachableAfterScroll(el)) continue;
     occluded.push({ control: label(el), coveredBy: label(top) });
-    if (occluded.length >= 20) break;
+    if (occluded.length >= 50) break;
   }
-  add("no_overlap", overlaps.length === 0 && occluded.length === 0, { overlaps, occluded, controlsChecked: controls.length });
+  add("no_overlap", overlaps.length === 0 && occluded.length === 0, { overlaps, occluded, controlsChecked: controls.length, layeredTargets: layered });
 
   // 3. Nav collision: children of header/nav overlapping, or titles clipped to a stub.
   const bars = [...document.querySelectorAll('header, nav, [role="banner"], [role="navigation"], [role="toolbar"]')].filter(visible);
@@ -168,11 +227,29 @@ function probeInPage(config) {
 
   // 7. Touch targets on phones.
   if (phone) {
-    const small = controls
-      .map((el) => ({ el, r: el.getBoundingClientRect() }))
-      .filter(({ el, r }) => (r.width < 44 || r.height < 44) && !el.closest("p, li, td") )
-      .map(({ el, r }) => ({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) }));
-    add("touch_targets", small.length === 0, { undersized: small.slice(0, 20), count: small.length });
+    // Hit area, not box: a pseudo-element or padding wrapper that takes the tap counts.
+    // Sample 21.5px either side of the center; a point off-screen counts (the screen edge is the target).
+    const takesTap = (el, x, y) => {
+      if (x < 0 || y < 0 || x >= vw || y >= vh) return true;
+      const top = document.elementFromPoint(x, y);
+      if (!top) return false;
+      if (top === el || el.contains(top)) return true;
+      const lab = top.closest("label");
+      return Boolean(lab && (lab.contains(el) || (el.id && lab.htmlFor === el.id)));
+    };
+    const small = [];
+    let extended = 0;
+    for (const el of controls) {
+      const r = el.getBoundingClientRect();
+      if ((r.width >= 44 && r.height >= 44) || el.closest("p, li, td")) continue;
+      const cx = r.left + r.width / 2;
+      const cy = r.top + r.height / 2;
+      const wide = r.width >= 44 || (takesTap(el, cx - 21.5, cy) && takesTap(el, cx + 21.5, cy));
+      const tall = r.height >= 44 || (takesTap(el, cx, cy - 21.5) && takesTap(el, cx, cy + 21.5));
+      if (wide && tall) { extended++; continue; }
+      small.push({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) });
+    }
+    add("touch_targets", small.length === 0, { undersized: small.slice(0, 50), count: small.length, passedByExtendedHitArea: extended });
   }
   return probes;
 }
@@ -192,11 +269,26 @@ async function focusProbe(page, config) {
       const inView = r.top >= 0 && r.bottom <= vh && r.left >= 0 && r.right <= vw;
       const top = inView ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
       const covered = Boolean(top && top !== el && !el.contains(top) && !top.contains(el));
+      // What is left of the element after every clipping ancestor: a focus stop squeezed to nothing is invisible.
+      let left = r.left, right = r.right, topY = r.top, bottom = r.bottom;
+      // Fixed elements escape every ancestor's clip; absolute ones are clipped only from their containing block up.
+      let chain = getComputedStyle(el).position;
+      for (let n = el.parentElement; n && n !== document.documentElement; n = n.parentElement) {
+        if (chain === "fixed") break;
+        const s = getComputedStyle(n);
+        if (chain === "absolute" && s.position === "static") continue;
+        chain = s.position;
+        if (s.overflowX === "visible" && s.overflowY === "visible") continue;
+        const c = n.getBoundingClientRect();
+        if (s.overflowX !== "visible") { left = Math.max(left, c.left); right = Math.min(right, c.right); }
+        if (s.overflowY !== "visible") { topY = Math.max(topY, c.top); bottom = Math.min(bottom, c.bottom); }
+      }
+      const invisible = right - left < 2 || bottom - topY < 2;
       const name = `${el.tagName.toLowerCase()}${el.id ? "#" + el.id : ""} "${(el.getAttribute("aria-label") || el.textContent || "").trim().slice(0, 30)}"`;
-      return { name, inView, covered, isPrimary: primary ? el.matches(primary) || Boolean(el.closest(primary)) : false };
+      return { name, inView, covered, invisible, isPrimary: primary ? el.matches(primary) || Boolean(el.closest(primary)) : false };
     }, config.primary ?? null);
     if (!info) continue;
-    if (!info.inView || info.covered) obscured.push({ tab: i, el: info.name, inView: info.inView, covered: info.covered });
+    if (!info.inView || info.covered || info.invisible) obscured.push({ tab: i, el: info.name, inView: info.inView, covered: info.covered, invisible: info.invisible });
     if (info.isPrimary && primaryAt === null) primaryAt = i;
   }
   const out = [{ name: "focus_unobscured", pass: obscured.length === 0, detail: { obscured: obscured.slice(0, 20), tabs: maxTabs } }];
@@ -217,6 +309,44 @@ export async function runProbes(page, config = {}) {
   return { pass: probes.every((p) => p.pass), probes };
 }
 
+/** Stable identities of what failed in one probe: one key per offending element or pair, else the probe name. */
+function failureKeys(probe) {
+  const keys = [];
+  for (const value of Object.values(probe.detail ?? {})) {
+    if (!Array.isArray(value)) continue;
+    for (const item of value) {
+      const text = typeof item === "object" && item !== null
+        ? Object.entries(item).filter(([, v]) => typeof v === "string").map(([k, v]) => `${k}=${v}`).join("&")
+        : String(item);
+      keys.push(`${probe.name}|${text}`);
+    }
+  }
+  return keys.length ? keys : [probe.name];
+}
+
+/**
+ * Split a report's failures into new and known against a baseline report (same routes, merge-base).
+ * @returns {{newFailures: {viewport: string, theme: string, key: string}[], known: number}}
+ */
+export function diffAgainstBaseline(report, baseline) {
+  const seen = new Set();
+  for (const r of baseline.results ?? []) {
+    for (const p of r.probes) if (!p.pass) for (const k of failureKeys(p)) seen.add(`${r.route ?? ""}|${r.viewport}|${r.theme}|${k}`);
+  }
+  const newFailures = [];
+  let known = 0;
+  for (const r of report.results ?? []) {
+    for (const p of r.probes) {
+      if (p.pass) continue;
+      for (const k of failureKeys(p)) {
+        if (seen.has(`${r.route ?? ""}|${r.viewport}|${r.theme}|${k}`)) known++;
+        else newFailures.push({ route: r.route, viewport: r.viewport, theme: r.theme, key: k });
+      }
+    }
+  }
+  return { newFailures, known };
+}
+
 function parseArgs(argv) {
   const args = {};
   for (let i = 0; i < argv.length; i++) {
@@ -232,12 +362,12 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.url) {
-    console.error("usage: probes.mjs --url <url> --primary <selector> [--density <selector> --baseline-density <n>] [--viewports WxH,...] [--themes light,dark] [--out report.json]");
+    console.error("usage: probes.mjs --url <url> --primary <selector> [--density <selector> --baseline-density <n>] [--viewports WxH,...] [--themes light,dark] [--out report.json] [--baseline base-report.json]");
     process.exit(2);
   }
   const { createRequire } = await import("node:module");
   const { pathToFileURL } = await import("node:url");
-  const { writeFileSync } = await import("node:fs");
+  const { writeFileSync, readFileSync } = await import("node:fs");
   let chromium;
   try {
     const require = createRequire(pathToFileURL(`${process.cwd()}/`).href);
@@ -258,8 +388,7 @@ async function main() {
   try {
     for (const theme of themes) {
       for (const vp of viewports) {
-        const [width, height] = vp.split("x").map(Number);
-        const context = await browser.newContext({ viewport: { width, height }, colorScheme: theme });
+        const context = await browser.newContext(contextOptions(vp, theme));
         const page = await context.newPage();
         const consoleErrors = [];
         page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text().slice(0, 200)); });
@@ -277,10 +406,20 @@ async function main() {
   }
   const failed = results.filter((r) => !r.pass);
   const report = { url: args.url, generatedAt: new Date().toISOString(), total: results.length, failed: failed.length, results };
+  let diff = null;
+  if (typeof args.baseline === "string") {
+    diff = diffAgainstBaseline(report, JSON.parse(readFileSync(args.baseline, "utf8")));
+    report.baseline = { file: args.baseline, known: diff.known, newFailures: diff.newFailures };
+  }
   if (typeof args.out === "string") writeFileSync(args.out, JSON.stringify(report, null, 2));
   for (const r of results) {
     const bad = r.probes.filter((p) => !p.pass).map((p) => p.name);
     console.log(`${r.pass ? "PASS" : "FAIL"}  ${r.viewport.padEnd(9)} ${r.theme.padEnd(5)} ${bad.join(", ")}`);
+  }
+  if (diff) {
+    console.log(`\nAgainst baseline: ${diff.newFailures.length} new, ${diff.known} known (pre-existing).`);
+    for (const f of diff.newFailures.slice(0, 40)) console.log(`NEW   ${f.viewport.padEnd(9)} ${f.theme.padEnd(5)} ${f.key}`);
+    process.exit(diff.newFailures.length ? 1 : 0);
   }
   process.exit(failed.length ? 1 : 0);
 }

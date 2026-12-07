@@ -22,6 +22,7 @@ Why this skill exists: without explicit constraints, agents converge on the stat
 5. **Plan tokens before code** — Write 4–6 named colors (OKLCH), 1–2 font families with stated rationale, spacing/radius scale, layout concept, and **one signature element**. Review the plan for genericness ("could this belong to any SaaS?") before coding.
 6. **Build every state** — Default, hover (fine-pointer gated), `:focus-visible`, active, disabled (avoid when possible; explain instead), loading (150–300ms delay), empty (invites next action), error (names cause + fix), success, long/missing content, and `prefers-reduced-motion`.
 7. **Render, look, and subtract** — Check at `320px`, laptop, and wide viewports + dark mode + reduced motion. Run `references/anti-slop-checklist.md` and **remove one accessory** before shipping.
+8. **Look closely at each component** — A page screenshot is too small to show a control sitting 3px low or a label that wrapped. See *Look Closely* below; do it for every component you added or changed, before you report done.
 
 ## Refuse Unless the Brief Asks (named defaults → replacement)
 
@@ -61,6 +62,13 @@ Load the specific skill(s) that match the components you are touching:
 ## Storybook
 
 **If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
+## Look Closely (component level)
+
+1. Run `node <diptych-review>/scripts/component-lens.mjs --url <route or story iframe URL> --selector "<component>" --states default,hover,focus` at `390` and `1440` (`<diptych-review>` is the sibling skill's directory; omit `--selector` to discover every control group on the page).
+2. Open each 2x crop. Compare the component with its **row peers** (a control added to a row is the same primitive as its neighbors: height, baseline, type size, chevron, hover, focus) and with the **same component elsewhere** in the app.
+3. Fix what the measurements and crops show: off-center controls, uneven heights or gaps, mixed type sizes, wrapped or clipped labels, options stacked one per row on phones, missing focus indicator.
+4. For page-level proof (overflow, overlap, reachability), use `<diptych-review>/scripts/capture.mjs` with a route config instead of a one-off screenshot script.
 
 ## References (load on demand)
 

@@ -12,7 +12,8 @@ You are applying Diptych's **Spacing, Layout, Density & Logical Properties** sta
 3. Prefer parent `gap` (flex/grid) over child `margin` so components stay composable without margin-collapse hacks.
 4. Enforce concentric radii: `inner-radius = outer-radius - padding`.
 5. Optically align icons + text (slightly less padding on the icon side of buttons; align text baselines, not bounding boxes).
-6. Use CSS logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) so RTL layouts work automatically.
+6. Measure rows instead of eyeballing them: controls in one row share a center line, a text line, a height per kind and one gap value. Check with `diptych-review/scripts/component-lens.mjs` and read the 2x crop.
+7. Use CSS logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) so RTL layouts work automatically.
 
 ## Don't → Do Quick Reference (10 scenarios)
 
@@ -38,5 +39,9 @@ You are applying Diptych's **Spacing, Layout, Density & Logical Properties** sta
 ## Storybook
 
 **If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
+## Look Closely (component level)
+
+A page screenshot is too small to show a control sitting 3px low or a label that wrapped. After building or changing a component, run `node <diptych-review>/scripts/component-lens.mjs --url <route or story iframe URL> --selector "<component>" --states default,hover,focus` at 390 and 1440 (`<diptych-review>` is the sibling skill's directory). Open each 2x crop, compare the component with its row peers and with the same component elsewhere, and fix what you see before reporting done.
 
 **Reminder:** You will drift toward equal padding and gap everywhere, child margins instead of container gap, and identical outer/inner border-radii. Don't.

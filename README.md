@@ -34,20 +34,23 @@ site/                     ← Vite + React + TS
   src/demos/<category>/<scenario-id>.tsx   one live demo per scenario (auto-discovered, incl. Duo frame)
   src/demos/kit/          shared fictional product "Relay" (data, icons, primitives, CSS)
 
-skills/                   ← Modular Agent Skill library (18 skills, `npx skills` ready)
+skills/                   ← Modular Agent Skill library (20 skills, `npx skills` ready)
   README.md               skill index & `npx skills` install instructions
   diptych-design/         router + build workflow + craft floor + anti-slop + 181 principles
-  diptych-review/         adversarial P0–P3 design review rubric + worked self-audit
+  diptych-review/         adversarial P0–P3 design review rubric + capture driver, usability probes, component lens
+  diptych-overhaul/       full-site IA + visual overhaul harness (gates, fixtures, run state)
+  diptych-storybook/      systematic Storybook: taxonomy, permutation matrix, isolation refactors
   diptych-ios/            iOS 26/27 Liquid Glass + iPhone Duo vs Normal iPhone (17 scenarios)
   diptych-<domain>/       15 self-contained web/cross-platform domain skills (168 scenarios + guides)
 scripts/
   build-skills.mjs        regenerates domain skills & references from research/
+  install-local.mjs       syncs skills/ into ~/.agents/skills + ~/.claude/skills (`--check` to see drift)
 ```
 
 ## Install Skills (`npx skills`)
 
 ```sh
-# Full library (18 skills)
+# Full library (20 skills)
 npx skills add archastro/diptych
 
 # Core build + review + iOS/Duo skills
@@ -56,6 +59,8 @@ npx skills add archastro/diptych --skill diptych-design --skill diptych-review -
 # List all available skills
 npx skills add archastro/diptych --list
 ```
+
+Working on the skills themselves? Installed copies do not follow this checkout. After editing, run `node scripts/install-local.mjs` (or `--check` to see what is stale), then restart the agent session.
 
 ## Running a Design Review
 

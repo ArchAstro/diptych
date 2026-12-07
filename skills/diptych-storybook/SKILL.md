@@ -32,6 +32,7 @@ Load `references/permutation-matrix.md`. For each component, derive its matrix f
 - **Interaction** (`play`): the user's path through the component, asserting what they would see. Keyboard path as well as pointer.
 - **Accessibility**: automated checks set to fail the run, not warn.
 - **Layout**: no horizontal overflow, no overlapping controls, primary action reachable at the narrow viewport. Reuse `diptych-review/scripts/probes.mjs` against the story's iframe URL.
+- **Component lens**: `node <diptych-review>/scripts/component-lens.mjs --url "<storybook>/iframe.html?id=<story-id>&viewMode=story" --states default,hover,focus`. A story is the best place to look closely: it crops the component at 2x and measures its controls against each other (alignment, heights, gaps, type, wrapped or clipped labels). Open the crops for every composite and above.
 - **Visual**: a snapshot per story × theme × key viewport, if the repo has a visual-test path.
 Wire the story tests into the repo's CI command. A story that is not run in CI rots.
 

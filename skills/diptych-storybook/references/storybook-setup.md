@@ -8,12 +8,18 @@ Storybook's API moves between major versions: the story format, where test helpe
 3. If Storybook is **already installed**: do not upgrade it, change its story format, or reorganize its files as a side effect. Match the existing stories. Propose an upgrade separately if a needed feature is missing.
 4. If Storybook is **absent**: use the official init command from the docs for the current version, choosing the framework integration that matches the app's bundler. Commit the untouched scaffold first, then delete the example stories in a second commit.
 
-Things that were true at the time of writing and must be re-checked against the installed version:
+Things that were true at the time of writing (checked against the version 11 docs, December 2026) and must be re-checked against the installed version:
 - Story format: object stories with a typed meta (CSF 3) are widely used; newer majors add factory-style stories (`preview.meta(...)` → `meta.story(...)`). Older formats still work. **Use the format the repo already uses; for a new install use what the init scaffold generates.**
 - Test helpers (`expect`, `fn`, `userEvent`, and the story's `canvas`) are imported from `storybook/test` in current majors (older: `@storybook/test`).
 - Story tests run through the Vitest addon (`@storybook/addon-vitest`, browser mode with Playwright) on Vite-based setups; older setups use the separate test-runner. Use whichever the repo has; on a new Vite install, add the Vitest addon.
 - Accessibility: `@storybook/addon-a11y`, with `parameters.a11y.test` set to `'error'` so violations fail the run (`'todo'` only warns).
 - Tags (`tags: [...]`) include or exclude stories from docs and test runs.
+- Network mocking: `msw` + `msw-storybook-addon` (`npx msw init ./public --save`). With factory stories the addon is registered in the preview (`addons: [addonMsw()]`) and a story sets handlers in `beforeEach({ msw }) { msw.use(...) }`; object stories can use an `msw` parameter. The docs do not show a switch that fails unhandled requests: add one yourself (a catch-all handler that throws) so nothing reaches a real API.
+- Module mocking: `sb.mock(import('../lib/session.ts'), { spy: true })` from `storybook/test`, called only in the preview file, with relative paths and extensions (no aliases). Alternatives: `package.json` subpath imports with a `storybook` condition, or builder aliases.
+- Viewports: built in (`storybook/viewport`). Register with `parameters.viewport.options`; a story selects one with `globals: { viewport: { value: '<name>', isRotated: false } }`.
+- Theme switch: `globalTypes.theme.toolbar` plus `initialGlobals`, read in a decorator through `context.globals.theme`.
+- Visual tests: the documented path is `@chromatic-com/storybook`, which needs the hosted Chromatic service. Ask before adding it (§4.3).
+- Not documented, so verify on the built output before relying on it: that the static build contains `index.json`, and the per-story URL `iframe.html?id=<story-id>&viewMode=story`. Also check which story format the init scaffold generated instead of assuming.
 
 ## 2. Preview: global decorators and modes (do this once, before any story)
 The preview config is where the app's world is rebuilt. Without it every story needs its own wrappers and most containers cannot render.

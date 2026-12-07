@@ -14,7 +14,8 @@ You are applying Diptych's **Navigation, Menus & Information Architecture** stan
 5. Never let tabs wrap into two rows or hide overflow without a clear scroll cue or overflow menu.
 6. Measure bar crowding at every width from 320 to 1440 (including 1024 and 1280): no two header/nav children may overlap and no title may clip to a stub. Uncrowd by moving utility links into the account menu and collapsing labels to icons with tooltips, not with `overflow: hidden`.
 7. Reducing top-level destinations must not bury used features: anything with meaningful user-time keeps a visible one-tap path (chip, tab, inline section), never ⌘K-only.
-8. Keep settings organized by user mental model with search, not by backend database tables.
+8. A link or button that jumps to a control ('Answer below', 'Review changes') opens whatever is collapsed around its target before moving focus; test it with the target collapsed.
+9. Keep settings organized by user mental model with search, not by backend database tables.
 
 ## Don't → Do Quick Reference (14 scenarios)
 
@@ -44,5 +45,9 @@ You are applying Diptych's **Navigation, Menus & Information Architecture** stan
 ## Storybook
 
 **If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
+## Look Closely (component level)
+
+A page screenshot is too small to show a control sitting 3px low or a label that wrapped. After building or changing a component, run `node <diptych-review>/scripts/component-lens.mjs --url <route or story iframe URL> --selector "<component>" --states default,hover,focus` at 390 and 1440 (`<diptych-review>` is the sibling skill's directory). Open each 2x crop, compare the component with its row peers and with the same component elsewhere, and fix what you see before reporting done.
 
 **Reminder:** You will drift toward hamburger drawers on mobile, `<div onClick>` nav items, and animated ⌘K palettes. Don't.

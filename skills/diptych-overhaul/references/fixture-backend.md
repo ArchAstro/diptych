@@ -43,6 +43,7 @@ When the real stack is cheap to run locally: a `seed:<scenario>` script that wri
 5. **Checked in**: the fixture layer ships with the overhaul PR and becomes the permanent visual-testing substrate (Storybook-free, route-level).
 6. **Never in the production bundle.** The switch must be dead code in a production build: load the fixture module through a dynamic `import()` behind a build-time flag (`import.meta.env.DEV`, `process.env.NODE_ENV !== "production"`, or a dedicated `VITE_FIXTURE` build), never an unconditional import in the app entry. A `?fixture=` param that works in production lets any visitor swap the real API for fake data. **Prove it**: build for production, then confirm the scenario names do not appear in the output (`grep -r "dense-thread" dist/` returns nothing) and that `?fixture=dense` changes nothing. Record the result in the `00-fixtures` close.
 7. **Neutral identities.** Fixture users, orgs and emails are invented (`Ada Example`, `ada@example.test`). Never the real name, handle or email of the user or a teammate.
+8. **Fixtures parse through the app's own schemas.** One unit test loads every scenario and runs each response through the validators the client uses (zod, io-ts, generated types). When the base branch changes an API shape, that test fails; without it the fixture renders a raw validation error into a screenshot after the next merge.
 
 ## 3. Usability Probes (run on every surface, every viewport — these replace "0 overflows")
 
@@ -76,6 +77,6 @@ A failed probe is a **P0** on that ticket. Screenshots from a failed probe still
 
 ## 4. What to add to the harness
 
-- `design-journal/capture.mjs` gains `--scenario <name>` and `--baseline <dir>`, imports `diptych-review/scripts/probes.mjs`, and runs every probe, writing `report.json` with per-probe pass/fail per viewport. One capture script per run: extend it rather than writing one-off `node -e` browser scripts for each question.
+- Capture with `diptych-review/scripts/capture.mjs --config design-harness/capture.config.json --out design-journal/shots/<ticket>`: one route entry per surface and scenario, each with its own `primary` selector. It writes `report.json` (probes per route, viewport and theme, plus the commit SHA), takes `--baseline <report.json>` to separate new failures from old ones, and `--lens` for component crops. Phone widths run with touch emulation. Add routes to the config rather than writing one-off `node -e` browser scripts for each question; a job-specific step (type → send → reply) goes in a small script that imports `runProbes`.
 - `DESIGN_CONTRACTS.md` → *Verification Environment* names the fixture tier, the switch, and the scenario per ticket.
 - Ticket template → `Scenario:` line and probes in Exit Criteria (see `design-harness.md`).

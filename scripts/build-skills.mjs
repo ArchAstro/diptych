@@ -44,6 +44,7 @@ const DOMAIN_META = [
       "Never let tabs wrap into two rows or hide overflow without a clear scroll cue or overflow menu.",
       "Measure bar crowding at every width from 320 to 1440 (including 1024 and 1280): no two header/nav children may overlap and no title may clip to a stub. Uncrowd by moving utility links into the account menu and collapsing labels to icons with tooltips, not with `overflow: hidden`.",
       "Reducing top-level destinations must not bury used features: anything with meaningful user-time keeps a visible one-tap path (chip, tab, inline section), never ⌘K-only.",
+      "A link or button that jumps to a control ('Answer below', 'Review changes') opens whatever is collapsed around its target before moving focus; test it with the target collapsed.",
       "Keep settings organized by user mental model with search, not by backend database tables.",
     ],
     reminder: "You will drift toward hamburger drawers on mobile, `<div onClick>` nav items, and animated ⌘K palettes. Don't.",
@@ -143,6 +144,9 @@ const DOMAIN_META = [
       "Prefer bottom sheets over centered modals on phones, and place primary actions in the lower thumb zone.",
       "On phones the primary action (composer, send, approve) is visible without scrolling and never covered by a bottom bar or floating launcher; fixed + sticky chrome stays ≤ 30% of viewport height.",
       "Check compact headers for overlap, not just overflow: at 320 and 390 no control may sit on top of another and the title keeps at least ~12 readable characters. Collapse secondary actions into one overflow menu before shrinking the title.",
+      "A group of options (composer footer, filter row, toolbar) wraps as rows on phones with each label on one line (`white-space: nowrap`) and the primary action at the trailing edge of the last row; never one control per row, never a label wrapped inside a control.",
+      "Measure phones under touch emulation (Playwright `hasTouch: true`), or `(pointer: coarse)` and `(hover: none)` CSS never runs. A 24–32px visual control may keep its size when a pseudo-element extends its hit area to 44px and no `overflow` ancestor clips it.",
+      "Anything hidden at a breakpoint is removed from the tab order too (`display: none` or `hidden`), not squeezed to zero width: a focus stop nobody can see is a keyboard trap in practice.",
     ],
     reminder: "You will drift toward `100vh`, 14px mobile inputs that trigger iOS zoom, sticky hover states, and centered desktop modals on phones. Don't.",
   },
@@ -208,6 +212,7 @@ const DOMAIN_META = [
       "Prefer parent `gap` (flex/grid) over child `margin` so components stay composable without margin-collapse hacks.",
       "Enforce concentric radii: `inner-radius = outer-radius - padding`.",
       "Optically align icons + text (slightly less padding on the icon side of buttons; align text baselines, not bounding boxes).",
+      "Measure rows instead of eyeballing them: controls in one row share a center line, a text line, a height per kind and one gap value. Check with `diptych-review/scripts/component-lens.mjs` and read the 2x crop.",
       "Use CSS logical properties (`margin-inline`, `padding-block`, `inset-inline-start`) so RTL layouts work automatically.",
     ],
     reminder: "You will drift toward equal padding and gap everywhere, child margins instead of container gap, and identical outer/inner border-radii. Don't.",
@@ -224,6 +229,8 @@ const DOMAIN_META = [
       "Replace boolean prop explosions (`isPrimary`, `isSmall`, `isDanger`, `isOutline`) with explicit discriminated `variant` and `size` unions.",
       "Consolidate redundant variants (kill the 'seven slightly different buttons' anti-pattern) and enforce a single icon library/stroke weight.",
       "Lint against raw hex/px one-off values so design and code stay synced.",
+      "Before writing an override, find the cascade layer of the rule you are overriding: a rule inside `@layer` loses to any unlayered rule whatever its specificity. Put the override in the same or a later layer (or beside the unlayered rule) and confirm it in computed style.",
+      "A control added to an existing row uses the same primitive as its neighbors (same component, size, chevron, states); a hand-built look-alike drifts the first time the primitive changes.",
       "Document component *when to use / when not to use* alongside live examples, not just prop tables.",
     ],
     reminder: "You will drift toward hardcoded hex colors, 9 boolean props on a Button component, and docs that only list TypeScript props. Don't.",
@@ -358,6 +365,10 @@ ${tableRows}
 ## Storybook
 
 **If the repo has a Storybook** (a \`.storybook/\` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load \`diptych-storybook\`.
+
+## Look Closely (component level)
+
+A page screenshot is too small to show a control sitting 3px low or a label that wrapped. After building or changing a component, run \`node <diptych-review>/scripts/component-lens.mjs --url <route or story iframe URL> --selector "<component>" --states default,hover,focus\` at 390 and 1440 (\`<diptych-review>\` is the sibling skill's directory). Open each 2x crop, compare the component with its row peers and with the same component elsewhere, and fix what you see before reporting done.
 
 **Reminder:** ${dom.reminder}
 `;

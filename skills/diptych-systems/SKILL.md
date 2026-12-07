@@ -12,7 +12,9 @@ You are applying Diptych's **Design Systems, Tokens & Component APIs** standards
 3. Replace boolean prop explosions (`isPrimary`, `isSmall`, `isDanger`, `isOutline`) with explicit discriminated `variant` and `size` unions.
 4. Consolidate redundant variants (kill the 'seven slightly different buttons' anti-pattern) and enforce a single icon library/stroke weight.
 5. Lint against raw hex/px one-off values so design and code stay synced.
-6. Document component *when to use / when not to use* alongside live examples, not just prop tables.
+6. Before writing an override, find the cascade layer of the rule you are overriding: a rule inside `@layer` loses to any unlayered rule whatever its specificity. Put the override in the same or a later layer (or beside the unlayered rule) and confirm it in computed style.
+7. A control added to an existing row uses the same primitive as its neighbors (same component, size, chevron, states); a hand-built look-alike drifts the first time the primitive changes.
+8. Document component *when to use / when not to use* alongside live examples, not just prop tables.
 
 ## Don't → Do Quick Reference (10 scenarios)
 
@@ -38,5 +40,9 @@ You are applying Diptych's **Design Systems, Tokens & Component APIs** standards
 ## Storybook
 
 **If the repo has a Storybook** (a `.storybook/` directory): use it. Find the stories for the components you touch, check your change in each state there, and add or update stories for the states you add or change in the same commit. For coverage work or components that cannot render in isolation, load `diptych-storybook`.
+
+## Look Closely (component level)
+
+A page screenshot is too small to show a control sitting 3px low or a label that wrapped. After building or changing a component, run `node <diptych-review>/scripts/component-lens.mjs --url <route or story iframe URL> --selector "<component>" --states default,hover,focus` at 390 and 1440 (`<diptych-review>` is the sibling skill's directory). Open each 2x crop, compare the component with its row peers and with the same component elsewhere, and fix what you see before reporting done.
 
 **Reminder:** You will drift toward hardcoded hex colors, 9 boolean props on a Button component, and docs that only list TypeScript props. Don't.

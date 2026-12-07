@@ -41,10 +41,11 @@ Record the user's own words verbatim at the top of the journal. Answers you wrot
 Load `references/fixture-backend.md`, `references/ia-and-usability-audit.md`, `references/triage-and-parity.md`. Load with the skill tool: `diptych-navigation`, `diptych-mobile`.
 0. **Existing Storybook?** If `.storybook/` exists, read its stories for the primitives and dense components first: it is the fastest way to see states, and its fixtures are the starting point for the fixture layer (share them, do not duplicate). Token and primitive tickets verify against the story set, and every ticket updates the stories of the components it changes.
 1. **Seeing gate**: if any route or the densest surface cannot be shown populated, interactive, and in worst-case content, **build the fixture layer first** (Tier A/B/C) and check it in, **excluded from production builds** (`fixture-backend.md` §2). Capture the scenario name with every screenshot.
+2. **Live path, proven now**: before G2, drive the real backend end to end once (sign in, create the main object, act on it, get a real response). Look first for the repo's own local-stack or dogfood skill or script (`.claude/skills/`, `scripts/`, the README, the CI workflow). Read the response body of every failure before guessing its cause. Record the exact commands in `DESIGN_CONTRACTS.md` → *Verification Environment*. If it does not work within about 30 minutes, put that in the G2 packet and let the user choose what substitutes. G4 needs this run again on the head SHA; finding out there that it was never possible costs hours.
 2. **Map**: route inventory with job, depth, overlap, user-time %.
 3. **Noun→Job map**: which nouns secretly serve which jobs; proposed job-shaped destinations; **reduction target** (fewer top-level items than today).
 4. **Triage**: PROTECT = *behaviors*, never directories; densest surface never exempt; PROTECT ≤ ~30% of user-time. Capability Parity Ledger for every dense control.
-5. **Baseline**: `dense` + `worst-case` scenarios at `320 / 390 / Duo portrait 669×951 / Duo landscape 951×669 / 768 / 1440`, light+dark, **with usability probes** (`fixture-backend.md` §3) — a baseline that fails probes is itself a finding.
+5. **Baseline**: `dense` + `worst-case` scenarios at `320 / 390 / Duo portrait 669×951 / Duo landscape 951×669 / 768 / 1440`, light+dark, **with usability probes** (`fixture-backend.md` §3) — a baseline that fails probes is itself a finding. Capture it with `diptych-review/scripts/capture.mjs --lens` and a checked-in `design-harness/capture.config.json`; keep its `report.json`, because every later capture passes it as `--baseline` so old debt and new regressions stay apart.
 6. **Diagnose** with the 7 lenses (incl. *adjacent-chrome collision*). Present diagnosis + IA diff + triage to the user → **G2**.
 
 ## Phase 2 — Concepts on the Artboard (G3)
@@ -57,8 +58,12 @@ Load `references/award-craft-bar.md`, `references/artboard-and-journal.md`, `ref
 ## Phase 3 — Seed the Design Harness
 Load `references/design-harness.md`. Write `PROTOCOL.md` first (the gate definitions, copied verbatim, so a session that resumes from the harness can follow them without this skill in context), then `DESIGN_CONTRACTS.md` (concept, locked IA, tokens, **fixture tier + scenarios**, protected behaviors + ledger, `Owns:` map, verification env). Tickets: Wave 1 tokens + shell/IA skeleton → Wave 2..N surface tickets (**the densest surface gets its own ticket, early**) → `98-subtractive-pass` → `99-final-review`. Every ticket carries `Scenario:`, `Triage:`, `Protected:`, `Skills:`, `Mock:`, and probe-based Exit Criteria. Every route in the Phase 1 inventory gets a ticket with a concrete structural change or an explicit `DEFER` the user approved at G2; "verify" is not a ticket outcome.
 
+**Test inventory.** Grep the whole test tree (unit, e2e, visual) for the routes, nav labels and selectors the locked IA removes or renames. Each file goes on the owning ticket's `Tests:` line as `rewrite` or `delete`. Include suites that no CI lane runs and tell the user about them: "repo gates are what CI runs" cannot see a 1,000-line e2e file that still expects the old navigation.
+
 ## Phase 4 — Execute & Verify
 Harness loop. Before the first edit of a ticket, **call the skill tool** for `diptych-design` and every name on the ticket's `Skills:` line; the journal card lists the skills actually loaded. Each close is verified independently: ownership, re-run proofs **and probes** on `dense`/`worst-case`, Parity Check driven in the browser, **Reskin Detector + Stranger Test** (`anti-reskin-gate.md` §1–2), journal entry with before/after, one commit per ticket.
+- **Component pass on every close**: run `diptych-review/scripts/component-lens.mjs` on the ticket's components at 390 and 1440 with `--states default,hover,focus`, and open the crops. A control must match its row peers (height, baseline, type, chevron); labels do not wrap inside controls; options do not stack one per row on phones. Page shots do not show these.
+- **After every merge of the base branch**: new controls and API changes arrive on surfaces you already closed. Re-run the capture on every surface whose files the merge touched, run the fixture schema test (`fixture-backend.md` §2), and mark older evidence STALE.
 - **You cannot verify a ticket you built.** Spawn a fresh verifier (subagent or new session) or mark the ticket `self-verified`, never `verified` (`design-harness.md` §4).
 - **Repo gates are what CI runs**, including e2e and lint, not the quick subset (`design-harness.md` §1).
 - **Any later request that touches a surface** ("update the marketing page", "redo X") is a surface ticket: same detector, Stranger Test, probes and verifier before commit, even after G4.
@@ -78,6 +83,7 @@ Full protocol in `references/run-state.md`. In short:
 3. Tell the user in two lines where the run is, then continue from `Next action`. Do not rewrite tickets, contracts or the artboard that already exist.
 4. If the first message looks truncated (starts mid-word, no instruction verb), say so and ask for it again before acting.
 5. **Pausing** (context nearly full, end of session): write `HANDOFF.md` and set `Status: paused` before you stop.
+6. **A harness with no `STATE.md`** (a run from an older version of this skill, or another agent's branch you were asked to take over): run `run-state.mjs adopt`. It writes `STATE.md` from `state.json`, the tickets and `git log`; correct it, commit it, then resume as above. Taking over an overhaul PR is a resume: follow-up fixes are tickets in that harness with the same probes, component pass and verifier, not ad hoc edits.
 
 ## Skill Orchestration Map
 
@@ -106,7 +112,9 @@ Full protocol in `references/run-state.md`. In short:
 - `references/artboard-and-journal.md` — Artboard + journal blueprints, capture discipline
 - `references/award-craft-bar.md` — Soleio / rsms bar, subtractive pass
 - `../diptych-review/scripts/probes.mjs` — the usability probes as code (Playwright), including element-overlap and nav-collision; lives in `diptych-review` so reviews use the same checks. Import it from the repo's `capture.mjs`; `selftest.mjs` beside it is the mutation check
+- `../diptych-review/scripts/capture.mjs` — the capture driver (routes × viewports × themes, shots, probes, commit SHA, `--baseline`, `--lens`); do not write one-off screenshot scripts
+- `../diptych-review/scripts/component-lens.mjs` — per-component 2x crops and peer measurements, for the component pass
 - `scripts/reskin-detector.mjs` — the Reskin Detector signals from `git diff`, as JSON
-- `references/run-state.md` + `scripts/run-state.mjs` — `STATE.md` spine, resume order, pause handoff, archive and cleanup at the end
+- `references/run-state.md` + `scripts/run-state.mjs` (`status`, `adopt`, `archive`) — `STATE.md` spine, resume order, adopting a harness without state, pause handoff, archive and cleanup at the end
 
 **Reminder:** A recolor that passes every mechanical check is still a failed overhaul. See everything populated, fence behaviors not files, organize by job not noun, make the user choose, prove usability with probes that can fail, never pre-fill a gate, and never self-approve.

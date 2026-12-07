@@ -67,6 +67,7 @@ Protected: `R` reply shortcut, draft persistence, 820/1180 pane breakpoints, 4 d
 Scenario: dense-thread, worst-case
 Skills: diptych-design, diptych-mobile, diptych-ios, diptych-typography
 Mock: `design-journal/artboard.html#concept-b-thread`
+Tests: `e2e/thread-layout.e2e.test.ts` (rewrite: asserts the 3-row header), `ThreadView.test.tsx` (update)
 
 ## What to build
 - Collapse the 3-row mobile header (back · title · meta · toolbar) into one 56px row; move thread meta into a tappable title.
@@ -84,9 +85,11 @@ Mock: `design-journal/artboard.html#concept-b-thread`
 8. **Negative control**: 120-char title / 0 items / API 500 on one region — layout intact, no crash.
 9. **Repo gates**: every CI job listed in the Verification Environment that this ticket's paths trigger (typecheck, unit, lint, e2e) green locally.
 10. **Journal evidence**: `design-journal/shots/<ticket>/` with `report.json` (probes per viewport) and before/after pairs.
+11. **Component pass**: `component-lens.mjs` crops of this ticket's components at 390 and 1440 (default, hover, focus), opened and read; every control matches its row peers; no wrapped or clipped label; no options stacked one per row.
+12. **Tests**: every file on the `Tests:` line rewritten or deleted and passing, including suites outside CI.
 
 ## Prove
-`<build cmd>` + `node design-journal/capture.mjs --scenario dense-thread,worst-case --routes /threads/:id` asserting 0 console errors, 0 overflows, all probes PASS, screenshots saved; then `node <skill>/scripts/reskin-detector.mjs --base <ticket-base-sha>`; then `<repo gate cmds>`.
+`<build cmd>` + `node <diptych-review>/scripts/capture.mjs --config design-harness/capture.config.json --only thread-dense,thread-worst --lens --baseline design-journal/shots/00-baseline/report.json --out design-journal/shots/<ticket>` (0 console errors, no new probe failures, crops saved); then `node <skill>/scripts/reskin-detector.mjs --base <ticket-base-sha>`; then `<repo gate cmds>`.
 ```
 
 **Ticket outcomes.** "Verify X" is not an outcome. Every route in the Phase 1 inventory gets a ticket with a concrete structural change or an explicit `DEFER` approved at G2. Public and marketing surfaces get their own ticket that applies the concept's signature element, not only its tokens. A tokens-only ticket (01) is labeled `TOKENS-ONLY` and does not count as a surface ticket.
@@ -106,7 +109,7 @@ Never trust a worker's self-report. When a ticket closes:
 2. **Re-run Proof + Probes**: independently, on `dense` and `worst-case`, every viewport. Read the `report.json`; a single failed probe reopens the ticket.
 3. **Parity Check**: drive each `Protected:` behavior live yourself.
 4. **Anti-reskin**: run the Reskin Detector and answer the Stranger Test from the before/after pair. Two smells or any "no" → reopen.
-5. **Inspect Visuals**: look at the phone + Duo shots, not just desktop. Compare to the artboard.
+5. **Inspect Visuals**: look at the phone + Duo shots, not just desktop. Compare to the artboard. Then open the component crops (`--lens`): page shots are too small to show a misaligned control or a wrapped label.
 6. **Repo gates**: every listed CI job this ticket triggers, green, including e2e.
 7. **Journal + Commit**: append the entry (before/after, probes, detector, rationale, SHA); one commit per ticket.
 8. **Propagate seam changes** to `DESIGN_CONTRACTS.md` and downstream tickets immediately.
