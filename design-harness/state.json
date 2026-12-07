@@ -72,14 +72,14 @@
   },
   {
    "id": "99-final-review",
-   "status": "in-progress",
-   "commit": null,
-   "verifiedBy": null
+   "status": "reviewed",
+   "commit": "ce7407c",
+   "verifiedBy": "fresh subagent, 3 passes: BLOCK, BLOCK, APPROVE WITH FIXES on 3169f0a; ce7407c fixes its 2 should-fixes, not re-reviewed"
   }
  ],
  "headCapture": {
-  "dir": "design-journal/shots/98-head",
-  "sha": "b422c85",
+  "dir": "design-journal/shots/99-head",
+  "sha": "ce7407c",
   "result": "208/208 probes, 0 new, 0 known vs baseline"
  }
 }
