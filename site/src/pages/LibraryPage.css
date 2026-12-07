@@ -66,7 +66,6 @@
   .lib__select select { flex: 1; min-width: 0; max-width: none; font-size: 1rem; }
   .lib__clear { display: none; }
   .lib__bar { position: static; }
-  .lib__select .label { display: none; }
   .lib__select { padding-inline-start: 6px; }
   .lib-row__link { padding-block: 12px; }
   .lib-principle { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }

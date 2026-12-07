@@ -5,9 +5,6 @@ import { guideUrl, libraryUrl, patternUrl, principleUrl, topicUrl } from "../lib
 import { score } from "../lib/search";
 import "./CommandPalette.css";
 
-const IS_MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
-const MOD_K = IS_MAC ? "⌘K" : "Ctrl K";
-
 type Kind = "Patterns" | "Principles" | "Guides" | "Pages";
 interface Item {
   kind: Kind;
@@ -196,7 +193,6 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         <div className="cp__foot">
           <span><span className="kbd">↑</span><span className="kbd">↓</span> move</span>
           <span><span className="kbd">↵</span> open</span>
-          <span><span className="kbd">/</span> or <span className="kbd">{MOD_K}</span> anywhere</span>
         </div>
       </div>
     </div>

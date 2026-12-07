@@ -23,7 +23,6 @@ export function Home() {
           </p>
           <div className="hero__actions">
             <Link className="btn btn--primary" to="/library">Open the Library</Link>
-            <Link className="btn" to="/skills">Install the skills</Link>
           </div>
         </div>
         <div className="hero__specimen">

@@ -90,7 +90,7 @@ export function ScenarioPage() {
       <Diptych s={s} />
 
       <section className="spine" aria-labelledby="spine-h">
-        <h2 id="spine-h" className="label">What changes, point by point</h2>
+        <h2 id="spine-h" className="visually-hidden">What changes, point by point</h2>
         <ol>
           <li className="spine__row spine__row--lede">
             <p className="spine__bad">{s.bad.description}</p>

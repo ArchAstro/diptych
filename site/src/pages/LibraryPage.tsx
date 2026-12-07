@@ -160,14 +160,14 @@ export function LibraryPage() {
           ))}
         </div>
         <label className="lib__select">
-          <span className="label">Topic</span>
+          <span className="visually-hidden">Topic</span>
           <select value={topic} onChange={(e) => set({ topic: e.target.value })}>
             <option value="">All topics</option>
             {CATEGORIES.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}
           </select>
         </label>
         <label className="lib__select">
-          <span className="label">Platform</span>
+          <span className="visually-hidden">Platform</span>
           <select value={platform} onChange={(e) => set({ platform: e.target.value })}>
             <option value="">Any platform</option>
             {PLATFORM_ORDER.filter((p) => p !== "all").map((p) => <option key={p} value={p}>{PLATFORM_LABEL[p]}</option>)}

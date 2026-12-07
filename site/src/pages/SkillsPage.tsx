@@ -39,10 +39,6 @@ export function SkillsPage() {
             <span>Only some</span>
             <CopyLine text={`${INSTALL_ALL} --skill diptych-design --skill diptych-review`} />
           </li>
-          <li>
-            <span>See what is available</span>
-            <CopyLine text={`${INSTALL_ALL} --list`} />
-          </li>
         </ol>
         <p>Then ask your agent to build or review UI. It loads the skill that matches the work; you can also name one, for example “use diptych-review on this branch”.</p>
       </section>

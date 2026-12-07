@@ -108,7 +108,8 @@
   font-size: 0.86em;
 }
 .prose pre code { padding: 0; border: 0; background: none; }
-.prose hr { border: 0; border-top: 1px solid var(--line); margin: 2.4em 0; }
+/* Section rules from the source text are dropped: the h2 spacing already separates sections. */
+.prose hr { display: none; }
 .prose__table-wrap {
   overflow-x: auto;
   max-width: 100%;
