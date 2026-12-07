@@ -153,6 +153,7 @@ function probeInPage(config) {
     const cy = r.top + r.height / 2;
     if (cx < 0 || cy < 0 || cx >= vw || cy >= vh) continue;
     if (clippedByScroller(el, cx, cy)) continue;
+    if (config.specimen && el.closest(config.specimen)) continue; // layering inside a framed example is its own business
     const top = document.elementFromPoint(cx, cy);
     if (!top || top === el || el.contains(top) || top.contains(el)) continue;
     // A label covering its own input, or an overlay that forwards clicks, is fine.
