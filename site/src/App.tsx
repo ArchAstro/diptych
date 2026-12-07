@@ -4,8 +4,7 @@ import { guideUrl, principleUrl, topicUrl, libraryUrl } from "./lib/routes";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { ScenarioPage } from "./pages/ScenarioPage";
-import { CategoryPage } from "./pages/CategoryPage";
-import { PrinciplesPage } from "./pages/PrinciplesPage";
+import { LibraryPage } from "./pages/LibraryPage";
 const ResearchIndex = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchIndex })));
 const ResearchDocPage = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchDocPage })));
 import { NotFound } from "./pages/NotFound";
@@ -70,11 +69,11 @@ function OldResearch() {
   const { hash } = useLocation();
   return <Navigate to={`${guideUrl(slug)}${hash}`} replace />;
 }
-export function OldTopic() {
+function OldTopic() {
   const { category = "" } = useParams();
   return <Navigate to={topicUrl(category)} replace />;
 }
-export function OldPrinciples() {
+function OldPrinciples() {
   const { hash } = useLocation();
   return <Navigate to={hash ? principleUrl(decodeURIComponent(hash.slice(1))) : libraryUrl({ lens: "principle" })} replace />;
 }
@@ -96,10 +95,10 @@ export function App() {
         {ConceptRoute && <Route path="concept/:letter/:id" element={<Suspense fallback={<RouteFallback />}><ConceptRoute /></Suspense>} />}
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="patterns/:category" element={<CategoryPage />} />
+          <Route path="patterns/:category" element={<OldTopic />} />
           <Route path="p/:id" element={<ScenarioPage />} />
-          <Route path="principles" element={<PrinciplesPage />} />
-          <Route path="library" element={<Home />} />
+          <Route path="principles" element={<OldPrinciples />} />
+          <Route path="library" element={<LibraryPage />} />
           <Route path="guides" element={<Suspense fallback={<RouteFallback />}><ResearchIndex /></Suspense>} />
           <Route path="guides/:slug" element={<Suspense fallback={<RouteFallback />}><ResearchDocPage /></Suspense>} />
           <Route path="research" element={<Navigate to="/guides" replace />} />

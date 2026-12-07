@@ -1,0 +1,78 @@
+/* Library: the one index. Dense rows, not cards. */
+.lib { padding: var(--space-5) var(--space-6) 0; max-width: 1480px; font-size: var(--text-ui); line-height: 1.45; }
+.lib__head { display: flex; align-items: baseline; gap: var(--space-3); }
+.lib__head h1 { margin: 0; font: 650 1.5rem / 1.2 var(--font-text); letter-spacing: -0.015em; }
+.lib__count { margin: 0; font-size: var(--text-label); color: var(--ink-3); }
+
+.lib__bar { position: sticky; top: 0; z-index: 4; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); margin-top: var(--space-3); padding-block: var(--space-2); background: var(--bg); border-block-end: 1px solid var(--line); }
+.lib__search { flex: 1 1 220px; max-width: 360px; display: flex; align-items: center; gap: var(--space-2); height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius-ctl); background: var(--surface); color: var(--ink-3); }
+.lib__search:focus-within { outline: var(--focus-ring-width) solid var(--accent); outline-offset: 1px; }
+.lib__search input { flex: 1; min-width: 0; height: 100%; border: 0; background: none; color: var(--ink); font: inherit; outline: none; }
+.lib__lens { display: flex; align-items: center; gap: 2px; padding: 2px; background: var(--bg-sunk); border-radius: var(--radius-ctl); }
+.lib__lens .label { padding-inline: 8px 6px; white-space: nowrap; }
+.lib__lens button { height: 32px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--ink-2); font: 550 var(--text-ui-sm) / 1 var(--font-text); cursor: pointer; white-space: nowrap; }
+.lib__lens button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.lib__select { display: flex; align-items: center; gap: var(--space-2); height: 36px; padding-inline-start: 10px; border: 1px solid var(--line); border-radius: var(--radius-ctl); background: var(--surface); white-space: nowrap; }
+.lib__select:focus-within { outline: var(--focus-ring-width) solid var(--accent); outline-offset: 1px; }
+.lib__select select { height: 100%; max-width: 13rem; padding-inline: 2px 6px; border: 0; background: none; color: var(--ink); font: 500 var(--text-ui-sm) / 1 var(--font-text); outline: none; cursor: pointer; }
+.lib__clear { min-height: 36px; }
+.lib__empty { margin: var(--space-6) 0; color: var(--ink-2); }
+.lib__empty p { margin: 0 0 var(--space-3); }
+
+.lib-group { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: var(--space-6); padding-block: var(--space-5); border-block-end: 1px solid var(--line); }
+.lib-group__head h2 { margin: 0; display: flex; align-items: baseline; gap: var(--space-2); font: 600 var(--text-ui) / 1.3 var(--font-text); letter-spacing: 0; }
+.lib-group__head h2 .num { font-size: var(--text-label); font-weight: 500; color: var(--ink-3); }
+.lib-group__head p { margin: var(--space-1) 0 0; font-size: var(--text-ui-sm); color: var(--ink-3); text-wrap: pretty; }
+.lib-rows { list-style: none; margin: 0 calc(var(--space-2) * -1); padding: 0; }
+.lib-row + .lib-row { border-block-start: 1px solid var(--line); }
+.lib-row__link { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 96px; align-items: baseline; column-gap: var(--space-4); padding: 9px var(--space-2); border-radius: 6px; color: inherit; text-decoration: none; }
+.lib-row:first-child .lib-row__link { padding-top: 0; }
+.lib-row__title { font-weight: 550; color: var(--ink); text-wrap: balance; }
+.lib-row__pair { display: grid; gap: 2px; font-size: var(--text-ui-sm); }
+.lib-row__bad { color: var(--ink-3); }
+.lib-row__good { color: var(--ink-2); }
+.lib-row__bad > span:first-child { color: var(--bad-text); }
+.lib-row__good > span:first-child { color: var(--good-text); }
+.lib-row__meta { justify-self: end; font: 500 0.6875rem / 1.5 var(--font-mono); color: var(--ink-3); text-align: end; }
+@media (hover: hover) and (pointer: fine) {
+  .lib-row__link:hover { background: var(--bg-sunk); }
+  .lib-row__link:hover .lib-row__title { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+.lib-principle { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-6); padding-block: var(--space-4); border-block-end: 1px solid var(--line); scroll-margin-top: 64px; }
+.lib-principle h2 { margin: 0 0 var(--space-1); font: 600 var(--text-ui) / 1.3 var(--font-text); letter-spacing: 0; }
+.lib-principle h2 a { color: inherit; text-decoration: none; }
+.lib-principle__def p { margin: 0; max-width: 60ch; font-size: var(--text-ui-sm); color: var(--ink-2); text-wrap: pretty; }
+.lib-principle__src { display: inline-block; margin-top: var(--space-1); font-size: var(--text-label); color: var(--ink-3); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.lib-principle__patterns { list-style: none; margin: 0; padding: 0; font-size: var(--text-ui-sm); }
+.lib-principle__patterns a { display: block; padding-block: 4px; color: var(--ink); text-underline-offset: 3px; }
+.lib-principle__none { margin: 0; font-size: var(--text-ui-sm); color: var(--ink-3); }
+@media (hover: hover) and (pointer: fine) { .lib-principle h2 a:hover { text-decoration: underline; text-underline-offset: 3px; } }
+
+@media (max-width: 1180px) {
+  .lib-group { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-3); }
+  .lib-row__link { grid-template-columns: minmax(0, 1fr) auto; }
+  .lib-row__pair { grid-column: 1 / -1; grid-row: 2; margin-top: 2px; }
+}
+@media (max-width: 860px) {
+  .lib { padding: var(--space-4) var(--space-4) 0; }
+  .lib__head h1 { font-size: 1.25rem; }
+  .lib__bar { gap: var(--space-2); }
+  .lib__search { flex-basis: 100%; max-width: none; height: 44px; }
+  .lib__search input { font-size: 1rem; }
+  .lib__lens { flex: 1 1 100%; }
+  .lib__lens button { flex: 1; height: 44px; padding: 0 4px; }
+  .lib__select { flex: 1 1 0; min-width: 0; height: 44px; }
+  .lib__select select { flex: 1; min-width: 0; max-width: none; font-size: 1rem; }
+  .lib__clear { display: none; }
+  .lib__bar { position: static; }
+  .lib__select .label { display: none; }
+  .lib__select { padding-inline-start: 6px; }
+  .lib-row__link { padding-block: 12px; }
+  .lib-principle { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .lib-principle__patterns a { padding-block: 12px; }
+  .lib-principle h2 a, .lib-principle__src { display: inline-block; padding-block: 14px; margin-block: -10px; }
+}
+
+
+.lib__empty-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); }

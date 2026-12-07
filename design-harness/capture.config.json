@@ -9,16 +9,17 @@
     },
     {
       "name": "home-index",
-      "path": "#/?q=menu",
-      "primary": ".filterbar__search input",
-      "waitFor": ".scard-grid"
+      "path": "#/library?q=menu",
+      "primary": ".lib__search input",
+      "waitFor": ".lib-row"
     },
     {
       "name": "category",
-      "path": "#/patterns/data",
-      "primary": ".scard-grid a",
-      "waitFor": ".scard-grid",
-      "density": ".scard-grid a"
+      "path": "#/library?topic=data",
+      "primary": ".lib__search input",
+      "waitFor": ".lib-row",
+      "density": ".lib-row",
+      "baselineDensity": 2
     },
     {
       "name": "scenario",
@@ -34,9 +35,9 @@
     },
     {
       "name": "principles",
-      "path": "#/principles",
-      "primary": ".principles input, .principles .chip",
-      "waitFor": ".pgroup"
+      "path": "#/library?lens=principle",
+      "primary": ".lib__search input",
+      "waitFor": ".lib-principle"
     },
     {
       "name": "research",
@@ -55,6 +56,12 @@
       "path": "#/p/mobile-tap-targets",
       "primary": ".pane__head",
       "waitFor": ".spine"
+    },
+    {
+      "name": "library-empty",
+      "path": "#/library?q=zzzz",
+      "primary": ".lib__search input",
+      "waitFor": ".lib__empty"
     }
   ],
   "viewports": [
