@@ -1,51 +1,76 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CATEGORIES, PLATFORM_LABEL, PRINCIPLES, RESEARCH_DOCS, SCENARIOS, categoryOf } from "../lib/data";
+import { guideUrl, libraryUrl, patternUrl, principleUrl, topicUrl } from "../lib/routes";
 import { score } from "../lib/search";
 import "./CommandPalette.css";
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 const MOD_K = IS_MAC ? "⌘K" : "Ctrl K";
 
+type Kind = "Patterns" | "Principles" | "Guides" | "Pages";
 interface Item {
-  kind: "Pattern" | "Principle" | "Research" | "Topic";
+  kind: Kind;
   label: string;
   detail: string;
   to: string;
   haystack: string;
 }
+const KINDS: Kind[] = ["Patterns", "Principles", "Guides", "Pages"];
+/** Most results a group shows, so one kind cannot push the others out of the list. */
+const CAP: Record<Kind, number> = { Patterns: 8, Principles: 6, Guides: 5, Pages: 6 };
+
+const PAGES: Item[] = [
+  { kind: "Pages", label: "Library", detail: `All ${SCENARIOS.length} patterns`, to: libraryUrl(), haystack: "library patterns index browse all" },
+  { kind: "Pages", label: "Guides", detail: `${RESEARCH_DOCS.length} long-form guides`, to: "/guides", haystack: "guides research reading notes" },
+  { kind: "Pages", label: "Skills", detail: "Install for coding agents", to: "/skills", haystack: "skills install agent npx claude" },
+  { kind: "Pages", label: "Principles", detail: `${PRINCIPLES.length} principles, in the Library`, to: libraryUrl({ lens: "principle" }), haystack: "principles laws heuristics" },
+  { kind: "Pages", label: "Home", detail: "What Diptych is", to: "/", haystack: "home start about" },
+];
 
 const ITEMS: Item[] = [
   ...SCENARIOS.map((s) => ({
-    kind: "Pattern" as const,
+    kind: "Patterns" as const,
     label: s.title,
     detail: `${categoryOf(s.category)?.name ?? s.category} · ${PLATFORM_LABEL[s.platform] ?? s.platform}`,
-    to: `/p/${s.id}`,
+    to: patternUrl(s.id),
     haystack: `${s.title} ${s.problem} ${s.bad.title} ${s.good.title} ${s.category} ${s.platform}`,
   })),
-  ...CATEGORIES.map((c) => ({ kind: "Topic" as const, label: c.name, detail: c.blurb, to: `/patterns/${c.slug}`, haystack: `${c.name} ${c.blurb}` })),
-  ...PRINCIPLES.map((p) => ({ kind: "Principle" as const, label: p.name, detail: p.summary, to: `/principles#${p.id}`, haystack: `${p.name} ${p.summary}` })),
-  ...RESEARCH_DOCS.map((d) => ({ kind: "Research" as const, label: d.title, detail: `Research note ${d.number}`, to: `/research/${d.slug}`, haystack: d.title })),
+  ...PRINCIPLES.map((p) => ({ kind: "Principles" as const, label: p.name, detail: p.summary, to: principleUrl(p.id), haystack: `${p.name} ${p.summary}` })),
+  ...RESEARCH_DOCS.map((d) => ({ kind: "Guides" as const, label: d.title, detail: `Guide ${d.number}`, to: guideUrl(d.slug), haystack: d.title })),
+  ...PAGES,
+  ...CATEGORIES.map((c) => ({ kind: "Pages" as const, label: c.name, detail: `Topic · ${c.blurb}`, to: topicUrl(c.slug), haystack: `${c.name} ${c.blurb} topic` })),
 ];
+
+/** Groups in display order (best match first when searching), each with its rows. */
+function search(q: string): { kind: Kind; items: Item[] }[] {
+  if (!q.trim()) {
+    return [
+      { kind: "Pages", items: PAGES.slice(0, 4) },
+      { kind: "Patterns", items: ITEMS.filter((i) => i.kind === "Patterns").slice(0, 24) },
+    ];
+  }
+  const scored = ITEMS.map((i) => ({ i, s: score(q, i.label) * 2 + score(q, i.haystack) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
+  return KINDS.map((kind) => {
+    const rows = scored.filter((r) => r.i.kind === kind).slice(0, CAP[kind]);
+    return { kind, items: rows.map((r) => r.i), best: rows[0]?.s ?? 0 };
+  })
+    .filter((g) => g.items.length > 0)
+    .sort((a, b) => b.best - a.best);
+}
 
 export function CommandPalette({ onClose }: { onClose: () => void }) {
   const [q, setQ] = useState("");
   const [active, setActive] = useState(0);
   const nav = useNavigate();
-  const listRef = useRef<HTMLUListElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const restore = useRef<HTMLElement | null>(document.activeElement as HTMLElement);
   const navigating = useRef(false);
   const ignoreMouse = useRef(false);
 
-  const results = useMemo(() => {
-    if (!q.trim()) return ITEMS.filter((i) => i.kind === "Pattern" || i.kind === "Topic").slice(0, 40);
-    return ITEMS.map((i) => ({ i, s: score(q, i.label) * 2 + score(q, i.haystack) }))
-      .filter((r) => r.s > 0)
-      .sort((a, b) => b.s - a.s)
-      .slice(0, 40)
-      .map((r) => r.i);
-  }, [q]);
+  const groups = useMemo(() => search(q), [q]);
+  const results = useMemo(() => groups.flatMap((g) => g.items), [groups]);
 
   useEffect(() => setActive(0), [q]);
   useEffect(() => {
@@ -100,8 +125,8 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             ref={inputRef}
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Search patterns, principles, research…"
-            aria-label="Search patterns, principles, and research"
+            placeholder="Search patterns, principles, guides"
+            aria-label="Search patterns, principles and guides"
             role="combobox"
             aria-autocomplete="list"
             aria-expanded="true"
@@ -115,14 +140,14 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
         <p className="visually-hidden" role="status" aria-live="polite">
           {results.length === 0
             ? `No matches for ${q}`
-            : `${results.length} ${results.length === 1 ? "result" : "results"} available`}
+            : `${results.length} ${results.length === 1 ? "result" : "results"}: ${groups.map((g) => `${g.items.length} ${g.kind.toLowerCase()}`).join(", ")}`}
         </p>
         {results.length === 0 ? (
           <div className="cp__empty">
             No matches for “{q}”. Try a broader word like <em>menu</em>, <em>table</em> or <em>dialog</em>.
           </div>
         ) : (
-          <ul
+          <div
             className="cp__list"
             id="cp-list"
             role="listbox"
@@ -130,33 +155,43 @@ export function CommandPalette({ onClose }: { onClose: () => void }) {
             ref={listRef}
             onPointerMove={() => { ignoreMouse.current = false; }}
           >
-            {results.map((r, idx) => (
-              <li
-                key={r.kind + r.to}
-                id={`cp-${idx}`}
-                data-idx={idx}
-                role="option"
-                aria-selected={idx === active}
-                className="cp__item"
-                onMouseEnter={() => { if (!ignoreMouse.current) setActive(idx); }}
-              >
-                <Link
-                  to={r.to}
-                  tabIndex={-1}
-                  className="cp__link"
-                  onClick={(e) => {
-                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-                    navigating.current = true;
-                    onClose();
-                  }}
-                >
-                  <span className={`cp__kind cp__kind--${r.kind.toLowerCase()}`}>{r.kind}</span>
-                  <span className="cp__label">{r.label}</span>
-                  <span className="cp__detail">{r.detail}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+            {groups.map((g) => {
+              const start = results.indexOf(g.items[0]);
+              return (
+                <div key={g.kind} role="group" aria-labelledby={`cp-g-${g.kind}`} className="cp__group">
+                  <div id={`cp-g-${g.kind}`} className="label cp__group-name" role="presentation">{g.kind}</div>
+                  {g.items.map((r, k) => {
+                    const idx = start + k;
+                    return (
+                      <div
+                        key={r.to}
+                        id={`cp-${idx}`}
+                        data-idx={idx}
+                        role="option"
+                        aria-selected={idx === active}
+                        className="cp__item"
+                        onMouseEnter={() => { if (!ignoreMouse.current) setActive(idx); }}
+                      >
+                        <Link
+                          to={r.to}
+                          tabIndex={-1}
+                          className="cp__link"
+                          onClick={(e) => {
+                            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                            navigating.current = true;
+                            onClose();
+                          }}
+                        >
+                          <span className="cp__label">{r.label}</span>
+                          <span className="cp__detail">{r.detail}</span>
+                        </Link>
+                      </div>
+                    );
+                  })}
+                </div>
+              );
+            })}
+          </div>
         )}
         <div className="cp__foot">
           <span><span className="kbd">↑</span><span className="kbd">↓</span> move</span>

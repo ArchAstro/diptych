@@ -68,6 +68,48 @@
       "path": "#/skills",
       "primary": ".copyline__btn",
       "waitFor": ".skills__rows"
+    },
+    {
+      "name": "search",
+      "path": "#/library",
+      "primary": ".cp__input input",
+      "waitFor": ".lib-row",
+      "actions": [
+        {
+          "press": "/"
+        },
+        {
+          "waitFor": ".cp [role=option]"
+        },
+        {
+          "type": "menu"
+        },
+        {
+          "waitFor": ".cp__group"
+        }
+      ],
+      "lens": ".cp"
+    },
+    {
+      "name": "search-empty",
+      "path": "#/library",
+      "primary": ".cp__input input",
+      "waitFor": ".lib-row",
+      "actions": [
+        {
+          "press": "/"
+        },
+        {
+          "waitFor": ".cp [role=option]"
+        },
+        {
+          "type": "zzzzqq"
+        },
+        {
+          "waitFor": ".cp__empty"
+        }
+      ],
+      "lens": ".cp"
     }
   ],
   "viewports": [
