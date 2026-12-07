@@ -1,0 +1,93 @@
+.obtip { position: relative; height: 100%; display: flex; flex-direction: column; outline: none; }
+
+/* header + search */
+.obtip .obtip-head { flex: none; height: 48px; display: flex; align-items: center; gap: 12px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); position: relative; z-index: 30; }
+.obtip .obtip-title { font-size: 14px; }
+.obtip .obtip-searchwrap { position: relative; display: flex; align-items: center; gap: 6px; width: 220px; height: 30px; padding: 0 6px 0 9px; border: 1px solid var(--dk-line-2); border-radius: 7px; color: var(--dk-ink-3); background: #fff; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.obtip .obtip-searchwrap:focus-within { border-color: var(--dk-accent); box-shadow: 0 0 0 3px rgb(70 85 230 / 0.18); }
+.obtip .obtip-search { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--dk-ink); height: 100%; }
+.obtip .obtip-kbd { font: 500 10.5px/1 "Geist Mono Variable", ui-monospace, monospace; color: var(--dk-ink-3); border: 1px solid var(--dk-line-2); border-bottom-width: 2px; border-radius: 4px; padding: 2px 4px; background: var(--dk-bg-2); flex: none; }
+
+/* tips */
+.obtip .obtip-tip { position: absolute; z-index: 30; top: calc(100% + 10px); left: -2px; display: flex; align-items: center; gap: 8px; border-radius: 10px; box-shadow: var(--dk-shadow-lg); animation: obtip-in 240ms var(--dk-ease) both; transform-origin: 24px top; }
+.obtip .obtip-tip::before { content: ""; position: absolute; top: -5px; left: 20px; width: 10px; height: 10px; transform: rotate(45deg); background: inherit; border-radius: 2px 0 0 0; }
+@keyframes obtip-in { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+
+.obtip .obtip-tip--bad { width: 250px; padding: 9px 8px 9px 12px; background: #5b3df5; color: #fff; font-size: 12.5px; }
+.obtip .obtip-tip--bad > span { flex: 1; }
+.obtip .obtip-tipx { width: 24px; height: 24px; border-radius: 6px; display: grid; place-items: center; color: rgb(255 255 255 / 0.8); flex: none; }
+.obtip .obtip-tipx:hover { background: rgb(255 255 255 / 0.18); color: #fff; }
+
+.obtip .obtip-tip--good { width: 272px; padding: 10px 10px 10px 12px; background: #fff; color: var(--dk-ink); border: 1px solid var(--dk-line); }
+.obtip .obtip-tip--good::before { border-left: 1px solid var(--dk-line); border-top: 1px solid var(--dk-line); top: -6px; }
+.obtip .obtip-tip__icon { width: 26px; height: 26px; border-radius: 7px; background: var(--dk-accent-2); color: var(--dk-accent); display: grid; place-items: center; flex: none; }
+.obtip .obtip-tip__text { flex: 1; font-size: 12.5px; line-height: 1.35; color: var(--dk-ink-2); }
+.obtip .obtip-tip__text b { color: var(--dk-ink); font-weight: 600; }
+.obtip .obtip-gotit { height: 28px; padding: 0 10px; flex: none; }
+
+/* body */
+.obtip .obtip-body { flex: 1; min-height: 0; display: flex; }
+.obtip .obtip-list { flex: 1; min-width: 0; list-style: none; margin: 0; padding: 0; overflow: auto; }
+.obtip .obtip-row { display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); transition: background-color 150ms ease; }
+.obtip .obtip-row:hover { background: var(--dk-bg-2); }
+.obtip .obtip-row.is-selected { background: var(--dk-accent-2); }
+.obtip .obtip-key { width: 56px; flex: none; }
+
+/* why this tip */
+.obtip .obtip-why { width: 196px; flex: none; border-left: 1px solid var(--dk-line); background: var(--dk-bg-2); padding: 12px 12px 12px; display: flex; flex-direction: column; gap: 10px; overflow: auto; }
+.obtip .obtip-why__h { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--dk-ink-3); }
+.obtip .obtip-rules { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.obtip .obtip-rules li { display: grid; grid-template-columns: 16px 1fr; column-gap: 7px; font-size: 12px; line-height: 1.3; }
+.obtip .obtip-rules__mark { grid-row: span 2; width: 16px; height: 16px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+.obtip .is-ok .obtip-rules__mark { background: var(--dk-success-2); color: var(--dk-success); }
+.obtip .is-no .obtip-rules__mark { background: var(--dk-danger-2); color: var(--dk-danger); }
+.obtip .obtip-rules__label { color: var(--dk-ink-2); }
+.obtip .obtip-rules__val { font-weight: 500; font-variant-numeric: tabular-nums; }
+.obtip .is-no .obtip-rules__val { color: var(--dk-danger); }
+.obtip .obtip-state { display: grid; padding: 7px 9px; border-radius: 8px; font-size: 12px; font-weight: 600; transition: background-color 200ms ease, color 200ms ease; }
+.obtip .obtip-state > span { grid-area: 1 / 1; visibility: hidden; white-space: nowrap; }
+.obtip .obtip-state > span.is-on { visibility: visible; }
+.obtip .obtip-state--open { background: var(--dk-accent-2); color: var(--dk-accent); }
+.obtip .obtip-state--cooldown { background: var(--dk-warn-2); color: var(--dk-warn); }
+.obtip .obtip-state--used, .obtip .obtip-state--dismissed { background: #fff; color: var(--dk-ink); box-shadow: inset 0 0 0 1px var(--dk-line-2); }
+.obtip .obtip-why__foot { margin-top: auto; display: flex; gap: 6px; font-size: 11.5px; color: var(--dk-ink-3); line-height: 1.35; }
+.obtip .obtip-why__foot > svg { flex: none; margin-top: 1px; }
+
+/* demo controls strip */
+.obtip .obtip-demo { flex: none; height: 40px; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #f0f1f4; border-top: 1px dashed var(--dk-line-2); white-space: nowrap; overflow: hidden; }
+.obtip .obtip-demo__label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--dk-ink-3); font-weight: 600; margin-right: 2px; }
+.obtip .obtip-demo__btn { height: 26px; padding: 0 9px; border-radius: 6px; border: 1px dashed var(--dk-line-2); background: #fff; font-size: 12px; display: inline-flex; align-items: center; gap: 5px; color: var(--dk-ink-2); transition: transform 140ms var(--dk-ease), background-color 150ms ease; }
+.obtip .obtip-demo__btn:hover { color: var(--dk-ink); background: var(--dk-bg-2); }
+.obtip .obtip-demo__btn:active { transform: scale(0.97); }
+.obtip .obtip-count { font-size: 11.5px; font-weight: 600; color: var(--dk-danger); font-variant-numeric: tabular-nums; }
+
+/* palette */
+.obtip .obtip-pal-wrap { position: absolute; inset: 0; z-index: 60; background: rgb(16 18 24 / 0.28); display: flex; justify-content: center; align-items: flex-start; padding: 56px 16px 16px; animation: dk-fade 150ms ease both; }
+.obtip .obtip-pal { width: min(440px, 100%); background: #fff; border-radius: 12px; box-shadow: var(--dk-shadow-lg); overflow: hidden; }
+.obtip .obtip-pal__field { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 44px; border-bottom: 1px solid var(--dk-line); color: var(--dk-ink-3); }
+.obtip .obtip-pal__input { flex: 1; min-width: 0; border: 0; outline: none; font-size: 14px; color: var(--dk-ink); background: transparent; }
+.obtip .obtip-pal__list { list-style: none; margin: 0; padding: 4px; }
+.obtip .obtip-pal__opt { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 8px; border-radius: 6px; cursor: pointer; }
+.obtip .obtip-pal__opt[aria-selected="true"] { background: var(--dk-bg-3); }
+.obtip .obtip-pal__empty { padding: 12px 8px; color: var(--dk-ink-3); }
+
+/* phone simulation */
+.obtip .obtip-phone-wrap { position: absolute; inset: 0; z-index: 70; background: rgb(240 241 244 / 0.96); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; animation: dk-fade 180ms ease both; }
+.obtip .obtip-phone-back { position: absolute; top: 10px; left: 10px; }
+.obtip .obtip-phone { position: relative; width: 196px; height: 340px; border-radius: 30px; border: 7px solid #1b1d22; background: #fff; padding: 26px 10px 10px; overflow: hidden; box-shadow: var(--dk-shadow-lg); animation: obtip-in 240ms var(--dk-ease) both; }
+.obtip .obtip-phone__notch { position: absolute; top: 6px; left: 50%; width: 56px; height: 14px; margin-left: -28px; border-radius: 8px; background: #1b1d22; }
+.obtip .obtip-phone__title { font-size: 18px; font-weight: 700; margin: 4px 2px 6px; }
+.obtip .obtip-phone__search { position: relative; display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 8px; border-radius: 8px; background: var(--dk-bg-3); color: var(--dk-ink-3); font-size: 11px; }
+.obtip .obtip-phone__list { list-style: none; margin: 8px 0 0; padding: 0; }
+.obtip .obtip-phone__list li { display: flex; align-items: center; gap: 7px; height: 30px; font-size: 11px; border-bottom: 1px solid var(--dk-line); }
+.obtip .obtip-phone__list .dk-status-dot { width: 10px; height: 10px; }
+.obtip .obtip-tip--phone { width: 168px; left: 0; top: calc(100% + 8px); font-size: 11px; padding: 7px 6px 7px 9px; }
+.obtip .obtip-tip--phone .obtip-tipx { width: 18px; height: 18px; }
+.obtip .obtip-phone-cap { max-width: 300px; text-align: center; font-size: 12px; color: var(--dk-ink-2); }
+
+.obtip .dk-note { top: auto; right: auto; left: 10px; bottom: 50px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .obtip .obtip-tip, .obtip .obtip-pal-wrap, .obtip .obtip-phone-wrap, .obtip .obtip-phone { animation: none; }
+  .obtip .obtip-demo__btn, .obtip .obtip-state, .obtip .obtip-row { transition: none; }
+}

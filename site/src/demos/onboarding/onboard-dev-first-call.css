@@ -1,0 +1,80 @@
+.obdev { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); }
+.obdev .obdev-top { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; background: #fff; border-bottom: 1px solid var(--dk-line); }
+.obdev .obdev-logo { width: 22px; height: 22px; border-radius: 6px; background: var(--dk-accent); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.obdev .obdev-h { font-size: 16px; }
+.obdev .obdev-h3 { font-size: 14px; }
+
+/* Bad: setup wizard */
+.obdev .obdev-center { flex: 1; min-height: 0; overflow: auto; display: grid; place-items: center; padding: 16px; }
+.obdev .obdev-card { width: min(400px, 100%); background: #fff; border: 1px solid var(--dk-line); border-radius: 12px; box-shadow: var(--dk-shadow); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+.obdev .obdev-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.obdev .obdev-opt { height: 40px; border: 1px solid var(--dk-line-2); border-radius: 8px; padding: 0 10px; text-align: left; }
+.obdev .obdev-opt:hover, .obdev .obdev-plan:hover { background: var(--dk-bg-2); }
+.obdev .obdev-plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.obdev .obdev-plan { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px; border: 1px solid var(--dk-line-2); border-radius: 8px; text-align: left; }
+.obdev .obdev-plan__price { font-size: 18px; font-weight: 600; }
+.obdev .obdev-opt[aria-checked="true"], .obdev .obdev-plan[aria-checked="true"] { border-color: var(--dk-accent); background: var(--dk-accent-2); }
+
+/* Bad: dashboard */
+.obdev .obdev-dash { flex: 1; min-height: 0; display: flex; }
+.obdev .obdev-nav { width: 160px; flex: none; padding: 10px 8px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--dk-line); }
+.obdev .obdev-main { flex: 1; min-width: 0; overflow: auto; background: #fff; }
+.obdev .obdev-pad { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.obdev .obdev-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+.obdev .obdev-stat { padding: 12px; display: flex; flex-direction: column; gap: 4px; }
+.obdev .obdev-stat b { font-size: 20px; font-variant-numeric: tabular-nums; }
+.obdev .obdev-tile { display: flex; align-items: center; gap: 10px; padding: 10px 12px; width: 100%; }
+.obdev .obdev-tabs { display: flex; gap: 16px; border-bottom: 1px solid var(--dk-line); width: 100%; }
+.obdev .obdev-tab { padding: 6px 0; color: var(--dk-ink-2); }
+.obdev .obdev-tab.is-on { color: var(--dk-ink); font-weight: 500; box-shadow: inset 0 -2px 0 var(--dk-ink); }
+.obdev .obdev-scopes { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.obdev .obdev-code--bad { width: 100%; }
+.obdev .obdev-code--one { display: block; padding: 10px 12px; user-select: all; }
+
+/* shared code block */
+.obdev .obdev-code { margin: 0; padding: 12px 14px; background: #16181d; color: #e6e8ee; border-radius: 8px; font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 12px; line-height: 1.6; white-space: pre; overflow: auto; }
+
+/* Good: quickstart */
+.obdev .obdev-scroll { flex: 1; min-height: 0; overflow: auto; }
+.obdev .obdev-quick { max-width: 640px; margin: 0 auto; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
+.obdev .obdev-key { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 6px 0 12px; background: #fff; border: 1px solid var(--dk-line); border-radius: 10px; }
+.obdev .obdev-key__label { flex: none; margin-right: 4px; }
+.obdev .obdev-key__val { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--dk-ink-2); }
+.obdev .obdev-copy { flex: none; }
+.obdev .obdev-stack, .obdev .obdev-codestack { display: grid; }
+.obdev .obdev-stack > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: opacity 150ms var(--dk-ease); }
+.obdev .obdev-codestack > span { grid-area: 1 / 1; }
+.obdev .obdev-stack > .is-hidden, .obdev .obdev-codestack > .is-hidden { opacity: 0; visibility: hidden; }
+
+.obdev .obdev-snip { border-radius: 10px; overflow: hidden; background: #16181d; box-shadow: var(--dk-shadow); }
+.obdev .obdev-snip__bar { display: flex; align-items: center; gap: 4px; height: 38px; padding: 0 6px; border-bottom: 1px solid rgb(255 255 255 / 0.08); }
+.obdev .obdev-langs { display: flex; gap: 2px; }
+.obdev .obdev-lang, .obdev .obdev-snipcopy { height: 28px; padding: 0 10px; border-radius: 6px; color: #a6abb6; font-size: 12px; font-weight: 500; transition: background-color 150ms ease, color 150ms ease, transform 140ms var(--dk-ease); }
+.obdev .obdev-lang:hover, .obdev .obdev-snipcopy:hover { color: #fff; background: rgb(255 255 255 / 0.08); }
+.obdev .obdev-lang[aria-selected="true"] { color: #fff; background: rgb(255 255 255 / 0.14); }
+.obdev .obdev-snipcopy:active, .obdev .obdev-lang:active { transform: scale(0.97); }
+.obdev .obdev-snip :focus-visible { outline-color: #a8b1ff; }
+.obdev .obdev-snip .obdev-code { border-radius: 0; box-shadow: none; }
+
+.obdev .obdev-req { display: flex; flex-direction: column; gap: 6px; }
+.obdev .obdev-req__cell { display: grid; background: #fff; border: 1px solid var(--dk-line); border-radius: 10px; transition: border-color 200ms ease, background-color 200ms ease; }
+.obdev .obdev-req__cell > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 8px 0 14px; transition: opacity 200ms var(--dk-ease); }
+.obdev .obdev-req__cell > .is-hidden { opacity: 0; visibility: hidden; }
+.obdev .obdev-req--ok .obdev-req__cell { border-color: oklch(0.8 0.08 155); background: var(--dk-success-2); }
+.obdev .obdev-pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--dk-warn); flex: none; animation: obdev-pulse 1.4s ease-in-out infinite; }
+@keyframes obdev-pulse { 50% { opacity: 0.3; } }
+.obdev .obdev-sim { flex: none; }
+.obdev .obdev-200 { font-variant-numeric: tabular-nums; }
+.obdev .obdev-req__line { font-size: 12px; white-space: nowrap; }
+.obdev .obdev-created { display: inline-flex; align-items: center; gap: 4px; color: var(--dk-accent); font-weight: 500; text-decoration: none; white-space: nowrap; border-radius: 4px; }
+.obdev .obdev-created:hover { text-decoration: underline; }
+.obdev .obdev-req__hint { padding-left: 2px; }
+
+.obdev .obdev-live { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 14px; background: #fff; border: 1px dashed var(--dk-line-2); border-radius: 10px; color: var(--dk-ink-2); animation: obdev-in 260ms var(--dk-ease) both; }
+.obdev .obdev-live b { color: var(--dk-ink); font-weight: 600; }
+@keyframes obdev-in { from { opacity: 0; transform: translateY(6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .obdev .obdev-pulse, .obdev .obdev-live { animation: none; }
+  .obdev .obdev-stack > span, .obdev .obdev-req__cell > span { transition: none; }
+}

@@ -3,7 +3,7 @@
 Each scenario includes the problem, exact Don't vs Do patterns, 3 proven idioms with trade-offs, underlying principles, primary sources, and the live React/CSS demo path.
 
 ## First launch of a mobile app (`onboard-intro-carousel`)
-**Platform:** ios | **Principles:** `pull-over-push`, `learn-by-doing`, `active-user-paradox`, `value-before-ask`
+**Platform:** ios | **Principles:** `pull-over-push`, `learn-by-doing`, `active-user-paradox`, `value-before-ask` | **Live demo:** `site/src/demos/onboarding/onboard-intro-carousel.tsx`
 
 **Problem:** Someone has just installed Relay on their phone. What is the first thing they see?
 
@@ -31,7 +31,7 @@ The app opens on the Issues tab holding one starter issue ('Welcome to Relay: sw
 ---
 
 ## When to ask for an account (`onboard-login-wall`)
-**Platform:** mobile-web | **Principles:** `gradual-engagement`, `value-before-ask`, `earned-friction`, `preserve-state`
+**Platform:** mobile-web | **Principles:** `gradual-engagement`, `value-before-ask`, `earned-friction`, `preserve-state` | **Live demo:** `site/src/demos/onboarding/onboard-login-wall.tsx`
 
 **Problem:** A visitor follows a link to Relay's public roadmap board and wants to look around and add an idea. When do you ask them to sign up?
 
@@ -59,7 +59,7 @@ The board is readable at once. The visitor can upvote and write an idea as a gue
 ---
 
 ## Asking for notification permission (`onboard-permission-timing`)
-**Platform:** ios | **Principles:** `just-in-time-permission`, `value-before-ask`, `user-control-freedom`, `graceful-degradation`
+**Platform:** ios | **Principles:** `just-in-time-permission`, `value-before-ask`, `user-control-freedom`, `graceful-degradation` | **Live demo:** `site/src/demos/onboarding/onboard-permission-timing.tsx`
 
 **Problem:** Relay wants to send reminders. When does the app ask for notification permission?
 
@@ -87,7 +87,7 @@ The app opens with no prompts. When the person sets a due date on an issue, a ca
 ---
 
 ## Asking for browser notifications (`onboard-web-push-prompt`)
-**Platform:** desktop | **Principles:** `just-in-time-permission`, `value-before-ask`, `one-guidance-at-a-time`, `graceful-degradation`
+**Platform:** desktop | **Principles:** `just-in-time-permission`, `value-before-ask`, `one-guidance-at-a-time`, `graceful-degradation` | **Live demo:** `site/src/demos/onboarding/onboard-web-push-prompt.tsx`
 
 **Problem:** Relay on the web can notify people when an issue they care about changes. When does the browser's permission prompt appear?
 
@@ -115,7 +115,7 @@ Nothing appears on load. When the visitor clicks 'Watch' on an issue, an inline 
 ---
 
 ## Setup questions at sign-up (`onboard-setup-questions`)
-**Platform:** all | **Principles:** `answers-change-the-product`, `earned-friction`, `smart-defaults`, `choice-overload`
+**Platform:** all | **Principles:** `answers-change-the-product`, `earned-friction`, `smart-defaults`, `choice-overload` | **Live demo:** `site/src/demos/onboarding/onboard-setup-questions.tsx`
 
 **Problem:** After sign-up Relay asks a few questions about the new customer. What should those questions do?
 
@@ -143,7 +143,7 @@ One screen: 'What do you want to track first?' with four cards (Bugs, a product 
 ---
 
 ## Showing progress through setup (`onboard-progress`)
-**Platform:** all | **Principles:** `goal-gradient`, `endowed-progress`, `resumption-not-memory`, `preserve-state`
+**Platform:** all | **Principles:** `goal-gradient`, `endowed-progress`, `resumption-not-memory`, `preserve-state` | **Live demo:** `site/src/demos/onboarding/onboard-progress.tsx`
 
 **Problem:** Workspace setup has several parts: profile, workspace, import, integrations, invites, billing. How do you show where the person is?
 
@@ -154,7 +154,7 @@ A wizard opens on 'Step 1 of 12: Company details' with a thin bar filled to 8% a
 - ✕ Leaving loses everything, so a person who is interrupted has to choose between finishing now and starting over.
 
 ### ✓ Do — Short named steps, done ones credited, leave and resume
-A four-item list sits beside the form: 'Account created' and 'Email verified' are already ticked, 'Name your workspace' is current (one field, prefilled 'Halcyon Labs' from the email domain), and 'Bring your work in' is next. The header reads '2 of 4 done'. Import, integrations, invites and billing are not steps: they appear later as optional cards inside the product. 'Finish later' saves and exits; reopening shows 'Welcome back: pick up at Bring your work in'.
+A four-item list sits beside the form: 'Account created' and 'Email verified' are already ticked, 'Name your workspace' is current (one field, prefilled 'Halcyon Labs' from the email domain), and 'Bring your work in' is next. The header reads '2 of 4 done'. Import, integrations, invites and billing are not steps: they appear later as optional cards inside the product. 'Finish later' saves and exits; reopening shows 'Welcome back: pick up at' followed by the step the person left on.
 - ✓ Easy steps first and real credit for what is done make the remaining distance short and visible.
 - ✓ Goal-gradient: people speed up as the end comes into view (Kivetz et al., 20% faster with visible head-start progress).
 - ✓ State is saved at every step, so stopping is safe. NN/g on wizards: 'Allow users to exit the wizard midway and save state.'
@@ -171,7 +171,7 @@ A four-item list sits beside the form: 'Account created' and 'Email verified' ar
 ---
 
 ## The first project is empty (`onboard-first-project`)
-**Platform:** desktop | **Principles:** `no-blank-slate`, `safe-exploration`, `learn-by-doing`, `recognition-over-recall`
+**Platform:** desktop | **Principles:** `no-blank-slate`, `safe-exploration`, `learn-by-doing`, `recognition-over-recall` | **Live demo:** `site/src/demos/onboarding/onboard-first-project.tsx`
 
 **Problem:** A new customer opens their first Relay project. It has no issues. What is on the screen?
 
@@ -199,7 +199,7 @@ The empty project says 'Issues you track will appear here' and offers one primar
 ---
 
 ## Product tour on first login (`onboard-auto-tour`)
-**Platform:** desktop | **Principles:** `user-started-guidance`, `pull-over-push`, `one-guidance-at-a-time`, `user-control-freedom`
+**Platform:** desktop | **Principles:** `user-started-guidance`, `pull-over-push`, `one-guidance-at-a-time`, `user-control-freedom` | **Live demo:** `site/src/demos/onboarding/onboard-auto-tour.tsx`
 
 **Problem:** A new member opens Relay for the first time. Should a tour start?
 
@@ -227,7 +227,7 @@ The dashboard loads fully interactive. Its main panel is a first-run state: 'Sta
 ---
 
 ## Everything that wants attention on first load (`onboard-first-load-stack`)
-**Platform:** desktop | **Principles:** `one-guidance-at-a-time`, `calm-technology`, `pull-over-push`, `locus-of-attention`
+**Platform:** desktop | **Principles:** `one-guidance-at-a-time`, `calm-technology`, `pull-over-push`, `locus-of-attention` | **Live demo:** `site/src/demos/onboarding/onboard-first-load-stack.tsx`
 
 **Problem:** Legal needs cookie consent, marketing wants a welcome, product wants to announce a release, support wants to say hello. What appears when a new person first opens Relay?
 
@@ -255,7 +255,7 @@ Only the consent choice appears on load, as a compact bar with two equal buttons
 ---
 
 ## The setup checklist (`onboard-checklist`)
-**Platform:** desktop | **Principles:** `endowed-progress`, `goal-gradient`, `resumption-not-memory`, `user-control-freedom`
+**Platform:** desktop | **Principles:** `endowed-progress`, `goal-gradient`, `resumption-not-memory`, `user-control-freedom` | **Live demo:** `site/src/demos/onboarding/onboard-checklist.tsx`
 
 **Problem:** Relay shows new workspaces a 'Getting started' checklist. How long is it, what ticks an item, and can it be put away?
 
@@ -283,7 +283,7 @@ A 'Set up Relay · 2 of 5' panel sits in the sidebar, not over content. 'Create 
 ---
 
 ## When a feature tip appears, and when it stops (`onboard-tip-rules`)
-**Platform:** all | **Principles:** `hints-have-rules`, `one-guidance-at-a-time`, `pull-over-push`, `preserve-state`
+**Platform:** all | **Principles:** `hints-have-rules`, `one-guidance-at-a-time`, `pull-over-push`, `preserve-state` | **Live demo:** `site/src/demos/onboarding/onboard-tip-rules.tsx`
 
 **Problem:** Relay wants more people to discover the command palette (⌘K). Who sees the tip, how often, and what makes it go away?
 
@@ -311,7 +311,7 @@ The demo shows the list and, beside it, a small 'Why this tip' panel with the ti
 ---
 
 ## A tour step that works with a keyboard and a screen reader (`onboard-tour-step-dialog`)
-**Platform:** desktop | **Principles:** `accessible-by-default`, `user-control-freedom`, `user-started-guidance`, `visibility-of-system-status`
+**Platform:** desktop | **Principles:** `accessible-by-default`, `user-control-freedom`, `user-started-guidance`, `visibility-of-system-status` | **Live demo:** `site/src/demos/onboarding/onboard-tour-step-dialog.tsx`
 
 **Problem:** A three-step tour highlights controls in the issue toolbar. How is each step built so that everyone can use it?
 
@@ -322,7 +322,7 @@ Each step is a bubble with role="tooltip" and Back, Next and × inside it. Keybo
 - ✕ With no accessible name or announced count, a screen-reader user does not know a tour is running.
 
 ### ✓ Do — Named dialog with step count, managed focus, Escape, no timer
-Each step is a non-modal dialog whose heading is its name: 'Filter issues, step 2 of 3'. On the first step focus stays by the highlighted control; from step 2 focus moves into the dialog, and after Next it returns to the newly highlighted control so the person can use it. Tab order is Close, Back, Next. Escape ends the tour and returns focus to the Help button that started it. Nothing advances by itself. The 'Screen reader output' strip shows each step announced with its name and count.
+Each step is a non-modal dialog whose heading is its name: 'Filter issues, step 2 of 3'. On every step focus moves to the highlighted control so the person can use it, and the dialog comes next in the tab order: Close, Back, Next. After Next, focus goes to the newly highlighted control. Escape ends the tour and returns focus to the Help button that started it. Nothing advances by itself. The 'Screen reader output' strip shows each step announced with its name and count.
 - ✓ A dialog can hold focus and buttons; its heading gives the name and count in one announcement.
 - ✓ This is the focus order Atlassian documents for Spotlight: headline as accessible name, close first, focus back to the target.
 - ✓ The person sets the pace and can always leave with Escape.
@@ -339,7 +339,7 @@ Each step is a non-modal dialog whose heading is its name: 'Filter issues, step 
 ---
 
 ## A tour step whose target is not on screen (`onboard-tour-target-missing`)
-**Platform:** mobile-web | **Principles:** `guidance-fails-closed`, `graceful-degradation`, `user-control-freedom`, `error-prevention`
+**Platform:** mobile-web | **Principles:** `guidance-fails-closed`, `graceful-degradation`, `user-control-freedom`, `error-prevention` | **Live demo:** `site/src/demos/onboarding/onboard-tour-target-missing.tsx`
 
 **Problem:** A tour written for the desktop layout runs on a phone, where the Filters button lives inside the ⋯ menu. What happens at the Filters step?
 
@@ -367,7 +367,7 @@ Before each step the tour checks that its target exists and is visible. At the F
 ---
 
 ## The first run of someone who was invited (`onboard-invited-user`)
-**Platform:** desktop | **Principles:** `role-aware-first-run`, `value-before-ask`, `earned-friction`, `mental-model`
+**Platform:** desktop | **Principles:** `role-aware-first-run`, `value-before-ask`, `earned-friction`, `mental-model` | **Live demo:** `site/src/demos/onboarding/onboard-invited-user.tsx`
 
 **Problem:** Ada invited Tomás to the Billing v2 project in Halcyon Labs. He clicks the link in the email. What does he see?
 
@@ -395,7 +395,7 @@ The link opens a short page: Ada's avatar, 'Ada Okafor invited you to Billing v2
 ---
 
 ## A developer's first API call (`onboard-dev-first-call`)
-**Platform:** desktop | **Principles:** `value-before-ask`, `earned-friction`, `learn-by-doing`, `visibility-of-system-status`
+**Platform:** desktop | **Principles:** `value-before-ask`, `earned-friction`, `learn-by-doing`, `visibility-of-system-status` | **Live demo:** `site/src/demos/onboarding/onboard-dev-first-call.tsx`
 
 **Problem:** A developer signs up to use the Relay API. How long until their first request succeeds?
 
@@ -406,7 +406,7 @@ After sign-up the developer meets a three-step form: company legal name and addr
 - ✕ Nothing confirms that the first request worked, so success is invisible.
 
 ### ✓ Do — A test key on the first screen, inlined in a runnable snippet
-The first screen after sign-up is 'Make your first request'. It shows a test key (rk_test_…, with show and copy), and a snippet with that key and a real sample project id already in it, switchable between curl, Node and Python, with one Copy button. Below is a live 'Waiting for your first request…' row. Clicking 'Simulate request' (standing in for running the snippet) turns it into '200 · POST /v1/issues · 182 ms' with the created issue linked. Then a quiet card appears: 'Going live? Add company details', linking to the form that used to come first.
+The first screen after sign-up is 'Make your first request'. It shows a test key (relay_test_…, with show and copy), and a snippet with that key and a real sample project id already in it, switchable between curl, Node and Python, with one Copy button. Below is a live 'Waiting for your first request…' row. Clicking 'Simulate request' (standing in for running the snippet) turns it into '200 · POST /v1/issues · 182 ms' with the created issue linked. Then a quiet card appears: 'Going live? Add company details', linking to the form that used to come first.
 - ✓ Stripe and Twilio both hand out working test credentials before account setup; Twilio reported 62% better first-message activation.
 - ✓ The snippet runs as copied, so the first success takes one paste.
 - ✓ The request appears in the product, which closes the loop and teaches where logs live.
@@ -423,7 +423,7 @@ The first screen after sign-up is 'Make your first request'. It shows a test key
 ---
 
 ## The first screen of an AI assistant (`onboard-ai-first-prompt`)
-**Platform:** all | **Principles:** `capability-transparency`, `no-blank-slate`, `recognition-over-recall`, `mental-model`
+**Platform:** all | **Principles:** `capability-transparency`, `no-blank-slate`, `recognition-over-recall`, `mental-model` | **Live demo:** `site/src/demos/onboarding/onboard-ai-first-prompt.tsx`
 
 **Problem:** Relay adds an assistant that can answer questions about issues and draft updates. What does someone see the first time they open it?
 
@@ -451,7 +451,7 @@ The panel opens with 'Ask about your issues' and four example chips grouped by w
 ---
 
 ## Announcing a small new feature (`onboard-feature-announcement`)
-**Platform:** desktop | **Principles:** `announce-in-proportion`, `one-guidance-at-a-time`, `deceptive-patterns`, `protect-users-work`
+**Platform:** desktop | **Principles:** `announce-in-proportion`, `one-guidance-at-a-time`, `deceptive-patterns`, `protect-users-work` | **Live demo:** `site/src/demos/onboarding/onboard-feature-announcement.tsx`
 
 **Problem:** Relay ships saved filters. How do existing customers find out?
 
@@ -479,7 +479,7 @@ Nothing interrupts the comment. In the Issues list the Filters button carries a 
 ---
 
 ## Confirming an email address (`onboard-check-inbox`)
-**Platform:** all | **Principles:** `user-control-freedom`, `error-recovery`, `visibility-of-system-status`, `earned-friction`
+**Platform:** all | **Principles:** `user-control-freedom`, `error-recovery`, `visibility-of-system-status`, `earned-friction` | **Live demo:** `site/src/demos/onboarding/onboard-check-inbox.tsx`
 
 **Problem:** Sign-up needs to confirm the person's email. What is on the screen after they submit it?
 

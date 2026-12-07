@@ -196,7 +196,7 @@
     },
     "good": {
       "title": "Short named steps, done ones credited, leave and resume",
-      "description": "A four-item list sits beside the form: 'Account created' and 'Email verified' are already ticked, 'Name your workspace' is current (one field, prefilled 'Halcyon Labs' from the email domain), and 'Bring your work in' is next. The header reads '2 of 4 done'. Import, integrations, invites and billing are not steps: they appear later as optional cards inside the product. 'Finish later' saves and exits; reopening shows 'Welcome back: pick up at Bring your work in'.",
+      "description": "A four-item list sits beside the form: 'Account created' and 'Email verified' are already ticked, 'Name your workspace' is current (one field, prefilled 'Halcyon Labs' from the email domain), and 'Bring your work in' is next. The header reads '2 of 4 done'. Import, integrations, invites and billing are not steps: they appear later as optional cards inside the product. 'Finish later' saves and exits; reopening shows 'Welcome back: pick up at' followed by the step the person left on.",
       "why": [
         "Easy steps first and real credit for what is done make the remaining distance short and visible.",
         "Goal-gradient: people speed up as the end comes into view (Kivetz et al., 20% faster with visible head-start progress).",
@@ -412,7 +412,7 @@
     },
     "good": {
       "title": "Named dialog with step count, managed focus, Escape, no timer",
-      "description": "Each step is a non-modal dialog whose heading is its name: 'Filter issues, step 2 of 3'. On the first step focus stays by the highlighted control; from step 2 focus moves into the dialog, and after Next it returns to the newly highlighted control so the person can use it. Tab order is Close, Back, Next. Escape ends the tour and returns focus to the Help button that started it. Nothing advances by itself. The 'Screen reader output' strip shows each step announced with its name and count.",
+      "description": "Each step is a non-modal dialog whose heading is its name: 'Filter issues, step 2 of 3'. On every step focus moves to the highlighted control so the person can use it, and the dialog comes next in the tab order: Close, Back, Next. After Next, focus goes to the newly highlighted control. Escape ends the tour and returns focus to the Help button that started it. Nothing advances by itself. The 'Screen reader output' strip shows each step announced with its name and count.",
       "why": [
         "A dialog can hold focus and buttons; its heading gives the name and count in one announcement.",
         "This is the focus order Atlassian documents for Spotlight: headline as accessible name, close first, focus back to the target.",
@@ -520,7 +520,7 @@
     },
     "good": {
       "title": "A test key on the first screen, inlined in a runnable snippet",
-      "description": "The first screen after sign-up is 'Make your first request'. It shows a test key (rk_test_…, with show and copy), and a snippet with that key and a real sample project id already in it, switchable between curl, Node and Python, with one Copy button. Below is a live 'Waiting for your first request…' row. Clicking 'Simulate request' (standing in for running the snippet) turns it into '200 · POST /v1/issues · 182 ms' with the created issue linked. Then a quiet card appears: 'Going live? Add company details', linking to the form that used to come first.",
+      "description": "The first screen after sign-up is 'Make your first request'. It shows a test key (relay_test_…, with show and copy), and a snippet with that key and a real sample project id already in it, switchable between curl, Node and Python, with one Copy button. Below is a live 'Waiting for your first request…' row. Clicking 'Simulate request' (standing in for running the snippet) turns it into '200 · POST /v1/issues · 182 ms' with the created issue linked. Then a quiet card appears: 'Going live? Add company details', linking to the form that used to come first.",
       "why": [
         "Stripe and Twilio both hand out working test credentials before account setup; Twilio reported 62% better first-message activation.",
         "The snippet runs as copied, so the first success takes one paste.",

@@ -1,0 +1,76 @@
+.obai { position: relative; height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(290px, 48%, 400px); background: #fff; }
+.obai .obai-h { font-size: 14px; }
+.obai .obai-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.obai .obai-ok { color: var(--dk-success); flex: none; }
+
+/* issue list */
+.obai .obai-list { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; border-right: 1px solid var(--dk-line); }
+.obai .obai-list__head { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 14px; border-bottom: 1px solid var(--dk-line); }
+.obai .obai-list__scroll { flex: 1; min-height: 0; overflow: auto; position: relative; }
+.obai .obai-rows { list-style: none; margin: 0; padding: 0; }
+.obai .obai-row { display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 12px; border-bottom: 1px solid var(--dk-line); font-size: 12.5px; transition: background-color 200ms ease; }
+.obai .obai-row.is-sel { background: var(--dk-accent-2); }
+.obai .obai-row.is-flash { background: oklch(0.95 0.06 95); }
+.obai .obai-key { width: 52px; flex: none; font-size: 11.5px; }
+.obai .obai-done { color: var(--dk-ink-3); text-decoration: line-through; }
+.obai .obai-age { width: 30px; flex: none; text-align: right; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.obai .obai-age.is-stale { color: var(--dk-warn); }
+.obai .obai-check { width: 14px; height: 14px; flex: none; border-radius: 4px; border: 1.5px solid var(--dk-line-2); display: grid; place-items: center; color: #fff; }
+.obai .obai-check.is-on { background: var(--dk-accent); border-color: var(--dk-accent); }
+.obai .obai-selbar { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 12px; background: #fff; border: 1px solid var(--dk-line); border-radius: 10px; box-shadow: var(--dk-shadow-lg); animation: obai-up 220ms var(--dk-ease) both; }
+@keyframes obai-up { from { opacity: 0; transform: translateY(8px); } }
+
+/* assistant panel */
+.obai .obai-panel { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--dk-bg-2); }
+.obai .obai-panel__head { height: 44px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; border-bottom: 1px solid var(--dk-line); }
+.obai .obai-new { height: 28px; font-size: 12px; }
+.obai .obai-scroll { flex: 1; min-height: 0; overflow: auto; padding: 14px; }
+.obai .obai-spark { width: 22px; height: 22px; border-radius: 7px; flex: none; display: grid; place-items: center; color: #fff; background: linear-gradient(135deg, oklch(0.62 0.18 285), oklch(0.6 0.17 250)); }
+.obai .obai-spark--lg { width: 44px; height: 44px; border-radius: 13px; }
+
+.obai .obai-bad-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.obai .obai-bad-title { font-size: 20px; }
+
+.obai .obai-compose { flex: none; display: flex; gap: 6px; padding: 10px 12px 12px; border-top: 1px solid var(--dk-line); background: #fff; }
+.obai .obai-compose--good { flex-direction: column; gap: 6px; }
+.obai .obai-field { display: flex; gap: 6px; }
+.obai .obai-input { flex: 1; min-width: 0; height: 34px; }
+.obai .obai-send { width: 34px; height: 34px; flex: none; }
+.obai .obai-limits { font-size: 11.5px; line-height: 1.4; color: var(--dk-ink-2); }
+
+/* thread */
+.obai .obai-thread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.obai .obai-msg { display: flex; gap: 8px; align-items: flex-start; animation: obai-in 220ms var(--dk-ease) both; }
+@keyframes obai-in { from { opacity: 0; transform: translateY(4px); } }
+.obai .obai-msg--me { justify-content: flex-end; }
+.obai .obai-msg--me .obai-msg__body { max-width: 85%; background: var(--dk-accent); color: #fff; padding: 7px 11px; border-radius: 12px 12px 4px 12px; }
+.obai .obai-msg--ai .obai-msg__body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 8px; padding-top: 2px; white-space: pre-line; }
+.obai .obai-answer { white-space: pre-line; }
+.obai .obai-link { font-family: "Geist Mono Variable", ui-monospace, monospace; font-size: 0.92em; font-weight: 600; color: var(--dk-accent); text-decoration: underline; text-decoration-color: rgb(70 85 230 / 0.4); text-underline-offset: 2px; border-radius: 3px; }
+.obai .obai-link:hover { text-decoration-color: currentColor; }
+.obai .obai-select { align-self: flex-start; }
+.obai .obai-dots { display: inline-flex; gap: 4px; padding: 8px 0; }
+.obai .obai-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--dk-ink-3); animation: obai-dot 1s ease-in-out infinite; }
+.obai .obai-dots i:nth-child(2) { animation-delay: 150ms; }
+.obai .obai-dots i:nth-child(3) { animation-delay: 300ms; }
+@keyframes obai-dot { 50% { opacity: 0.25; } }
+
+/* example + follow-up chips */
+.obai .obai-start { display: flex; flex-direction: column; gap: 12px; }
+.obai .obai-start__h { font-size: 16px; }
+.obai .obai-examples { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.obai .obai-chip { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 8px 10px; text-align: left; background: #fff; border: 1px solid var(--dk-line); border-radius: 9px; transition: border-color 150ms ease, background-color 150ms ease, transform 140ms var(--dk-ease); }
+.obai .obai-chip:hover { border-color: var(--dk-line-2); background: #fbfbfc; }
+.obai .obai-chip:active { transform: scale(0.98); }
+.obai .obai-chip[disabled] { opacity: 0.5; cursor: default; transform: none; }
+.obai .obai-chip__group { width: 66px; flex: none; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--dk-ink-3); }
+.obai .obai-chip__go { color: var(--dk-ink-3); opacity: 0; transform: translateX(-3px); transition: opacity 150ms ease, transform 150ms var(--dk-ease); }
+.obai .obai-chip:hover .obai-chip__go, .obai .obai-chip:focus-visible .obai-chip__go { opacity: 1; transform: none; }
+.obai .obai-follow { display: flex; flex-wrap: wrap; gap: 6px; }
+.obai .obai-chip--follow { width: auto; min-height: 30px; padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .obai .obai-msg, .obai .obai-selbar { animation: none; }
+  .obai .obai-dots i { animation-duration: 2s; }
+  .obai .obai-chip__go { transition: none; }
+}

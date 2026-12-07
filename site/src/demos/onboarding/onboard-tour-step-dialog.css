@@ -1,0 +1,140 @@
+.obsd {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--dk-bg);
+}
+.obsd .obsd-head { height: 52px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--dk-line); }
+.obsd .obsd-title { font-size: 14px; }
+.obsd .obsd-tools { display: flex; align-items: center; gap: 6px; }
+.obsd .obsd-tools .dk-btn[aria-pressed="true"] { background: var(--dk-accent-2) !important; border-color: rgb(70 85 230 / 0.35) !important; color: var(--dk-accent); }
+.obsd .obsd-helpwrap { position: relative; }
+.obsd .obsd-help { width: 30px; padding: 0; color: var(--dk-ink-2); }
+.obsd .obsd-q { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font-size: 11px; font-weight: 600; line-height: 1; }
+.obsd .obsd-menu { right: 0; top: calc(100% + 6px); transform-origin: top right; }
+
+.obsd .obsd-body { flex: 1; min-height: 0; overflow: auto; }
+.obsd .obsd-list { list-style: none; margin: 0; padding: 0; }
+.obsd .obsd-row { display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 14px 0 16px; border-bottom: 1px solid var(--dk-line); }
+.obsd .obsd-list.is-compact .obsd-row { height: 30px; font-size: 12.5px; }
+.obsd .obsd-row.is-draft { background: var(--dk-accent-2); animation: obsd-in 220ms var(--dk-ease) both; }
+.obsd .obsd-link { color: inherit; text-decoration: none; border-radius: 4px; }
+.obsd .obsd-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.obsd .obsd-key { width: 60px; flex: none; }
+@keyframes obsd-in { from { opacity: 0; transform: translateY(-3px); } }
+
+/* screen reader strip (demo instrument) */
+.obsd .obsd-sr {
+  flex: none;
+  height: 84px;
+  padding: 8px 14px;
+  background: #15171c;
+  color: #e9ebf0;
+  font: 12px/1.5 "Geist Mono Variable", ui-monospace, monospace;
+  position: relative;
+  z-index: 35;
+}
+.obsd .obsd-sr__label { display: flex; align-items: center; gap: 6px; font-family: "Geist Variable", sans-serif; font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: #8f96a3; margin-bottom: 3px; }
+.obsd .obsd-sr__lines { list-style: none; margin: 0; padding: 0; }
+.obsd .obsd-sr__line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #7d8491; }
+.obsd .obsd-sr__line.is-latest { color: #fff; }
+.obsd .obsd-sr__line.is-silence { font-style: italic; color: #f0a39a; }
+.obsd .obsd-sr__line.is-step.is-latest,
+.obsd .obsd-sr__line.is-step { color: #8be0b0; }
+.obsd .obsd-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* spotlight */
+.obsd .obsd-block { position: absolute; inset: 0; z-index: 30; }
+.obsd .obsd-hole { position: absolute; left: 0; top: 0; z-index: 31; border-radius: 9px; pointer-events: none; }
+.obsd .obsd-hole--bad { box-shadow: 0 0 0 9999px rgb(14 16 22 / 0.5); animation: dk-fade 200ms ease both; }
+.obsd .obsd-hole--good {
+  box-shadow: 0 0 0 2px var(--dk-accent), 0 0 0 9999px rgb(14 16 22 / 0.2);
+  transition: transform 240ms var(--dk-ease);
+  animation: dk-fade 200ms ease both;
+}
+
+/* Bad: tooltip bubble */
+.obsd .obsd-tip {
+  position: absolute;
+  z-index: 32;
+  width: 232px;
+  padding: 11px 12px 12px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: var(--dk-shadow-lg);
+  overflow: hidden;
+}
+.obsd .obsd-tip::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: var(--obsd-arrow, 50%);
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  transform: translateX(-50%) rotate(45deg);
+}
+.obsd .obsd-tip__top { display: flex; align-items: center; justify-content: space-between; }
+.obsd .obsd-tip__x { color: #b4b8c0; cursor: pointer; display: grid; place-items: center; width: 18px; height: 18px; }
+.obsd .obsd-tip__b { color: var(--dk-ink-2); font-size: 12.5px; margin-top: 3px; }
+.obsd .obsd-tip__foot { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.obsd .obsd-bdots { display: inline-flex; gap: 4px; }
+.obsd .obsd-bdots > span { width: 6px; height: 6px; border-radius: 50%; background: var(--dk-line-2); }
+.obsd .obsd-bdots > span.is-on { background: #2f3542; }
+.obsd .obsd-tip__btn { font-size: 12.5px; font-weight: 500; color: var(--dk-ink-2); cursor: pointer; user-select: none; }
+.obsd .obsd-tip__btn--pri { color: #fff; background: #2f3542; padding: 4px 10px; border-radius: 5px; }
+.obsd .obsd-tip__timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #2f3542;
+  transform-origin: left;
+  animation: obsd-count 5000ms linear both;
+}
+@keyframes obsd-count { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* Good: non-modal step dialog */
+.obsd .obsd-card {
+  position: absolute;
+  z-index: 32;
+  width: 268px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 12px;
+  box-shadow: var(--dk-shadow-lg);
+  animation: dk-pop 200ms var(--dk-ease) both;
+  transform-origin: top center;
+}
+.obsd .obsd-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: var(--obsd-arrow, 50%);
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  border-left: 1px solid var(--dk-line);
+  border-top: 1px solid var(--dk-line);
+  transform: translateX(-50%) rotate(45deg);
+}
+.obsd .obsd-card__top { display: flex; align-items: flex-start; gap: 8px; }
+.obsd .obsd-card__h { flex: 1; font-size: 14px; padding-top: 3px; animation: dk-fade 200ms ease both; }
+.obsd .obsd-card__count { font-weight: 500; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+.obsd .obsd-card__x { width: 28px; height: 28px; margin: -2px -6px 0 0; border-radius: 7px; display: grid; place-items: center; color: var(--dk-ink-2); transition: background-color 150ms ease, transform 140ms var(--dk-ease); flex: none; }
+.obsd .obsd-card__x:hover { background: var(--dk-bg-3); color: var(--dk-ink); }
+.obsd .obsd-card__x:active { transform: scale(0.94); }
+.obsd .obsd-card__b { color: var(--dk-ink-2); font-size: 12.5px; margin-top: 4px; min-height: 36px; }
+.obsd .obsd-card__foot { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+.obsd .obsd-card__kbd { font-size: 11.5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .obsd .obsd-hole,
+  .obsd .obsd-card,
+  .obsd .obsd-card__h,
+  .obsd .obsd-row.is-draft { animation: none; transition: none; }
+  .obsd .obsd-tip__timer { animation-duration: 5000ms; }
+}

@@ -1,0 +1,170 @@
+.obci { position: relative; height: 100%; display: flex; flex-direction: column; background: var(--dk-bg-2); }
+.obci-brand { flex: none; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; font-weight: 600; font-size: 14px; }
+.obci-logo { width: 22px; height: 22px; border-radius: 6px; background: var(--dk-accent); color: #fff; display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+.obci-logo--ws { width: 28px; height: 28px; border-radius: 7px; background: oklch(0.55 0.17 263); font-size: 13px; }
+.obci-stage { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 16px 24px; overflow: auto; }
+.obci-card {
+  flex: 0 1 400px;
+  min-width: 0;
+  width: min(400px, 100%);
+  background: #fff;
+  border: 1px solid var(--dk-line);
+  border-radius: 14px;
+  box-shadow: 0 1px 2px rgb(16 24 40 / 0.05);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.obci-card--bad { align-items: center; text-align: center; padding: 32px 24px 36px; gap: 10px; }
+.obci-env { width: 110px; height: 78px; margin-bottom: 6px; }
+.obci-h { font-size: 20px; }
+.obci-h--sm { font-size: 15px; font-weight: 500; color: var(--dk-ink-2); }
+.obci-ink { color: var(--dk-ink); font-weight: 600; }
+
+/* bad: demo control + phone */
+.obci-sim { flex: none; display: flex; justify-content: center; padding: 10px; border-top: 1px dashed var(--dk-line-2); }
+.obci-phone {
+  position: relative;
+  flex: none;
+  width: 112px;
+  height: 196px;
+  border-radius: 20px;
+  background: #1b1d22;
+  padding: 6px;
+  box-shadow: var(--dk-shadow-lg);
+  animation: obci-rise 260ms var(--dk-ease) both;
+}
+@keyframes obci-rise { from { opacity: 0; transform: translateY(16px); } }
+.obci-phone__notch { position: absolute; top: 10px; left: 50%; width: 34px; height: 8px; margin-left: -17px; border-radius: 4px; background: #000; z-index: 1; }
+.obci-phone__screen { height: 100%; border-radius: 15px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11.5px; color: var(--dk-ink-2); }
+.obci-phone__screen b { color: var(--dk-ink); font-size: 13px; }
+.obci-phone__check { width: 32px; height: 32px; border-radius: 50%; background: var(--dk-success-2); color: var(--dk-success); display: grid; place-items: center; margin-bottom: 4px; }
+.obci--bad .dk-note { top: 10px; right: 12px; }
+
+/* good */
+.obci-addr { display: flex; align-items: center; gap: 10px; min-height: 34px; margin-top: -8px; font-size: 15px; }
+.obci-edit { display: flex; gap: 6px; margin-top: -8px; }
+.obci-edit .dk-input { flex: 1; min-width: 0; }
+.obci .obci-link {
+  color: var(--dk-accent);
+  font-weight: 500;
+  border-radius: 4px;
+  padding: 2px 2px;
+  transition: color 150ms ease;
+}
+.obci .obci-link:hover { color: #3a48d6; text-decoration: underline; text-underline-offset: 2px; }
+.obci .obci-link:active { transform: scale(0.97); }
+.obci .obci-link[disabled] { color: var(--dk-ink-3); cursor: default; text-decoration: none; transform: none; }
+
+.obci-otp { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 4px; }
+.obci-otp__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  border: 0;
+  font-size: 16px;
+  letter-spacing: 2em;
+  cursor: text;
+  z-index: 1;
+}
+.obci-box {
+  height: 48px;
+  border: 1px solid var(--dk-line-2);
+  border-radius: 9px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.obci-otp:hover .obci-box { border-color: var(--dk-ink-3); }
+.obci-otp.is-focus .obci-box { border-color: rgb(70 85 230 / 0.45); }
+.obci-otp .obci-box.is-caret { border-color: var(--dk-accent); box-shadow: 0 0 0 3px rgb(70 85 230 / 0.18); }
+.obci-otp.is-err .obci-box { border-color: var(--dk-danger); }
+.obci-otp.is-err .obci-box.is-caret { box-shadow: 0 0 0 3px rgb(217 58 43 / 0.16); }
+.obci-otp.is-locked .obci-box { background: var(--dk-bg-2); color: var(--dk-ink-3); }
+.obci-otp.is-locked .obci-otp__input { cursor: not-allowed; }
+
+.obci-msg { min-height: 18px; display: flex; align-items: center; gap: 6px; font-size: 12.5px; margin-top: -4px; }
+.obci-msg--err { color: var(--dk-danger); }
+.obci-msg--muted { color: var(--dk-ink-2); }
+.obci-msg--ok { color: var(--dk-success); }
+.obci-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--dk-line-2); border-top-color: var(--dk-accent); animation: obci-spin 700ms linear infinite; }
+@keyframes obci-spin { to { transform: rotate(360deg); } }
+
+.obci-apps { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.obci-apps .dk-btn { height: 36px; }
+.obci-dot { width: 10px; height: 10px; border-radius: 3px; }
+.obci-dot--g { background: #ea4335; }
+.obci-dot--o { background: #0f6cbd; }
+
+.obci-foot { display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid var(--dk-line); font-size: 12.5px; }
+.obci-resend { display: inline-flex; align-items: baseline; gap: 4px; }
+.obci-count { min-width: 3.6em; color: var(--dk-ink-3); font-variant-numeric: tabular-nums; }
+
+.obci-done { align-items: center; text-align: center; padding: 30px 24px; }
+.obci-done__icon { width: 44px; height: 44px; border-radius: 50%; background: var(--dk-success-2); color: var(--dk-success); display: grid; place-items: center; animation: dk-pop 240ms var(--dk-ease) both; }
+.obci-done__ws { margin-top: 6px; width: 100%; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--dk-line); border-radius: 10px; text-align: left; font-weight: 500; }
+
+/* mail client mock */
+.obci-mail {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  animation: obci-rise 220ms var(--dk-ease) both;
+}
+.obci-mail__bar { flex: none; display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 12px; border-bottom: 1px solid #e6e6e6; }
+.obci-mail--gmail .obci-mail__bar { background: #f6f8fc; }
+.obci-mail--outlook .obci-mail__bar { background: #0f6cbd; color: #fff; border-bottom-color: #0f6cbd; }
+.obci-mail__app { font-size: 16px; font-weight: 500; }
+.obci-mail__who { margin-left: auto; font-size: 12px; opacity: 0.75; }
+.obci .obci-mail__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: #fff;
+  color: var(--dk-ink);
+  border: 1px solid var(--dk-line-2);
+  font-weight: 500;
+  font-size: 12.5px;
+}
+.obci .obci-mail__back:hover { background: var(--dk-bg-2); }
+.obci-mail__list { list-style: none; margin: 0; padding: 0; overflow: auto; }
+.obci .obci-mail__row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+  font-size: 13px;
+  color: #444;
+}
+.obci .obci-mail__row.is-unread { background: #fff; color: #111; }
+.obci button.obci-mail__row:hover { background: #f2f6fc; box-shadow: inset 3px 0 0 var(--dk-accent); }
+.obci-mail__msg { padding: 14px 20px; display: flex; flex-direction: column; gap: 8px; overflow: auto; font-size: 13.5px; }
+.obci-mail__msg h3 { font-size: 18px; font-weight: 500; }
+.obci .obci-mail__link { align-self: flex-start; display: inline-flex; align-items: center; gap: 2px; color: var(--dk-ink-2); font-size: 12.5px; }
+.obci .obci-mail__link:hover { color: var(--dk-ink); }
+.obci-mail__code { font-size: 28px; font-weight: 700; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; padding: 8px 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .obci *,
+  .obci *::before { animation: none !important; transition: none !important; }
+  .obci .obci-spin { animation: obci-spin 1400ms linear infinite !important; }
+}
