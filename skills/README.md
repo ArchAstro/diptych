@@ -1,6 +1,6 @@
 # Diptych Design Skill Library
 
-A modular, progressive-disclosure skill library distilled from **18 research guides**, **181 HCI/design principles**, and **185 interactive Bad vs Good scenarios** covering complex, multi-user web apps and native iOS 26/27 Liquid Glass + iPhone Duo experiences.
+A modular, progressive-disclosure skill library distilled from **19 research guides**, **199 HCI/design principles**, and **203 interactive Bad vs Good scenarios** covering complex, multi-user web apps and native iOS 26/27 Liquid Glass + iPhone Duo experiences.
 
 Built using the skill-authoring standards in `research/16-agent-design-skills.md`: trigger-rich routing descriptions, non-negotiable mechanical floors separated from taste, concrete Don't → Do pairs, exact mechanical numbers, and on-demand reference files.
 
@@ -44,7 +44,7 @@ skills/
 │   │   ├── refactoring-for-stories.md
 │   │   └── storybook-setup.md
 │   └── scripts/storybook-audit.mjs
-└── diptych-<domain>/        # 15 self-contained domain skills (168 scenarios total)
+└── diptych-<domain>/        # 16 self-contained domain skills (186 scenarios total)
     ├── SKILL.md                     # Triggers, rules, Don't → Do quick table
     └── references/
         ├── scenarios.md             # Full Don't/Do + 3 proven approaches + sources
@@ -52,7 +52,7 @@ skills/
         └── guide.md                 # Full research note with citations
 ```
 
-## Skill Index (20 skills)
+## Skill Index (21 skills)
 
 | Skill | Scope | Scenarios | Use when |
 |---|---|---:|---|
@@ -76,6 +76,7 @@ skills/
 | `diptych-systems` | Design systems | 10 | Tokens, component APIs, icon consistency, dark mapping, docs |
 | `diptych-motion` | Motion & choreography | 12 | Easing, durations, springs, FLIP, velocity dismiss, instant shortcuts |
 | `diptych-craft` | Craft & anti-slop | 12 | Hero composition, spinner delay, focus after delete, tooltip warm-up |
+| `diptych-onboarding` | Onboarding & first run | 18 | Sign-up timing, permissions, setup questions, first-run empty states, checklists, tours, tips, announcements, invited and developer first runs |
 
 ## Install
 

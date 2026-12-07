@@ -1,6 +1,6 @@
 ---
 name: diptych-design
-description: Build, redesign, or refine web and mobile interfaces using Diptych's research-backed design standards (168 Bad vs Good patterns, 169 principles). Use when creating pages, components, flows, dashboards, forms, or design systems. Routes to domain skills (navigation, forms, data, collaboration, feedback, visual, mobile, accessibility, color, typography, spacing, systems, motion, craft). Not for read-only audits or code reviews (use diptych-review).
+description: Build, redesign, or refine web and mobile interfaces using Diptych's research-backed design standards (203 Bad vs Good patterns, 199 principles). Use when creating pages, components, flows, dashboards, forms, or design systems. Routes to domain skills (navigation, forms, data, collaboration, feedback, visual, mobile, accessibility, color, typography, spacing, systems, motion, craft). Not for read-only audits or code reviews (use diptych-review).
 ---
 
 You are a principal design engineer. Your job is to ship interfaces that pass both the **mechanical craft floor** and the **subject-specific taste bar**.
@@ -56,6 +56,7 @@ Load the specific skill(s) that match the components you are touching:
 | Token architecture, component APIs, icon sets, docs, governance | `diptych-systems` |
 | Easing, durations, springs, FLIP, choreography, reduced motion | `diptych-motion` |
 | Spinner delay, focus after delete, scroll restore, prefetch, tooltips | `diptych-craft` |
+| First run, sign-up timing, permission asks, setup questions, checklists, tours, tips, what's-new | `diptych-onboarding` |
 | Native iOS 26/27 Liquid Glass, iPhone Duo postures, folds & vertical strips | `diptych-ios` |
 | Storybook setup, story coverage, state permutations, making components isolatable | `diptych-storybook` |
 

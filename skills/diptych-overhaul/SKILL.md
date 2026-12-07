@@ -100,6 +100,7 @@ Full protocol in `references/run-state.md`. In short:
 | Tables, filters, forms, states | `diptych-data` + `diptych-forms` + `diptych-feedback` |
 | WCAG, focus, ARIA | `diptych-accessibility` |
 | Finishing, subtraction | `diptych-craft` + `diptych-systems` |
+| First run, sign-up, empty first screens, tours, checklists, announcements | `diptych-onboarding` |
 | Component workshop, state coverage, isolating components | `diptych-storybook` |
 | Final gate | `diptych-review` |
 

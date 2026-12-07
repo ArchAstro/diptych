@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Compiles Diptych's canonical research (16 guides, 169 principles, 168 scenarios)
+ * Compiles Diptych's canonical research (guides, principles, scenarios)
  * and demo references into the modular `skills/` Agent Skill library.
  *
  * Run: node scripts/build-skills.mjs
@@ -267,6 +267,31 @@ const DOMAIN_META = [
     ],
     reminder: "You will drift toward flashing 80ms spinners, `<div onClick>` rows, lost focus after delete, and shipping the first draft without removing one accessory. Don't.",
   },
+  {
+    slug: "onboarding",
+    name: "Onboarding, First Run & Feature Discovery",
+    guide: "19-onboarding.md",
+    triggers: "designing sign-up and first-run flows, welcome screens, setup questions and wizards, permission requests, first-run empty states, onboarding checklists, product tours, coach marks and tips, feature announcements and what's-new, invited-user and developer first runs, AI assistant first screens, or deciding how to measure activation",
+    notFor: "form field mechanics such as labels and validation (use diptych-forms), general empty/loading/error states (use diptych-data), or dialog and tooltip mechanics alone (use diptych-feedback)",
+    rules: [
+      "Test the first run with no onboarding first. A tour is evidence of a UI problem; people who skip tutorials do as well as people who read them.",
+      "Value before the ask: sort every step before first value into needed now, later or never. Accounts, permissions, invites, profile and payment wait for the step that needs them.",
+      "Guidance is pulled, not pushed: trigger it from what the person is doing. Nothing instructional fires on app open, page load or straight after login.",
+      "One guidance surface at a time. Never stack a welcome modal, a tour, a what's-new card and a chat greeting; only a legally required consent may interrupt first load.",
+      "Tours are started by the user, aim for 1 step and never exceed 3, stay on one screen, and are replayable from Help. Ending one early is not final.",
+      "Every first-run empty screen says what will appear there and offers one primary action, plus a template, an import or clearly labelled, removable sample data.",
+      "Ask only questions whose answers visibly change the next screen. Say why you ask, preselect the recommended option, keep answers editable.",
+      "Checklists hold at most 5 items, tick from real product events (never from clicks on the list), credit only steps that are really done, and can be collapsed, hidden and reopened.",
+      "Ask for a permission when its feature is first used, after one benefit sentence; a no to your own ask never fires the system prompt, and a denial leaves a working product.",
+      "Progress must not discourage: easy steps first, no 'Step 1 of 12', save at every step and resume where the person left off.",
+      "Every hint is a record with rules: eligibility from behaviour, one at a time, a cooldown, a view cap, an end date, cancelled once the feature is used or the hint dismissed, state stored per person across devices.",
+      "A tour step with buttons is a named dialog (headline + 'step 2 of 3'), not `role=\"tooltip\"`: focus is managed, Escape exits, nothing auto-advances, and a step whose target is missing or cannot fit is skipped.",
+      "Invited people skip setup: show who invited them, sign in once, land in the thing they were invited to. Developers get a working test key inlined in a runnable snippet on the first screen.",
+      "Size an announcement to the change (label → tip → banner → modal), never interrupt a task with it, give declines a neutral label of equal weight, and keep upgrade prompts out of teaching surfaces.",
+      "Measure activation (an event that predicts retention) against a holdout that sees no tours or tips. Tour and checklist completion are diagnostics, not goals.",
+    ],
+    reminder: "You will drift toward a welcome carousel, a sign-up wall, permission prompts at launch, an auto-starting tooltip tour and a 'No data yet' first screen. Don't.",
+  },
 ];
 
 // 1. Load all principles
@@ -297,6 +322,7 @@ const GROUP_ORDER = [
   ["systems", "Design Systems"],
   ["motion", "Motion"],
   ["craft", "Craft & Anti-Slop"],
+  ["onboarding", "Onboarding & First Run"],
   ["ios", "iOS, Liquid Glass & Duo"],
   ["other", "Other Principles"],
 ];
@@ -320,7 +346,7 @@ for (const [key, label] of GROUP_ORDER) {
 mkdirSync(join(SKILLS, "diptych-design/references"), { recursive: true });
 writeFileSync(join(SKILLS, "diptych-design/references/principles-index.md"), pIndexLines.join("\n"));
 
-// 3. Build all 15 domain skills
+// 3. Build every domain skill in DOMAIN_META
 let totalScenarios = 0;
 let totalSkills = 4; // diptych-design + diptych-review + diptych-overhaul + diptych-storybook
 

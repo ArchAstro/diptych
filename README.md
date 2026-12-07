@@ -25,8 +25,9 @@ research/                 ← all research, written down with sources
   16-agent-design-skills.md  20 agent design skills mined: 67 techniques, conflicts, how to write one
   17-ios-liquid-glass.md     iOS 26/27 Liquid Glass: control vs content, concentric chrome, legibility
   18-iphone-duo.md           iPhone Duo vs normal iPhone: postures, folds, vertical strips, Split View
-  principles*.json           181 principles across 8 files (ids unique, referenced by scenarios)
-  scenarios/*.json           185 atomic scenarios: problem, bad, good, 3 proven approaches, principles, sources
+  19-onboarding.md           first run, sign-up, permissions, setup, checklists, tours, tips, announcements, activation
+  principles*.json           199 principles across 9 files (ids unique, referenced by scenarios)
+  scenarios/*.json           203 atomic scenarios: problem, bad, good, 3 proven approaches, principles, sources
   SCHEMA.md                  scenario schema
 
 site/                     ← Vite + React + TS
@@ -34,14 +35,14 @@ site/                     ← Vite + React + TS
   src/demos/<category>/<scenario-id>.tsx   one live demo per scenario (auto-discovered, incl. Duo frame)
   src/demos/kit/          shared fictional product "Relay" (data, icons, primitives, CSS)
 
-skills/                   ← Modular Agent Skill library (20 skills, `npx skills` ready)
+skills/                   ← Modular Agent Skill library (21 skills, `npx skills` ready)
   README.md               skill index & `npx skills` install instructions
-  diptych-design/         router + build workflow + craft floor + anti-slop + 181 principles
+  diptych-design/         router + build workflow + craft floor + anti-slop + 199 principles
   diptych-review/         adversarial P0–P3 design review rubric + capture driver, usability probes, component lens
   diptych-overhaul/       full-site IA + visual overhaul harness (gates, fixtures, run state)
   diptych-storybook/      systematic Storybook: taxonomy, permutation matrix, isolation refactors
   diptych-ios/            iOS 26/27 Liquid Glass + iPhone Duo vs Normal iPhone (17 scenarios)
-  diptych-<domain>/       15 self-contained web/cross-platform domain skills (168 scenarios + guides)
+  diptych-<domain>/       16 self-contained web/cross-platform domain skills (186 scenarios + guides)
 scripts/
   build-skills.mjs        regenerates domain skills & references from research/
   install-local.mjs       syncs skills/ into ~/.agents/skills + ~/.claude/skills (`--check` to see drift)
@@ -50,7 +51,7 @@ scripts/
 ## Install Skills (`npx skills`)
 
 ```sh
-# Full library (20 skills)
+# Full library (21 skills)
 npx skills add archastro/diptych
 
 # Core build + review + iOS/Duo skills
@@ -81,6 +82,7 @@ Once installed, invoke the review skill directly in your coding agent:
    - Color, OKLCH & contrast: `/diptych-color`
    - Motion physics & reduced motion: `/diptych-motion`
    - Forms & validation: `/diptych-forms`
+   - Onboarding, first run, tours & tips: `/diptych-onboarding`
    - Tables, filters & dashboards: `/diptych-data`
 4. **Build or redesign with Diptych standards** (routes automatically to matching domain skills + craft floor):
    ```text

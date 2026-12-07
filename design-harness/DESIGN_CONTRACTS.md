@@ -10,16 +10,16 @@ G3: **Concept A · Workbench** — decided by user, 2026-12-06 8:47 PM MST. Mock
 ## Locked IA
 | Route | What | Was |
 |---|---|---|
-| `#/` | Home: pitch, one live specimen, three doors (Library, Guides, Skills) | hero + index of all 185 |
-| `#/library` | The one index of 185. `?lens=topic|platform|principle` `&q=` `&topic=` `&platform=` `&principle=` | Home index + 17 topic pages + Principles |
+| `#/` | Home: pitch, one live specimen, three doors (Library, Guides, Skills) | hero + index of all 203 |
+| `#/library` | The one index of 203. `?lens=topic|platform|principle` `&q=` `&topic=` `&platform=` `&principle=` | Home index + 18 topic pages + Principles |
 | `#/p/:id` | Pattern page (bench + spine) | same URL |
 | `#/guides`, `#/guides/:slug` | Renamed from Research | `#/research`, `#/research/:slug` |
-| `#/skills` | NEW: what the skills are, install, the 20 skills | not on site |
+| `#/skills` | NEW: what the skills are, install, the 21 skills | not on site |
 | `#/patterns/:topic` | redirect → `#/library?topic=:topic` | topic page |
 | `#/principles` | redirect → `#/library?lens=principle` (hash anchors `#/principles?p=<id>` → `&principle=<id>`) | 40,400px page |
 | `#/research[/:slug]` | redirect → `#/guides[/:slug]` | |
 | `#/capture/:id` | unchanged (screenshot target) | |
-Shell: ≥ 861px left rail (brand, search trigger, Library/Guides/Skills, 17 topics with open topic's patterns, theme toggle). ≤ 860px: no rail; bottom tab bar Library · Guides · Skills · Search; rail contents reachable through Library.
+Shell: ≥ 861px left rail (brand, search trigger, Library/Guides/Skills, 18 topics with open topic's patterns, theme toggle). ≤ 860px: no rail; bottom tab bar Library · Guides · Skills · Search; rail contents reachable through Library.
 
 ## Protected behaviors and parity ledger
 | # | Capability | Trigger today | Disposition | Target | Check |
@@ -36,9 +36,9 @@ Shell: ≥ 861px left rail (brand, search trigger, Library/Guides/Skills, 17 top
 | 10 | Skip link | first tab stop | PROTECT | same | Tab once; visible; Enter focuses main |
 | 11 | Back restores scroll | RouteEffects | PROTECT | same | scroll Library, open pattern, Back; scrollY restored |
 | 12 | Research slugs and heading anchors | `/research/:slug` | PROTECT | `/guides/:slug`, old URL redirects | load old URL with slug |
-| 13 | Every principle reachable | Principles page | UNIFY | Library principle lens lists all 181 with their patterns | count = PRINCIPLES.length |
-| 14 | Home index of 185 | Home | DELETE (G2) | Library | — |
-| 15 | 17 topic pages | routes | DELETE (G2) → redirect | Library topic filter | — |
+| 13 | Every principle reachable | Principles page | UNIFY | Library principle lens lists all 199 with their patterns | count = PRINCIPLES.length |
+| 14 | Home index of 203 | Home | DELETE (G2) | Library | — |
+| 15 | 18 topic pages | routes | DELETE (G2) → redirect | Library topic filter | — |
 
 ## Token contract
 `site/src/styles/tokens.css` stays the source. Ticket 01 adds: `--rail-w: 272px`, `--tabbar-h: 56px`, `--text-ui: 0.875rem`, `--text-ui-sm: 0.8125rem`, `--text-label: 0.75rem` (rem, not px), `--radius-ctl: 8px`, `--radius-panel: 12px`, `--ctl-h: 32px`, `--ctl-h-touch: 44px`. Tickets use tokens; no new hex.
@@ -58,7 +58,7 @@ Shell: ≥ 861px left rail (brand, search trigger, Library/Guides/Skills, 17 top
 Cross-ticket link fixes (an `href` to a renamed route) are allowed in any file and noted in the commit.
 
 ## Fixtures
-None needed: content is static and always present (185 patterns, 181 principles, 18 guides). Dense scenario = `data-bulk-actions`; worst case = `ios-duo-arrangement-overlay` (widest frame) and the longest-title pattern.
+None needed: content is static and always present (203 patterns, 199 principles, 19 guides). Dense scenario = `data-bulk-actions`; worst case = `ios-duo-arrangement-overlay` (widest frame) and the longest-title pattern.
 
 ## Verification environment
 - Dev: `npm run dev -- --port 5288 --strictPort --host 127.0.0.1` in `site/`.

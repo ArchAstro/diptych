@@ -29,7 +29,7 @@ Each `research/scenarios/<category>.json` is an array of:
 }
 ```
 
-Category slugs: foundations, navigation, forms, data, collaboration, feedback, visual, mobile, accessibility, color, typography, spacing, systems, motion, craft.
+Category slugs: foundations, navigation, forms, data, collaboration, feedback, visual, mobile, accessibility, color, typography, spacing, systems, motion, craft, onboarding, ios-liquid-glass, ios-duo.
 
 Principles live in `research/principles.json` plus topic files `research/principles-<topic>.json` (same shape); all are loaded and ids must be unique across them.
 Platforms: desktop, ios, android, mobile-web, all.

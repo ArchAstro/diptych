@@ -1,0 +1,128 @@
+[
+  {
+    "id": "value-before-ask",
+    "name": "Value before the ask",
+    "summary": "Let people get something from the product before asking for an account, a permission, a payment, a rating or an invite. Sort every pre-value step into needed now, later or never, and delay everything that is not needed for first value.",
+    "category": "onboarding",
+    "source": { "title": "Android – Onboarding pattern", "url": "https://developer.android.com/design/ui/mobile/guides/patterns/onboarding" }
+  },
+  {
+    "id": "gradual-engagement",
+    "name": "Gradual engagement",
+    "summary": "Replace the sign-up form as step one with real use as a guest. Convert the guest to an account at a commit point (save, share, sync, buy): a skippable prompt first, a hard wall only when there is something to lose.",
+    "category": "onboarding",
+    "source": { "title": "Luke Wroblewski – Sign up forms must die", "url": "https://alistapart.com/article/signupforms/" }
+  },
+  {
+    "id": "earned-friction",
+    "name": "Earned friction",
+    "summary": "Step count is not the measure. A step earns its place when it produces something the person can see (personalization, a working setup) or is required for the next action; steps that are confusing or whose answers go unused are removed. Judge a step by activation or revenue, not by flow completion.",
+    "category": "onboarding",
+    "source": { "title": "RevenueCat – Everlove onboarding experiment", "url": "https://www.revenuecat.com/blog/growth/everlove-onboarding-experiment" }
+  },
+  {
+    "id": "learn-by-doing",
+    "name": "Learn by doing",
+    "summary": "People grasp and retain an interaction by performing it, not by viewing instructions about it. Teach through the person's first real task, with error recovery built in, instead of slides, videos or a reading-first tour.",
+    "category": "onboarding",
+    "source": { "title": "Apple HIG – Onboarding", "url": "https://developer.apple.com/design/human-interface-guidelines/onboarding" }
+  },
+  {
+    "id": "pull-over-push",
+    "name": "Pull over push",
+    "summary": "Help triggered by what the person is doing (pull) is used; help pushed at them out of context, on app open or page load, is skipped and forgotten. Tutorials do not improve task performance: in a 70-user test, people who skipped did as well as people who read.",
+    "category": "onboarding",
+    "source": { "title": "NN/g – Onboarding tutorials vs. contextual help", "url": "https://www.nngroup.com/articles/onboarding-tutorials/" }
+  },
+  {
+    "id": "just-in-time-permission",
+    "name": "Just-in-time permission",
+    "summary": "Ask for a permission when the person first uses the feature that needs it, after one sentence on what they get. Never fire the system prompt on launch or page load, and never after a no to your own ask: on Android two denials block the prompt for good, and on the web about one in ten desktop prompts is granted.",
+    "category": "onboarding",
+    "source": { "title": "Apple HIG – Privacy", "url": "https://developer.apple.com/design/human-interface-guidelines/privacy" }
+  },
+  {
+    "id": "answers-change-the-product",
+    "name": "Answers change the product",
+    "summary": "Every setup question must visibly change the next screen: templates, defaults, path or checklist. Say why you ask, keep the answers editable, and drop any question whose answer is not used. Personalization done wrong is worse than none.",
+    "category": "onboarding",
+    "source": { "title": "Twilio – Redesigning the onboarding experience", "url": "https://www.twilio.com/en-us/blog/developers/redesigning-twilio-onboarding-experience-whats-new" }
+  },
+  {
+    "id": "no-blank-slate",
+    "name": "No blank slate",
+    "summary": "A first-run screen is never just empty. It says what will appear there and offers one primary action to fill it, plus a template, an import from the tool being left, or clearly labelled sample data.",
+    "category": "onboarding",
+    "source": { "title": "NN/g – Designing empty states in complex applications", "url": "https://www.nngroup.com/articles/empty-state-interface-design/" }
+  },
+  {
+    "id": "endowed-progress",
+    "name": "Endowed progress, honestly",
+    "summary": "People persist more toward a goal they have visibly started. Credit steps that are really done (account created, data imported) and show the short remaining distance. Invented progress backfires, and the original evidence comes from loyalty cards, not software.",
+    "category": "onboarding",
+    "source": { "title": "Nunes & Drèze (2006) – The endowed progress effect", "url": "https://ideas.repec.org/a/oup/jconrs/v32y2006i4p504-512.html" }
+  },
+  {
+    "id": "resumption-not-memory",
+    "name": "Resumption, not memory",
+    "summary": "People tend to resume a task they left unfinished (the Ovsiankina effect); the claim that they remember it better (Zeigarnik) does not replicate. Design unfinished setup to be easy to pick up again: saved at every step, with one visible way back in.",
+    "category": "onboarding",
+    "source": { "title": "Ghibellini & Meier (2025) – Zeigarnik and Ovsiankina effects, a meta-analysis", "url": "https://ideas.repec.org/a/pal/palcom/v12y2025i1d10.1057_s41599-025-05000-w.html" }
+  },
+  {
+    "id": "one-guidance-at-a-time",
+    "name": "One guidance surface at a time",
+    "summary": "Show one hint, prompt or announcement at a time, attached to one action. Stacked popups get dismissed unread, and nothing instructional belongs before the person has had value or straight after login.",
+    "category": "onboarding",
+    "source": { "title": "NN/g – Popups: 10 problematic trends and alternatives", "url": "https://www.nngroup.com/articles/popups/" }
+  },
+  {
+    "id": "user-started-guidance",
+    "name": "User-started guidance",
+    "summary": "A tour the person starts is completed about twice as often as one fired on a timer. Aim for one step, three at most, on one screen; offer the tour from a checklist item or the Help menu and keep it replayable.",
+    "category": "onboarding",
+    "source": { "title": "Atlassian Design System – Spotlight", "url": "https://atlassian.design/components/spotlight" }
+  },
+  {
+    "id": "hints-have-rules",
+    "name": "Hints have rules",
+    "summary": "A hint is a record, not a popup: eligibility from behaviour, a cooldown between hints, a cap on views, cancellation once the feature is used or the hint dismissed, an end date, and state stored per person across devices.",
+    "category": "onboarding",
+    "source": { "title": "Apple – Make features discoverable with TipKit (WWDC23)", "url": "https://developer.apple.com/videos/play/wwdc2023/10229/" }
+  },
+  {
+    "id": "guidance-fails-closed",
+    "name": "Guidance fails closed",
+    "summary": "A hint that cannot be shown properly is not shown. If a step's target is missing, hidden at this width or cannot fit, skip the step; never float an orphan card, point off screen or render without a reachable close button.",
+    "category": "onboarding",
+    "source": { "title": "Microsoft Learn – Teaching tip", "url": "https://learn.microsoft.com/en-us/windows/apps/design/controls/dialogs-and-flyouts/teaching-tip" }
+  },
+  {
+    "id": "announce-in-proportion",
+    "name": "Announce in proportion",
+    "summary": "Size the announcement to the change: a New label, then a tip at first use, then a banner, then a modal for large changes only. Decide whether you are informing (it moved) or educating (it changed), and keep upgrade prompts out of teaching surfaces.",
+    "category": "onboarding",
+    "source": { "title": "GitHub Primer – Feature onboarding", "url": "https://primer.style/design/ui-patterns/feature-onboarding" }
+  },
+  {
+    "id": "role-aware-first-run",
+    "name": "Role-aware first run",
+    "summary": "The person who creates a workspace and the person invited into it have different first runs. The invitee skips setup, sees who invited them and lands in the thing they were invited to; admin configuration is a separate path from member adoption.",
+    "category": "onboarding",
+    "source": { "title": "Appcues – Onboarding invited users", "url": "https://www.appcues.com/blog/user-onboarding-strategies-invited-users" }
+  },
+  {
+    "id": "capability-transparency",
+    "name": "Capability transparency",
+    "summary": "For open-ended and AI products, make clear what the system can do and how well: example inputs, example outputs and a plain statement of limits at first use. An empty prompt box is a blank slate, and many people cannot articulate a good request unaided.",
+    "category": "onboarding",
+    "source": { "title": "Amershi et al. (CHI 2019) – Guidelines for human-AI interaction", "url": "https://www.microsoft.com/en-us/research/uploads/prod/2019/01/Guidelines-for-Human-AI-Interaction-camera-ready.pdf" }
+  },
+  {
+    "id": "activation-over-completion",
+    "name": "Activation over completion",
+    "summary": "Onboarding is measured by an activation event that predicts retention, compared against a holdout group that sees no tours or tips. Tour and checklist completion are diagnostics: a flow can be finished more often and activate nobody.",
+    "category": "onboarding",
+    "source": { "title": "Lenny Rachitsky – What is a good activation rate", "url": "https://www.lennysnewsletter.com/p/what-is-a-good-activation-rate" }
+  }
+]
