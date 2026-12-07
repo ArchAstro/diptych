@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useNavigationType, useSearchParams } from "react-router-dom";
 import { CATEGORIES, PLATFORM_LABEL, PRINCIPLES, PRINCIPLE_BY_ID, SCENARIOS, categoryOf } from "../lib/data";
 import type { Principle, Scenario } from "../lib/types";
 import { libraryUrl, patternUrl } from "../lib/routes";
@@ -76,9 +76,12 @@ export function LibraryPage() {
   // The box owns its text: the URL follows it. Reading the value back from the URL on every key
   // lets a render that still has the previous ?q= overwrite letters typed since.
   const [text, setText] = useState(q);
+  const navType = useNavigationType();
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (document.activeElement !== inputRef.current) setText(q);
+    // While typing, the box leads. Back and Forward (POP) always win, even with the cursor in the box.
+    if (navType === "POP" || document.activeElement !== inputRef.current) setText(q);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q]);
   /** Clear filters removes itself from the page: put focus in the filter box, not nowhere. */
   const afterClear = () => { setText(""); inputRef.current?.focus({ preventScroll: true }); };

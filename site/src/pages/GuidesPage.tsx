@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Link, useLocation, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { marked } from "marked";
 import { RESEARCH_DOCS, loadResearchBody } from "../lib/data";
 import { NotFound } from "./NotFound";
@@ -56,6 +56,7 @@ export function ResearchIndex() {
 
 export function ResearchDocPage() {
   const { slug = "" } = useParams();
+  const navigate = useNavigate();
   const { hash } = useLocation();
   const doc = RESEARCH_DOCS.find((d) => d.slug === slug);
   const [active, setActive] = useState("");
@@ -188,6 +189,16 @@ export function ResearchDocPage() {
             <div
               className="prose"
               // A link focused inside a wide table can sit past the edge of its scroll box: bring it fully into view.
+              // Links between guides are plain anchors from the markdown: send them through the router, so the
+              // new page gets its own history entry (scroll to top, focus on main, Back and Forward positions).
+              onClick={(e) => {
+                if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+                const a = e.target instanceof Element ? e.target.closest("a") : null;
+                const href = a?.getAttribute("href") ?? "";
+                if (!a || a.target === "_blank" || !href.startsWith("#/")) return;
+                e.preventDefault();
+                navigate(href.slice(1));
+              }}
               onFocus={(e) => { if (e.target instanceof HTMLElement && e.target.closest(".prose__table-wrap, pre")) e.target.scrollIntoView({ block: "nearest", inline: "nearest" }); }}
               dangerouslySetInnerHTML={{ __html: html }}
             />
