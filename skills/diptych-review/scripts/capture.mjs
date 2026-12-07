@@ -20,6 +20,9 @@
  *         "waitFor": ".message",                        // optional selector to wait for
  *         "specimen": ".demo-frame",                    // optional: framed examples of other UIs; their
  *                                                       // controls are skipped by touch_targets (also top-level)
+ *         "actions": [{ "press": "Control+k" }, { "type": "menu" }, { "waitFor": "[role=option]" }],
+ *                                                       // optional: steps after load to reach a state with no URL
+ *                                                       // (open dialog, typed query): press | type | click | waitFor
  *         "lens": ".composer, header" }                 // optional: components to crop; omit to discover
  *     ],
  *     "viewports": ["320x800", "390x852", "669x951", "1440x900"],   // default: probes' full list
@@ -112,6 +115,14 @@ try {
         try {
           await page.goto(entry.url, { waitUntil: "networkidle", timeout: 45_000 });
           if (route.waitFor) await page.waitForSelector(route.waitFor, { timeout: 15_000 });
+          // Steps to reach a state a URL cannot express (an open menu, a typed query, a dialog).
+          for (const step of route.actions ?? []) {
+            if (step.press) await page.keyboard.press(step.press);
+            else if (step.type) await page.keyboard.type(step.type);
+            else if (step.click) await page.click(step.click);
+            else if (step.waitFor) await page.waitForSelector(step.waitFor, { timeout: 15_000 });
+            else throw new Error(`unknown action ${JSON.stringify(step)}: use press, type, click or waitFor`);
+          }
           entry.screenshot = join(dir, `${vp}-${theme}.png`);
           await page.screenshot({ path: entry.screenshot, fullPage: Boolean(args["full-page"]) });
           const probed = await runProbes(page, {

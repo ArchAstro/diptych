@@ -74,6 +74,10 @@ function probeInPage(config) {
     const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
     return w > 2 && h > 2 ? w * h : 0;
   };
+  // An open modal dialog makes the page behind it inert: judge the dialog, not what it covers.
+  // Its backdrop is not chrome, and controls under it are not "occluded".
+  const modal = [...document.querySelectorAll('dialog:modal, [aria-modal="true"]')].filter(visible).pop() ?? null;
+  const inScope = (el) => !modal || modal.contains(el);
   const probes = [];
   const add = (name, pass, detail) => probes.push({ name, pass: Boolean(pass), detail });
   /** Inside fixed or sticky chrome (a bar, a floating launcher). */
@@ -118,7 +122,7 @@ function probeInPage(config) {
     return false;
   };
   // 2. No overlap between interactive controls.
-  const controls = [...document.querySelectorAll(INTERACTIVE)].filter(visible);
+  const controls = [...document.querySelectorAll(INTERACTIVE)].filter(visible).filter(inScope);
   const centerClipped = (el) => { const r = el.getBoundingClientRect(); return clippedByScroller(el, r.left + r.width / 2, r.top + r.height / 2); };
   const overlaps = [];
   let layered = 0;
@@ -171,7 +175,7 @@ function probeInPage(config) {
   add("no_overlap", overlaps.length === 0 && occluded.length === 0, { overlaps, occluded, controlsChecked: controls.length, layeredTargets: layered });
 
   // 3. Nav collision: children of header/nav overlapping, or titles clipped to a stub.
-  const bars = [...document.querySelectorAll('header, nav, [role="banner"], [role="navigation"], [role="toolbar"]')].filter(visible);
+  const bars = [...document.querySelectorAll('header, nav, [role="banner"], [role="navigation"], [role="toolbar"]')].filter(visible).filter(inScope);
   const collisions = [];
   const clipped = [];
   for (const bar of bars) {
@@ -199,7 +203,7 @@ function probeInPage(config) {
   for (const el of document.querySelectorAll("body *")) {
     const pos = getComputedStyle(el).position;
     if (pos !== "fixed" && pos !== "sticky") continue;
-    if (!visible(el)) continue;
+    if (!visible(el) || !inScope(el)) continue;
     const r = el.getBoundingClientRect();
     if (r.width < vw * 0.5) continue; // floating buttons are not bars
     if (pos === "sticky" && r.top > 1 && r.bottom < vh - 1 && !(config.countStickyMidPage ?? false)) continue;

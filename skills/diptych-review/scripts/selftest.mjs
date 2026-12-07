@@ -33,6 +33,8 @@ const cases = [
   ["sound page", "", "", null],
   ["control scrolled out of an inner scroll box, text below it (exempt)", "main { height: 300px }", `<div style="position:absolute;top:360px;left:8px;width:200px;height:50px;overflow:auto;background:#fff"><button>Row 1</button><button style="display:block;margin-top:30px">Row 2</button></div><p style="position:absolute;top:410px;left:8px;width:200px;height:80px;margin:0;background:#fff">Text under the box</p>`, null],
   ["links inside a closed <details> with text where they would be (exempt)", "main { height: 300px }", `<details style="position:absolute;top:440px;left:8px;width:200px"><summary style="min-height:44px">More</summary><a href="#a" style="display:block;height:44px">One</a><a href="#b" style="display:block;height:44px">Two</a></details><p style="position:absolute;top:484px;left:8px;width:200px;height:90px;margin:0;background:#fff"><a href="#c">Body link</a> text under the closed disclosure</p>`, null],
+  ["open modal dialog over the page (backdrop is not chrome, page under it not judged)", "", `<dialog aria-label="Search" style="padding:12px"><button id="dlg-close" style="min-height:44px;min-width:120px">Close</button></dialog>`, null, () => document.querySelector("dialog").showModal(), { primary: "#dlg-close" }],
+  ["two buttons overlapping inside an open modal", "", `<dialog aria-label="Search" style="padding:12px;width:300px;height:120px"><button id="dlg-close" style="position:absolute;left:12px;top:12px;width:120px;height:44px">Close</button><button style="position:absolute;left:32px;top:16px;width:120px;height:44px">Apply</button></dialog>`, "no_overlap", () => document.querySelector("dialog").showModal(), { primary: "#dlg-close" }],
   ["button drawn over its neighbor", "#new { position: relative; left: -40px }", "", "no_overlap"],
   ["400px fixed header", "header { position: fixed; left: 0; right: 0; height: 400px }", "", "chrome_budget"],
   ["primary control hidden", "#composer { display: none }", "", "primary_action_reachable"],
@@ -57,12 +59,12 @@ const cases = [
 
 const browser = await chromium.launch();
 let bad = 0;
-for (const [name, css, html, expectFail, setup] of cases) {
+for (const [name, css, html, expectFail, setup, overrides] of cases) {
   const context = await browser.newContext(contextOptions("390x852"));
   const p = await context.newPage();
   await p.setContent(page(css, html));
   if (setup) await p.evaluate(setup);
-  const result = await runProbes(p, { ...config, specimen: ".specimen", primary: name.includes("title") ? "#composer" : config.primary });
+  const result = await runProbes(p, { ...config, specimen: ".specimen", primary: name.includes("title") ? "#composer" : config.primary, ...overrides });
   const failed = result.probes.filter((x) => !x.pass).map((x) => x.name);
   const ok = expectFail === null ? failed.length === 0 : failed.includes(expectFail);
   if (!ok) bad++;
