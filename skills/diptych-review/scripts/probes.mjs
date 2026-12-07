@@ -59,6 +59,8 @@ function probeInPage(config) {
     if (r.width < 1 || r.height < 1) return false;
     const s = getComputedStyle(el);
     if (s.visibility === "hidden" || s.display === "none" || Number(s.opacity) === 0) return false;
+    // Inside a closed <details> or any content-visibility: hidden subtree: it has a box but is not rendered.
+    if (typeof el.checkVisibility === "function" && !el.checkVisibility({ contentVisibilityAuto: false })) return false;
     return r.bottom > 0 && r.right > 0 && r.top < vh && r.left < vw;
   };
   const label = (el) => {
@@ -104,8 +106,20 @@ function probeInPage(config) {
   const de = document.documentElement;
   add("no_horizontal_overflow", de.scrollWidth <= de.clientWidth, { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth });
 
+  // Scrolled out of an inner scroll box (a table body, a list): whatever is drawn at that point is
+  // not covering the control, the control simply is not there until its own box scrolls.
+  const clippedByScroller = (el, x, y) => {
+    for (let n = el.parentElement; n && n !== document.documentElement && n !== document.body; n = n.parentElement) {
+      const s = getComputedStyle(n);
+      if (s.overflowX === "visible" && s.overflowY === "visible") continue;
+      const c = n.getBoundingClientRect();
+      if (x < c.left || x >= c.right || y < c.top || y >= c.bottom) return true;
+    }
+    return false;
+  };
   // 2. No overlap between interactive controls.
   const controls = [...document.querySelectorAll(INTERACTIVE)].filter(visible);
+  const centerClipped = (el) => { const r = el.getBoundingClientRect(); return clippedByScroller(el, r.left + r.width / 2, r.top + r.height / 2); };
   const overlaps = [];
   let layered = 0;
   for (let i = 0; i < controls.length && overlaps.length < 50; i++) {
@@ -113,6 +127,8 @@ function probeInPage(config) {
       const a = controls[i];
       const b = controls[j];
       if (a.contains(b) || b.contains(a)) continue;
+      // Scrolled out of its own scroll box: its rectangle is not on screen where the other control is.
+      if (centerClipped(a) || centerClipped(b)) continue;
       // One in chrome, one in scrolling content: judged below by whether it can scroll clear.
       if (inChrome(a) !== inChrome(b)) continue;
       const ra = a.getBoundingClientRect();
@@ -135,17 +151,6 @@ function probeInPage(config) {
     }
   }
   // 2b. A control whose center is covered by an unrelated element.
-  // Scrolled out of an inner scroll box (a table body, a list): whatever is drawn at that point is
-  // not covering the control, the control simply is not there until its own box scrolls.
-  const clippedByScroller = (el, x, y) => {
-    for (let n = el.parentElement; n && n !== document.documentElement && n !== document.body; n = n.parentElement) {
-      const s = getComputedStyle(n);
-      if (s.overflowX === "visible" && s.overflowY === "visible") continue;
-      const c = n.getBoundingClientRect();
-      if (x < c.left || x >= c.right || y < c.top || y >= c.bottom) return true;
-    }
-    return false;
-  };
   const occluded = [];
   for (const el of controls) {
     const r = el.getBoundingClientRect();

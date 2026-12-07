@@ -32,6 +32,7 @@ const config = { primary: "#composer", density: ".message", baseline: { density:
 const cases = [
   ["sound page", "", "", null],
   ["control scrolled out of an inner scroll box, text below it (exempt)", "main { height: 300px }", `<div style="position:absolute;top:360px;left:8px;width:200px;height:50px;overflow:auto;background:#fff"><button>Row 1</button><button style="display:block;margin-top:30px">Row 2</button></div><p style="position:absolute;top:410px;left:8px;width:200px;height:80px;margin:0;background:#fff">Text under the box</p>`, null],
+  ["links inside a closed <details> with text where they would be (exempt)", "main { height: 300px }", `<details style="position:absolute;top:440px;left:8px;width:200px"><summary style="min-height:44px">More</summary><a href="#a" style="display:block;height:44px">One</a><a href="#b" style="display:block;height:44px">Two</a></details><p style="position:absolute;top:484px;left:8px;width:200px;height:90px;margin:0;background:#fff"><a href="#c">Body link</a> text under the closed disclosure</p>`, null],
   ["button drawn over its neighbor", "#new { position: relative; left: -40px }", "", "no_overlap"],
   ["400px fixed header", "header { position: fixed; left: 0; right: 0; height: 400px }", "", "chrome_budget"],
   ["primary control hidden", "#composer { display: none }", "", "primary_action_reachable"],
@@ -65,6 +66,7 @@ for (const [name, css, html, expectFail, setup] of cases) {
   const failed = result.probes.filter((x) => !x.pass).map((x) => x.name);
   const ok = expectFail === null ? failed.length === 0 : failed.includes(expectFail);
   if (!ok) bad++;
+  if (!ok && process.env.SELFTEST_DEBUG) console.log(JSON.stringify(result.probes.filter((x) => !x.pass), null, 1).slice(0, 1500));
   console.log(`${ok ? "ok  " : "BAD "} ${name}: expected ${expectFail ?? "all pass"}, failed = [${failed.join(", ")}]`);
   await context.close();
 }
