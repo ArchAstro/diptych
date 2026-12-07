@@ -3,3 +3,6 @@ dist
 .DS_Store
 site/screenshots/
 site/screenshots-*/
+
+# Overhaul working files: screenshots are large and regenerable
+design-journal/shots/

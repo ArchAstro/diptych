@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://127.0.0.1:5288/",
+  "routes": [
+    { "name": "home", "path": "#/", "primary": ".search-trigger", "waitFor": ".toc__list" },
+    { "name": "home-index", "path": "#/?q=menu", "primary": ".filterbar__search input", "waitFor": ".scard-grid" },
+    { "name": "category", "path": "#/patterns/data", "primary": ".scard-grid a", "waitFor": ".scard-grid", "density": ".scard-grid a" },
+    { "name": "scenario", "path": "#/p/data-bulk-actions", "primary": ".seg", "waitFor": ".pane__body" },
+    { "name": "scenario-duo", "path": "#/p/ios-duo-arrangement-overlay", "primary": ".seg", "waitFor": ".pane__body" },
+    { "name": "principles", "path": "#/principles", "primary": ".principles input, .principles .chip", "waitFor": ".pgroup" },
+    { "name": "research", "path": "#/research", "primary": ".rlist__item", "waitFor": ".rlist" },
+    { "name": "research-doc", "path": "#/research/08-mobile-web", "primary": ".rdoc__toc a, .rdoc__mobile-toc summary", "waitFor": ".rdoc__head" }
+  ],
+  "viewports": ["320x800", "390x852", "669x951", "951x669", "768x1024", "1024x768", "1280x800", "1440x900"],
+  "themes": ["light", "dark"]
+}
