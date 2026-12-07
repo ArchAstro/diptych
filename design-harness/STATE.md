@@ -3,8 +3,22 @@ Skill: diptych-overhaul@2026-12-06 (4c3fdcd)   Started: 2026-12-06   Base commit
 Status: active
 
 ## Now
-Phase: 4 (Execute)   Ticket: 01-tokens-and-primitives   Open gate: none
-Next action: Work tickets in order 01 → 02 → 03 → 04 → 05 → 06 → 07 → 08 → 98 → 99 (design-harness/tickets). One commit each.
+Phase: 5 (Ship)   Ticket: 99-final-review (independent verifier running)   Open gate: G4 (user)
+Next action: Read the verifier's report, fix its findings as tickets, re-capture on the head SHA, then put G4 to the user. Do not push or merge: main auto-deploys to Pages.
+
+## Tickets
+| Ticket | Commit | Status |
+|---|---|---|
+| 01-tokens-and-primitives | 1d098ca | self-verified |
+| 02-shell-and-ia | 0c45591 | self-verified |
+| 03-pattern-page | 319cc4d | self-verified |
+| 04-library | 9e76bd4 | self-verified |
+| 05-home | 4ee896e | self-verified |
+| 06-guides | 3c99a54 | self-verified |
+| 07-skills | 99324ad | self-verified |
+| 08-command-palette | 59ed8d2 | self-verified |
+| 98-subtractive-pass | b422c85 | self-verified |
+| 99-final-review | - | in-progress |
 
 ## Gates
 | Gate | Answer | Decided by | When |
@@ -19,12 +33,18 @@ Next action: Work tickets in order 01 → 02 → 03 → 04 → 05 → 06 → 07 
 - 2026-12-06 playwright@1.60.0 added to site devDependencies so the capture suite runs from site/ (agent)
 
 ## Blockers / open questions
-- none
+- Tickets 01–08 and 98 are self-verified, so G4 is a user gate.
+- No remote CI exists for this branch; the only remote check is the Pages deploy on main. Local gate: `npm run build`.
+- Skill script changes on this branch (probes, capture actions, selftest) are not on main or in the installed copies yet.
 
 ## Evidence freshness
 | Evidence | Captured at | Still valid? |
 |---|---|---|
 | Baseline shots + probes + lens (design-journal/shots/00-baseline) | 4c3fdcd | yes |
+| All 13 routes, 8 viewports, light+dark, lens (design-journal/shots/98-head): 208/208, 0 new, 0 known | b422c85 | yes until the next site commit |
+| Per-ticket shot sets 02…08 | various | STALE (superseded by 98-head) |
+| Reskin Detector 4c3fdcd..HEAD: PASS, 0 smells, colour/token share 9.4% of 2,844 changed UI lines | b422c85 | yes |
+| Parity ledger (design-harness/parity.mjs): 14/14 | b422c85 | yes |
 
 ## Environment
 Dev server: `npm run dev -- --port 5288 --strictPort --host 127.0.0.1` in site/ (already running)   Fixture switch: none needed (static content: 185 scenarios, 181 principles, 18 research notes are always present)   Capture: `cd site && node ../skills/diptych-review/scripts/capture.mjs --config ../design-harness/capture.config.json --out ../design-journal/shots/<ticket> --lens`
