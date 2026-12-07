@@ -59,3 +59,17 @@ PROTECT by time: 8%.
 - Real: header overlap at 320 (all 8 routes); research-doc overlap at 320–768 and overflow at 320; scenario-duo overflow at 320 and 1 px at 390.
 - Mine to fix in the config: three wrong `primary` selectors (home-index, pattern page at desktop, research doc) and a density check with no baseline.
 - Not a defect: the 28 px "submit" button is inside the deliberately bad demo.
+
+## G2 Diagnose (answered by the user, 2026-12-06 ~9:15 PM MST)
+1. Structure → **"Agree as proposed"**
+2. Protect list → **"Protect list is right"**
+3. Time split → **"About right"**
+
+## Phase 2 concepts (self-reviewed, awaiting G3)
+- Live mocks: `site/src/concepts/` at `#/concept/<a|b|c>/<scenario-id>` (dev only). Artboard: `design-journal/artboard.html` (needs dev server on 5288).
+- A Workbench (rail + two-up bench + paired spine), B Plate (top bar, numbered plate, serif), C Flip (no header, bottom command bar, one stage flipped with X).
+- Shots: `design-journal/shots/01-concepts/` (full page) and `01-concepts-fold/` (first screen), 390 + 1440, light + dark.
+- Probe failures left: only inside the Don't demo itself (its small buttons are the point). Fixed before asking: B 28px overflow at 390, B problem text running into the next column, A cramped phone header, sub-44px pager targets.
+
+## G3 Choose (answered by the user, 2026-12-06 8:47 PM MST)
+**"A · Workbench"**

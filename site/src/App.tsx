@@ -9,6 +9,8 @@ const ResearchIndex = lazy(() => import("./pages/ResearchPage").then((m) => ({ d
 const ResearchDocPage = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchDocPage })));
 import { NotFound } from "./pages/NotFound";
 import { CapturePage } from "./pages/CapturePage";
+// Overhaul concept mocks: development only, never in the production bundle.
+const ConceptRoute = import.meta.env.DEV ? lazy(() => import("./concepts")) : null;
 
 const scrollPositions = new Map<string, number>();
 
@@ -75,6 +77,7 @@ export function App() {
       <RouteEffects />
       <Routes>
         <Route path="capture/:id" element={<CapturePage />} />
+        {ConceptRoute && <Route path="concept/:letter/:id" element={<Suspense fallback={<RouteFallback />}><ConceptRoute /></Suspense>} />}
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="patterns/:category" element={<CategoryPage />} />

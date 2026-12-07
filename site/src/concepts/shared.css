@@ -1,0 +1,6 @@
+/* Shared by the three concept mocks: only the demo stage well. Everything else is per concept. */
+.cx-stage { display: flex; justify-content: center; min-width: 0; }
+.cx-stage > * { min-width: 0; }
+.cx-mark { display: inline-flex; gap: 2px; }
+.cx-mark i { width: 7px; height: 14px; border-radius: 2px; background: var(--bad); }
+.cx-mark i + i { background: var(--good); }

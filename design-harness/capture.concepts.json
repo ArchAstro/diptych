@@ -1,0 +1,10 @@
+{
+  "baseUrl": "http://127.0.0.1:5288/",
+  "routes": [
+    { "name": "a", "path": "#/concept/a/data-bulk-actions", "primary": ".ca-bench .cx-stage", "waitFor": ".dk, .df" },
+    { "name": "b", "path": "#/concept/b/data-bulk-actions", "primary": ".cb-plate .cx-stage", "waitFor": ".dk, .df" },
+    { "name": "c", "path": "#/concept/c/data-bulk-actions", "primary": ".cc-stage .cx-stage", "waitFor": ".dk, .df" }
+  ],
+  "viewports": ["390x852", "1440x900"],
+  "themes": ["light", "dark"]
+}

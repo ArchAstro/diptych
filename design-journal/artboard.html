@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diptych site overhaul · concept artboard</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f2ee;--ink:#1c1e26;--ink2:#555a66;--line:#d9d5cc;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#16181d;--ink:#eceae5;--ink2:#a9adb6;--line:#2e323b;--card:#1e2128}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 ui-sans-serif,system-ui,sans-serif}
+.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;padding:12px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar h1{font-size:15px;margin:0 auto 0 0}
+.seg{display:flex;gap:2px;padding:2px;border:1px solid var(--line);border-radius:10px}
+.seg button{min-height:36px;padding:0 14px;border:0;border-radius:8px;background:none;color:var(--ink2);font:inherit;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+main{max-width:1560px;margin:0 auto;padding:24px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;padding:20px 0 24px}
+.spec h2{font-size:22px;margin:0 0 4px;grid-column:1/-1}.spec h2 small{font-weight:400;color:var(--ink2);font-size:15px;margin-left:8px}
+.spec h3{margin:0 0 4px;font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.spec p,.spec ul{margin:0;padding:0;list-style:none}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);margin:0 auto}
+.frame iframe{display:block;border:0;transform-origin:0 0}
+.open{display:inline-block;margin:12px 0 0;color:inherit}
+.ia{margin-top:48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+.ia pre{margin:0;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:13px/1.6 ui-monospace,monospace;overflow:auto}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw span{font:11px/1.3 ui-monospace,monospace;color:var(--ink2)}.sw i{display:block;width:44px;height:28px;border-radius:6px;border:1px solid var(--line);margin-bottom:4px}
+</style></head><body>
+<div class="bar"><h1>Diptych site overhaul · pattern page, three structures</h1>
+<div class="seg" id="c"></div><div class="seg" id="v"></div><div class="seg" id="t"></div></div>
+<main>
+<section class="spec" id="spec"></section>
+<div class="frame" id="frame"><iframe id="f" title="Concept mock"></iframe></div>
+<a class="open" id="open" target="_blank" rel="noreferrer">Open this concept full size in a tab ↗</a>
+<section class="ia">
+<div><h3>Current</h3><pre>Home ─ hero + index of all 185 (21,600px)
+Patterns ─ 17 topic pages (same 185 again)
+  └ Pattern page /p/:id
+Principles ─ 181 on one page (40,400px)
+Research ─ 16 long documents
+⌘K ─ the same 185 a third time
+(skills / install: not on the site)</pre></div>
+<div><h3>Agreed at G2 (same in all three concepts)</h3><pre>Home ─ the pitch + three doors
+Library ─ the one index of 185
+  ├ lens: topic · platform · principle   ← Principles MERGED here
+  └ Pattern page /p/:id                  ← 55% of time
+Guides ─ RENAMED from Research
+Skills ─ NEW: what they are, install
+⌘K ─ search across all of it
+Old /patterns/:topic and /principles URLs redirect</pre></div>
+</section></main>
+<script>
+const BASE="http://127.0.0.1:5288/#/concept/";
+const C={
+a:{name:"A · Workbench",thesis:"A reference tool you work inside. The Library is always on screen.",
+ shell:"Left rail: search, Library/Guides/Skills, 17 topics, sibling patterns. Phone: bottom tab bar.",
+ sig:"The spine: each failure sits across from its fix, numbered, under a two-up live bench.",
+ type:"Geist + Geist Mono. No serif. 14px base, compact.",
+ pro:"Fastest lookup; jump to any sibling in one click; both demos visible at once.",con:"Least distinctive look; the rail costs 272px of demo width; weakest for showing to others."},
+b:{name:"B · Plate",thesis:"An illustrated reference book. Each pattern is a numbered plate with captions and footnotes.",
+ shell:"Slim top bar only. No rail; you move by previous/next and the Library index. Phone: bottom tab bar.",
+ sig:"The plate: demos full width between two ink rules, captioned Fig. 4.3a / 4.3b, problem set as a pull quote.",
+ type:"Instrument Serif display + Geist text + Geist Mono labels. 16px base, generous.",
+ pro:"Most identity; best for reading and for showing to others; widest demos.",con:"Longest page; slowest to jump between patterns (no sibling list on screen)."},
+c:{name:"C · Flip",thesis:"One stage. Don't and Do occupy the same pixels; you flip between them and feel the difference.",
+ shell:"No header at all. A floating command bar at the bottom holds search, the three sections and [ ].",
+ sig:"The flip: press X, the stage and the notes beside it change in place; one demo at full width.",
+ type:"Geist + Geist Mono, heavier weights, rounded cards on a sunk ground.",
+ pro:"Same model on desktop and phone; biggest demo; search is always under the thumb.",con:"Never shows both sides at once on desktop (the current site does); most boxes of the three; floating bar covers content."}};
+const S={c:"a",v:"1440",t:"light"};
+function seg(id,key,opts){const el=document.getElementById(id);el.innerHTML="";for(const[k,l]of opts){const b=document.createElement("button");b.textContent=l;b.setAttribute("aria-pressed",S[key]===k);b.onclick=()=>{S[key]=k;render()};el.append(b)}}
+function render(){
+ seg("c","c",Object.entries(C).map(([k,v])=>[k,v.name]));seg("v","v",[["1440","Desktop 1440"],["390","Phone 390"]]);seg("t","t",[["light","Light"],["dark","Dark"]]);
+ const c=C[S.c];
+ document.getElementById("spec").innerHTML=`<h2>${c.name}<small>${c.thesis}</small></h2>
+ <div><h3>Shell</h3><p>${c.shell}</p></div><div><h3>Signature on the pattern page</h3><p>${c.sig}</p></div>
+ <div><h3>Type and density</h3><p>${c.type}</p></div><div><h3>Trade-offs</h3><p>＋ ${c.pro}</p><p>− ${c.con}</p></div>
+ <div><h3>Color (unchanged in all three; not what you are choosing)</h3><div class="sw">${[["paper","oklch(0.975 0.008 85)"],["ink","oklch(0.21 0.015 265)"],["don't","oklch(0.565 0.2 32)"],["do","oklch(0.56 0.12 165)"]].map(([n,v])=>`<span><i style="background:${v}"></i>${n}</span>`).join("")}</div></div>`;
+ const url=`${BASE}${S.c}/data-bulk-actions?theme=${S.t}`;document.getElementById("open").href=url;
+ const f=document.getElementById("f"),fr=document.getElementById("frame"),w=+S.v,h=w===390?852:900;
+ const avail=Math.min(document.querySelector("main").clientWidth-48,w),k=avail/w;
+ f.style.width=w+"px";f.style.height=h+"px";f.style.transform=`scale(${k})`;fr.style.width=avail+"px";fr.style.height=h*k+"px";
+ if(f.dataset.u!==url){f.dataset.u=url;f.src=url}}
+addEventListener("resize",render);render();
+</script></body></html>

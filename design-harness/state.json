@@ -1,0 +1,80 @@
+{
+  "skill": "diptych-overhaul@4c3fdcd",
+  "concept": "A \u00b7 Workbench",
+  "gates": {
+    "G0": {
+      "decidedBy": "user"
+    },
+    "G2": {
+      "answer": "agree as proposed",
+      "decidedBy": "user"
+    },
+    "G3": {
+      "answer": "Concept A \u00b7 Workbench",
+      "decidedBy": "user",
+      "at": "2026-12-06 8:47 PM MST"
+    }
+  },
+  "tickets": [
+    {
+      "id": "01-tokens-and-primitives",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "02-shell-and-ia",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "03-pattern-page",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "04-library",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "05-home",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "06-guides",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "07-skills",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "08-command-palette",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "98-subtractive-pass",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    },
+    {
+      "id": "99-final-review",
+      "status": "ready",
+      "commit": null,
+      "verifiedBy": null
+    }
+  ]
+}
