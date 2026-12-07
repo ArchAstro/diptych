@@ -251,8 +251,12 @@ function probeInPage(config) {
     };
     const small = [];
     let extended = 0;
+    // `specimen`: content that shows another product's UI on purpose (a framed demo of a bad pattern).
+    // Its controls are not this page's controls; they are counted, not judged.
+    let specimens = 0;
     for (const el of controls) {
       const r = el.getBoundingClientRect();
+      if (config.specimen && el.closest(config.specimen)) { specimens++; continue; }
       if ((r.width >= 44 && r.height >= 44) || el.closest("p, li, td")) continue;
       const cx = r.left + r.width / 2;
       const cy = r.top + r.height / 2;
@@ -261,7 +265,7 @@ function probeInPage(config) {
       if (wide && tall) { extended++; continue; }
       small.push({ el: label(el), w: Math.round(r.width), h: Math.round(r.height) });
     }
-    add("touch_targets", small.length === 0, { undersized: small.slice(0, 50), count: small.length, passedByExtendedHitArea: extended });
+    add("touch_targets", small.length === 0, { undersized: small.slice(0, 50), count: small.length, passedByExtendedHitArea: extended, specimenControlsSkipped: specimens });
   }
   return probes;
 }

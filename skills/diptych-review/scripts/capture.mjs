@@ -18,6 +18,8 @@
  *         "primary": "#composer textarea",              // required: the route's primary action
  *         "density": ".message", "baselineDensity": 6,  // optional
  *         "waitFor": ".message",                        // optional selector to wait for
+ *         "specimen": ".demo-frame",                    // optional: framed examples of other UIs; their
+ *                                                       // controls are skipped by touch_targets (also top-level)
  *         "lens": ".composer, header" }                 // optional: components to crop; omit to discover
  *     ],
  *     "viewports": ["320x800", "390x852", "669x951", "1440x900"],   // default: probes' full list
@@ -113,7 +115,7 @@ try {
           entry.screenshot = join(dir, `${vp}-${theme}.png`);
           await page.screenshot({ path: entry.screenshot, fullPage: Boolean(args["full-page"]) });
           const probed = await runProbes(page, {
-            primary: route.primary, density: route.density,
+            primary: route.primary, density: route.density, specimen: route.specimen ?? config.specimen,
             baseline: typeof route.baselineDensity === "number" ? { density: route.baselineDensity } : undefined,
           });
           entry.probes = probed.probes;

@@ -39,6 +39,8 @@ const cases = [
   ["title clipped to a stub", "header h1 { flex: 0 0 30px }", "", "nav_collision"],
   ["page wider than the viewport", "main { width: 900px }", "", "no_horizontal_overflow"],
   ["fewer rows than the baseline", ".message { height: 300px }", "", "content_density"],
+  ["20px button inside a declared specimen frame (exempt)", "main { height: 300px }", `<div class="specimen" style="position:absolute;top:360px;left:8px"><button style="min-width:20px;min-height:20px;width:20px;height:20px;padding:0">x</button></div>`, null],
+  ["20px button inside an undeclared frame", "main { height: 300px }", `<div class="other" style="position:absolute;top:360px;left:8px"><button style="min-width:20px;min-height:20px;width:20px;height:20px;padding:0">x</button></div>`, "touch_targets"],
   ["undersized touch target", "#send { min-width: 20px; min-height: 20px; width: 20px; height: 20px }", "", "touch_targets"],
   ["focus hidden under a bar", "", `<a href="#" style="position:fixed;bottom:10px;left:10px;z-index:-1">hidden link</a>`, "focus_unobscured"],
   ["focus stop squeezed to zero width", "", `<span style="display:inline-block;width:0;overflow:hidden"><a href="#">Code</a></span>`, "focus_unobscured"],
@@ -59,7 +61,7 @@ for (const [name, css, html, expectFail, setup] of cases) {
   const p = await context.newPage();
   await p.setContent(page(css, html));
   if (setup) await p.evaluate(setup);
-  const result = await runProbes(p, { ...config, primary: name.includes("title") ? "#composer" : config.primary });
+  const result = await runProbes(p, { ...config, specimen: ".specimen", primary: name.includes("title") ? "#composer" : config.primary });
   const failed = result.probes.filter((x) => !x.pass).map((x) => x.name);
   const ok = expectFail === null ? failed.length === 0 : failed.includes(expectFail);
   if (!ok) bad++;
