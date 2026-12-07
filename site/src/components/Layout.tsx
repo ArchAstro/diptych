@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, Outlet } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { CommandPalette } from "./CommandPalette";
-import { SCENARIOS, PRINCIPLES, RESEARCH_DOCS } from "../lib/data";
+import { Rail } from "./Rail";
 import "./Layout.css";
 
 const IS_MAC = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
@@ -63,10 +63,26 @@ export function Mark({ size = 22 }: { size?: number }) {
   );
 }
 
+const SunIcon = () => (
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M10 13.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM10 1.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.5-6-1.4 1.4M5 15l-1.4 1.4m12.8 0L15 15M5 5 3.6 3.6" /></svg>
+);
+const MoonIcon = () => (
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5Z" /></svg>
+);
+const SearchIcon = () => (
+  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm8 2-3.8-3.8" /></svg>
+);
+
+const SECTIONS = [
+  { to: "/library", label: "Library", match: /^\/(library|p\/)/ },
+  { to: "/guides", label: "Guides", match: /^\/guides/ },
+  { to: "/skills", label: "Skills", match: /^\/skills/ },
+];
+
 export function Layout() {
   const { effective, toggle } = useTheme();
   const [paletteOpen, setPaletteOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -80,68 +96,54 @@ export function Layout() {
         setPaletteOpen(true);
       }
     };
-    const onScroll = () => setScrolled(window.scrollY > 8);
     window.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const themeLabel = `Switch to ${effective === "dark" ? "light" : "dark"} theme`;
+  const current = (m: RegExp) => (m.test(pathname) ? ("page" as const) : undefined);
+
   return (
-    <>
+    <div className="shell">
       <a href="#main" className="skip-link" onClick={(e) => { e.preventDefault(); document.getElementById("main")?.focus(); }}>
         Skip to content
       </a>
-      <header className={`site-header ${scrolled ? "is-scrolled" : ""}`}>
-        <div className="page site-header__inner">
-          <Link to="/" className="wordmark" aria-label="Diptych home">
-            <Mark />
-            <span>Diptych</span>
-          </Link>
-          <nav className="site-nav" aria-label="Primary">
-            <NavLink to="/" end>Patterns</NavLink>
-            <NavLink to="/principles">Principles</NavLink>
-            <NavLink to="/research">Research</NavLink>
-          </nav>
-          <div className="site-header__tools">
-            <button type="button" className="search-trigger" onClick={() => setPaletteOpen(true)} aria-label="Search patterns">
-              <svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><path d="M9 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12Zm8 2-3.8-3.8" /></svg>
-              <span className="search-trigger__label">Search</span>
-              <span className="kbd">{MOD_K}</span>
-            </button>
-            <button type="button" className="icon-btn" onClick={toggle} aria-label={`Switch to ${effective === "dark" ? "light" : "dark"} theme`}>
-              {effective === "dark" ? (
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="M10 13.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM10 1.5v2m0 13v2m8.5-8.5h-2m-13 0h-2m14.5-6-1.4 1.4M5 15l-1.4 1.4m12.8 0L15 15M5 5 3.6 3.6" /></svg>
-              ) : (
-                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"><path d="M16 12.5A6.5 6.5 0 0 1 7.5 4a6.5 6.5 0 1 0 8.5 8.5Z" /></svg>
-              )}
-            </button>
-          </div>
-        </div>
+      <Rail
+        sections={SECTIONS.map((s) => ({ to: s.to, label: s.label, current: current(s.match) }))}
+        search={
+          <button type="button" className="rail__search search-trigger" onClick={() => setPaletteOpen(true)}>
+            <SearchIcon />
+            <span>Search</span>
+            <span className="kbd">{MOD_K}</span>
+          </button>
+        }
+        foot={
+          <button type="button" className="ctl rail__theme" onClick={toggle} aria-label={themeLabel}>
+            {effective === "dark" ? <SunIcon /> : <MoonIcon />}
+            {effective === "dark" ? "Light" : "Dark"}
+          </button>
+        }
+      />
+      <header className="topbar">
+        <Link to="/" className="wordmark" aria-label="Diptych home">
+          <Mark size={20} />
+          <span>Diptych</span>
+        </Link>
+        <button type="button" className="topbar__btn" onClick={toggle} aria-label={themeLabel}>
+          {effective === "dark" ? <SunIcon /> : <MoonIcon />}
+        </button>
       </header>
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      <footer className="site-footer">
-        <div className="page site-footer__inner">
-          <div className="site-footer__brand">
-            <Mark size={28} />
-            <p>
-              <strong>Diptych</strong> is a field guide to interface design. Every pattern is shown twice —
-              once wrong, once right — so the difference is something you feel, not just read.
-            </p>
-          </div>
-          <dl className="site-footer__stats">
-            <div><dt>Scenarios</dt><dd>{SCENARIOS.length}</dd></div>
-            <div><dt>Principles</dt><dd>{PRINCIPLES.length}</dd></div>
-            <div><dt>Research notes</dt><dd>{RESEARCH_DOCS.length}</dd></div>
-          </dl>
-        </div>
-      </footer>
+      <nav className="tabbar" aria-label="Primary">
+        {SECTIONS.map((s) => (
+          <Link key={s.to} to={s.to} aria-current={current(s.match)}>{s.label}</Link>
+        ))}
+        <button type="button" onClick={() => setPaletteOpen(true)}>Search</button>
+      </nav>
       {paletteOpen && <CommandPalette onClose={() => setPaletteOpen(false)} />}
-    </>
+    </div>
   );
 }
 

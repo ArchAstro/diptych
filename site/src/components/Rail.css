@@ -1,0 +1,35 @@
+.rail {
+  position: sticky; top: 0; height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: var(--space-3);
+  padding: var(--space-4) var(--space-3);
+  background: var(--bg); border-inline-end: 1px solid var(--line);
+  font-size: var(--text-ui); line-height: 1.4;
+}
+.rail .wordmark { padding: 4px 8px; }
+.rail__search {
+  display: flex; align-items: center; gap: var(--space-2); flex: none;
+  height: 36px; padding: 0 8px 0 10px;
+  border: 1px solid var(--line); border-radius: var(--radius-ctl);
+  background: var(--surface); color: var(--ink-3);
+  font: inherit; text-align: start; cursor: pointer;
+}
+.rail__search span:first-of-type { flex: 1; }
+.rail__sections { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; padding: 2px; background: var(--bg-sunk); border-radius: var(--radius-ctl); flex: none; }
+.rail__sections a { display: grid; place-items: center; height: 30px; border-radius: 6px; font-weight: 550; font-size: var(--text-ui-sm); color: var(--ink-2); text-decoration: none; }
+.rail__sections a[aria-current] { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
+.rail__topics ol { list-style: none; margin: 0; padding: 0; }
+.rail__topic { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: baseline; gap: 4px; padding: 6px 8px; border-radius: 6px; color: var(--ink-2); text-decoration: none; }
+.rail__topic .num { font-size: 0.6875rem; color: var(--ink-3); }
+.rail__topics li[data-open] > .rail__topic { color: var(--ink); }
+.rail__topics li[data-open] > .rail__topic .rail__topic-name { text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.rail__topic[aria-current] { background: var(--bg-sunk); }
+.rail__patterns { margin: 2px 0 var(--space-2) 20px !important; border-inline-start: 1px solid var(--line); }
+.rail__patterns a { display: block; padding: 5px 8px 5px 12px; margin-inline-start: -1px; border-inline-start: 1px solid transparent; border-radius: 0 6px 6px 0; font-size: var(--text-ui-sm); color: var(--ink-2); text-decoration: none; }
+.rail__patterns a[aria-current] { color: var(--ink); border-inline-start-color: var(--ink); background: var(--bg-sunk); }
+@media (hover: hover) and (pointer: fine) {
+  .rail__topic:hover, .rail__patterns a:hover, .rail__sections a:not([aria-current]):hover { background: var(--bg-sunk); color: var(--ink); }
+  .rail__search:hover { border-color: var(--line-strong); }
+}
+.rail__foot { margin-top: auto; padding-top: var(--space-3); display: flex; }
+.rail__theme { gap: 8px; }
+.rail { scroll-padding-block: var(--space-4); }

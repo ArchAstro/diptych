@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef } from "react";
-import { Route, Routes, useLocation, useNavigationType } from "react-router-dom";
+import { Navigate, Route, Routes, useLocation, useNavigationType, useParams } from "react-router-dom";
+import { guideUrl, principleUrl, topicUrl, libraryUrl } from "./lib/routes";
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { ScenarioPage } from "./pages/ScenarioPage";
@@ -63,6 +64,21 @@ function RouteEffects() {
   return null;
 }
 
+/** Old URLs keep working (protect list rows 7 and 12). */
+function OldResearch() {
+  const { slug = "" } = useParams();
+  const { hash } = useLocation();
+  return <Navigate to={`${guideUrl(slug)}${hash}`} replace />;
+}
+export function OldTopic() {
+  const { category = "" } = useParams();
+  return <Navigate to={topicUrl(category)} replace />;
+}
+export function OldPrinciples() {
+  const { hash } = useLocation();
+  return <Navigate to={hash ? principleUrl(decodeURIComponent(hash.slice(1))) : libraryUrl({ lens: "principle" })} replace />;
+}
+
 function RouteFallback() {
   return (
     <div className="page" role="status" aria-busy="true" style={{ minHeight: "100dvh", paddingTop: "var(--space-8)" }}>
@@ -83,8 +99,11 @@ export function App() {
           <Route path="patterns/:category" element={<CategoryPage />} />
           <Route path="p/:id" element={<ScenarioPage />} />
           <Route path="principles" element={<PrinciplesPage />} />
-          <Route path="research" element={<Suspense fallback={<RouteFallback />}><ResearchIndex /></Suspense>} />
-          <Route path="research/:slug" element={<Suspense fallback={<RouteFallback />}><ResearchDocPage /></Suspense>} />
+          <Route path="library" element={<Home />} />
+          <Route path="guides" element={<Suspense fallback={<RouteFallback />}><ResearchIndex /></Suspense>} />
+          <Route path="guides/:slug" element={<Suspense fallback={<RouteFallback />}><ResearchDocPage /></Suspense>} />
+          <Route path="research" element={<Navigate to="/guides" replace />} />
+          <Route path="research/:slug" element={<OldResearch />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
