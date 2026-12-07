@@ -1,10 +1,10 @@
 # Overhaul state
 Skill: diptych-overhaul@2026-12-06 (4c3fdcd)   Started: 2026-12-06   Base commit: 4c3fdcd   Branch: overhaul/site
-Status: active
+Status: complete
 
 ## Now
 Phase: 5 (Ship)   Ticket: 99-final-review done (APPROVE WITH FIXES on 3169f0a; follow-up fixes in ce7407c)   Open gate: G4 (user)
-Next action: G4 is the user's decision. Do not push or merge without it: main auto-deploys to Pages. After a go: push, watch the Pages deploy, check the live site, sync the skill script changes to installed copies (node scripts/install-local.mjs), archive the harness.
+Next action: none. Shipped: main at c9a6460, Pages deploy run 47823494193 green (5:46 AM MST), live site https://archastro.github.io/diptych/ checked: parity 17/17, 26/26 captures at 390 and 1440.
 
 ## Tickets
 | Ticket | Commit | Status |
@@ -26,6 +26,7 @@ Next action: G4 is the user's decision. Do not push or merge without it: main au
 | G0 | design-journal/journal.md (option picks: look+hierarchy, IA; look up, browse, show others; nothing sacred; no anchors) | user | 2026-12-06 ~9:00 PM MST |
 | G2 | Structure: agree as proposed (Library · Guides · Skills; Principles merged). Protect list is right. Time split about right (pattern page 55%) | user | 2026-12-06 ~9:15 PM MST |
 | G3 | Concept A · Workbench | user | 2026-12-06 8:47 PM MST |
+| G4 | Merge to main and deploy | user | 2026-12-07 ~5:45 AM MST |
 
 ## Decisions (newest first, one line each)
 - 2026-12-06 Work on branch overhaul/site (main auto-deploys to Pages); design-journal/shots/ gitignored (agent)
