@@ -1,0 +1,24 @@
+.skills { display: flex; flex-direction: column; gap: var(--space-6); padding: var(--space-5) var(--space-6) 0; max-width: 1180px; font-size: var(--text-ui); line-height: 1.5; }
+.skills h2.label { margin: 0 0 var(--space-3); }
+.skills__head h1 { margin: 0 0 var(--space-2); font: 650 1.5rem / 1.2 var(--font-text); letter-spacing: -0.015em; }
+.skills__head p { margin: 0; max-width: 68ch; font-size: 0.9375rem; color: var(--ink-2); text-wrap: pretty; }
+.skills__install ol { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); max-width: 760px; }
+.skills__install li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); align-items: center; column-gap: var(--space-4); }
+.skills__install li > span { color: var(--ink-2); }
+.skills__install > p { margin: var(--space-3) 0 0; max-width: 68ch; color: var(--ink-2); }
+.skills__rows { list-style: none; margin: 0; padding: 0; border-block-start: 1px solid var(--line); }
+.skills__rows > li { display: grid; grid-template-columns: 13rem minmax(0, 1fr); column-gap: var(--space-5); align-items: baseline; padding-block: 10px; border-block-end: 1px solid var(--line); }
+.skills__rows--topics > li { grid-template-columns: 13rem minmax(0, 1fr) 15rem; }
+.skills__rows code { font: 500 var(--text-ui-sm) / 1.5 var(--font-mono); color: var(--ink); }
+.skills__rows p { margin: 0; max-width: 72ch; font-size: var(--text-ui-sm); color: var(--ink-2); text-wrap: pretty; }
+.skills__rows a { justify-self: end; font-size: var(--text-ui-sm); color: var(--ink); text-underline-offset: 3px; text-align: end; }
+@media (max-width: 1100px) {
+  .skills__rows--topics > li { grid-template-columns: 13rem minmax(0, 1fr); }
+  .skills__rows--topics a { grid-column: 2; justify-self: start; text-align: start; margin-top: 4px; }
+}
+@media (max-width: 860px) {
+  .skills { padding: var(--space-4) var(--space-4) 0; gap: var(--space-5); }
+  .skills__head h1 { font-size: 1.25rem; }
+  .skills__install li, .skills__rows > li, .skills__rows--topics > li { grid-template-columns: minmax(0, 1fr); row-gap: 4px; }
+  .skills__rows--topics a { grid-column: 1; display: inline-block; padding-block: 12px; margin: 0 0 -8px; }
+}

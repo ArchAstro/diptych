@@ -5,6 +5,7 @@ import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { ScenarioPage } from "./pages/ScenarioPage";
 import { LibraryPage } from "./pages/LibraryPage";
+import { SkillsPage } from "./pages/SkillsPage";
 const ResearchIndex = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchIndex })));
 const ResearchDocPage = lazy(() => import("./pages/ResearchPage").then((m) => ({ default: m.ResearchDocPage })));
 import { NotFound } from "./pages/NotFound";
@@ -99,6 +100,7 @@ export function App() {
           <Route path="p/:id" element={<ScenarioPage />} />
           <Route path="principles" element={<OldPrinciples />} />
           <Route path="library" element={<LibraryPage />} />
+          <Route path="skills" element={<SkillsPage />} />
           <Route path="guides" element={<Suspense fallback={<RouteFallback />}><ResearchIndex /></Suspense>} />
           <Route path="guides/:slug" element={<Suspense fallback={<RouteFallback />}><ResearchDocPage /></Suspense>} />
           <Route path="research" element={<Navigate to="/guides" replace />} />
