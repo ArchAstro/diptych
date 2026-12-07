@@ -352,7 +352,9 @@ p {
 }
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .copyline { display: flex; align-items: center; gap: var(--space-2); min-width: 0; padding: 4px 4px 4px var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-ctl); background: var(--surface); }
-.copyline code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: 500 var(--text-ui-sm) / 2 var(--font-mono); color: var(--ink); user-select: all; scrollbar-width: none; }
+/* A command wraps: a line cut off mid-flag reads as the whole command. */
+.copyline { align-items: start; }
+.copyline code { flex: 1; min-width: 0; padding-block: 6px; overflow-wrap: anywhere; font: 500 var(--text-ui-sm) / 1.5 var(--font-mono); color: var(--ink); user-select: all; }
 .copyline__btn { display: inline-grid; flex: none; }
 .copyline__btn > span { grid-area: 1 / 1; visibility: hidden; }
 .copyline__btn > span[data-on="true"] { visibility: visible; }

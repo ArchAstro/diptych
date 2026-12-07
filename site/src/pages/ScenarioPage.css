@@ -11,6 +11,7 @@
 .pat__pager .ctl { width: var(--ctl-h); padding: 0; }
 .pat__pager .ctl[aria-disabled] { opacity: 0.4; cursor: default; }
 .pat__pager .kbd { border: 0; background: none; font-size: var(--text-ui-sm); }
+.pat__pager-word { display: none; }
 .pat__title { grid-column: 1 / -1; margin: var(--space-1) 0 0; font: 650 1.5rem / 1.2 var(--font-text); letter-spacing: -0.015em; text-wrap: balance; }
 .pat__problem { grid-column: 1 / -1; margin: 0; max-width: 72ch; color: var(--ink-2); font-size: 0.9375rem; text-wrap: pretty; }
 
@@ -52,7 +53,12 @@
 @media (max-width: 860px) {
   .pat { padding: var(--space-4) var(--space-4) 0; gap: var(--space-4); }
   .pat__title { font-size: 1.25rem; }
-  .pat__pager .ctl { width: var(--ctl-h-touch); }
+  /* No keyboard on a phone: the buttons say Previous and Next instead of [ and ]. */
+  .pat__pager { width: 100%; }
+  .pat__pager > .num { margin-inline-end: auto; }
+  .pat__pager .ctl { width: auto; padding-inline: var(--space-3); }
+  .pat__pager .kbd { display: none; }
+  .pat__pager-word { display: inline; }
   .pat__id a { display: inline-block; padding-block: 14px; margin-block: -14px; }
   .spine__row { grid-template-columns: 32px minmax(0, 1fr); row-gap: 6px; }
   .spine__n { grid-row: 1 / span 2; grid-column: 1; justify-self: start; }
@@ -70,5 +76,4 @@
   .pat__next-fwd { grid-column: 1; text-align: start; }
 }
 @media (max-width: 480px) {
-  .pat__pager > .num { display: none; }
 }

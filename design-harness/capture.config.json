@@ -24,13 +24,13 @@
     {
       "name": "scenario",
       "path": "#/p/data-bulk-actions",
-      "primary": ".pane__head",
+      "primary": ".pane__reset",
       "waitFor": ".spine"
     },
     {
       "name": "scenario-duo",
       "path": "#/p/ios-duo-arrangement-overlay",
-      "primary": ".pane__head",
+      "primary": ".pane__reset",
       "waitFor": ".spine"
     },
     {
@@ -54,7 +54,7 @@
     {
       "name": "scenario-phone",
       "path": "#/p/mobile-tap-targets",
-      "primary": ".pane__head",
+      "primary": ".pane__reset",
       "waitFor": ".spine"
     },
     {

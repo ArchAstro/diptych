@@ -25,7 +25,10 @@
 .rdoc__id a { color: inherit; text-underline-offset: 3px; }
 .rdoc__head h1 { margin: 0; font: 400 var(--step-4) / 1.08 var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
 .rdoc__mobile-toc { margin-bottom: var(--space-5); border: 1px solid var(--line); border-radius: var(--radius-ctl); background: var(--surface); }
-.rdoc__mobile-toc summary { display: flex; align-items: center; min-height: 44px; padding-inline: var(--space-3); cursor: pointer; }
+.rdoc__mobile-toc summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding-inline: var(--space-3); cursor: pointer; list-style: none; }
+.rdoc__mobile-toc summary::-webkit-details-marker { display: none; }
+.rdoc__mobile-toc summary::after { content: ""; width: 7px; height: 7px; margin-inline-end: 4px; border: solid var(--ink-2); border-width: 0 1.5px 1.5px 0; rotate: 45deg; translate: 0 -2px; }
+.rdoc__mobile-toc[open] summary::after { rotate: -135deg; translate: 0 2px; }
 .rdoc__mobile-toc ul { list-style: none; margin: 0; padding: 0 var(--space-3) var(--space-2); font-size: var(--text-ui); }
 .rdoc__mobile-toc a { display: flex; align-items: center; min-height: 44px; color: var(--ink); text-underline-offset: 3px; }
 @container (min-width: 1000px) {

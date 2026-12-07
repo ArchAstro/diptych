@@ -73,14 +73,14 @@ export function ScenarioPage() {
         <nav className="pat__pager" aria-label="More in this topic">
           <span className="num">{idx + 1} / {siblings.length}</span>
           {prev ? (
-            <Link className="ctl" to={patternUrl(prev.id)} aria-label={`Previous: ${prev.title}`} title={prev.title}><span className="kbd">[</span></Link>
+            <Link className="ctl" to={patternUrl(prev.id)} aria-label={`Previous: ${prev.title}`} title={prev.title}><span className="kbd" aria-hidden="true">[</span><span className="pat__pager-word">Previous</span></Link>
           ) : (
-            <span className="ctl" aria-disabled="true"><span className="kbd">[</span></span>
+            <span className="ctl" aria-disabled="true"><span className="kbd" aria-hidden="true">[</span><span className="pat__pager-word">Previous</span></span>
           )}
           {next ? (
-            <Link className="ctl" to={patternUrl(next.id)} aria-label={`Next: ${next.title}`} title={next.title}><span className="kbd">]</span></Link>
+            <Link className="ctl" to={patternUrl(next.id)} aria-label={`Next: ${next.title}`} title={next.title}><span className="pat__pager-word">Next</span><span className="kbd" aria-hidden="true">]</span></Link>
           ) : (
-            <span className="ctl" aria-disabled="true"><span className="kbd">]</span></span>
+            <span className="ctl" aria-disabled="true"><span className="pat__pager-word">Next</span><span className="kbd" aria-hidden="true">]</span></span>
           )}
         </nav>
         <h1 className="pat__title">{s.title}</h1>

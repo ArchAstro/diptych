@@ -35,7 +35,7 @@ export function Home() {
         <Link to="/library" className="door">
           <span className="door__name">Library</span>
           <span className="door__what">Look a pattern up by topic, platform or principle, then try it.</span>
-          <span className="door__n num">{SCENARIOS.length} patterns{live < SCENARIOS.length ? ` · ${live} live` : ", all live"} · {CATEGORIES.length} topics · {PRINCIPLES.length} principles</span>
+          <span className="door__n num"><span>{SCENARIOS.length} patterns{live < SCENARIOS.length ? ` · ${live} live` : ", all live"}</span> <span>· {CATEGORIES.length} topics</span> <span>· {PRINCIPLES.length} principles</span></span>
         </Link>
         <Link to="/guides" className="door">
           <span className="door__name">Guides</span>

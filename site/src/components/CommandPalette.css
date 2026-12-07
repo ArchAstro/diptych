@@ -91,5 +91,6 @@
   .cp { max-height: calc(100dvh - var(--space-4)); }
   .cp__foot { display: none; }
   .cp__link { grid-template-columns: minmax(0, 1fr); }
+  .cp__label { white-space: normal; text-wrap: balance; }
   .cp__detail { text-align: start; }
 }

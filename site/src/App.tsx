@@ -9,6 +9,7 @@ import { SkillsPage } from "./pages/SkillsPage";
 const ResearchIndex = lazy(() => import("./pages/GuidesPage").then((m) => ({ default: m.ResearchIndex })));
 const ResearchDocPage = lazy(() => import("./pages/GuidesPage").then((m) => ({ default: m.ResearchDocPage })));
 import { NotFound } from "./pages/NotFound";
+import { CATEGORIES, PRINCIPLES } from "./lib/data";
 import { CapturePage } from "./pages/CapturePage";
 
 const scrollPositions = new Map<string, number>();
@@ -17,47 +18,50 @@ function RouteEffects() {
   const { pathname, hash, key } = useLocation();
   const navType = useNavigationType();
   const firstMount = useRef(true);
+  const prevPath = useRef(pathname);
 
+  // Save on scroll only. Saving in the cleanup would run after the next page has rendered and
+  // record that page's (clamped) position under this page's key.
   useEffect(() => {
-    const save = () => {
-      scrollPositions.set(key, window.scrollY);
-    };
+    const save = () => { scrollPositions.set(key, window.scrollY); };
     window.addEventListener("scroll", save, { passive: true });
-    return () => {
-      save();
-      window.removeEventListener("scroll", save);
-    };
+    return () => window.removeEventListener("scroll", save);
   }, [key]);
 
+  // Runs once per history entry. navType is read, not a dependency: it changing on its own
+  // (a filter writing ?q= with replace) is not a navigation.
   useEffect(() => {
+    const samePage = prevPath.current === pathname;
+    prevPath.current = pathname;
+    const first = firstMount.current;
+    firstMount.current = false;
+
     if (hash) {
-      const targetId = decodeURIComponent(hash.slice(1));
-      const el = document.getElementById(targetId);
-      if (el) {
-        el.scrollIntoView();
-        return;
-      }
+      const el = document.getElementById(decodeURIComponent(hash.slice(1)));
+      if (el) { el.scrollIntoView(); return; }
     }
     if (navType === "POP") {
       const saved = scrollPositions.get(key);
       if (typeof saved === "number") {
-        window.scrollTo(0, saved);
-        return;
+        // A long page may still be laying out: keep trying for a few frames until it lands.
+        let tries = 0;
+        let raf = 0;
+        const go = () => {
+          window.scrollTo(0, saved);
+          if (Math.abs(window.scrollY - saved) > 2 && tries++ < 20) raf = requestAnimationFrame(go);
+        };
+        go();
+        return () => cancelAnimationFrame(raf);
       }
-    }
-    window.scrollTo(0, 0);
-  }, [pathname, hash, navType, key]);
-
-  useEffect(() => {
-    if (firstMount.current) {
-      firstMount.current = false;
+      window.scrollTo(0, 0);
       return;
     }
-    if (!hash && navType !== "POP") {
-      const main = document.getElementById("main");
-      main?.focus({ preventScroll: true });
-    }
-  }, [pathname, hash, navType]);
+    // Same page, new query string (filters, lenses): keep the scroll position and the focus.
+    if (samePage && navType === "REPLACE") return;
+    window.scrollTo(0, 0);
+    if (!first) document.getElementById("main")?.focus({ preventScroll: true });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname, hash, key]);
 
   return null;
 }
@@ -70,11 +74,14 @@ function OldResearch() {
 }
 function OldTopic() {
   const { category = "" } = useParams();
+  if (!CATEGORIES.some((c) => c.slug === category)) return <NotFound />;
   return <Navigate to={topicUrl(category)} replace />;
 }
 function OldPrinciples() {
   const { hash } = useLocation();
-  return <Navigate to={hash ? principleUrl(decodeURIComponent(hash.slice(1))) : libraryUrl({ lens: "principle" })} replace />;
+  const id = hash ? decodeURIComponent(hash.slice(1)) : "";
+  // Old group anchors (#g-ia) have no single principle: land on the whole lens.
+  return <Navigate to={PRINCIPLES.some((p) => p.id === id) ? principleUrl(id) : libraryUrl({ lens: "principle" })} replace />;
 }
 
 function RouteFallback() {

@@ -47,7 +47,11 @@ function search(q: string): { kind: Kind; items: Item[] }[] {
       { kind: "Patterns", items: ITEMS.filter((i) => i.kind === "Patterns").slice(0, 24) },
     ];
   }
-  const scored = ITEMS.map((i) => ({ i, s: score(q, i.label) * 2 + score(q, i.haystack) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
+  const needle = q.trim().toLowerCase();
+  const slug = needle.split(" ").filter(Boolean).join("-");
+  // Title match counts most; a hit in the id or body text is a flat bonus. Where a word sits in a long
+  // text says nothing about relevance, and fuzzy-matching long text matches nearly everything.
+  const scored = ITEMS.map((i) => ({ i, s: score(q, i.label) * 2 + (i.to.toLowerCase().includes(slug) ? 60 : 0) + (i.haystack.toLowerCase().includes(needle) ? 40 : 0) })).filter((r) => r.s > 0).sort((a, b) => b.s - a.s);
   return KINDS.map((kind) => {
     const rows = scored.filter((r) => r.i.kind === kind).slice(0, CAP[kind]);
     return { kind, items: rows.map((r) => r.i), best: rows[0]?.s ?? 0 };

@@ -64,7 +64,7 @@
   .lib__lens button { flex: 1; height: 44px; padding: 0 4px; }
   .lib__select { flex: 1 1 0; min-width: 0; height: 44px; }
   .lib__select select { flex: 1; min-width: 0; max-width: none; font-size: 1rem; }
-  .lib__clear { display: none; }
+  .lib__clear { flex: 1 1 100%; min-height: 44px; justify-content: center; }
   .lib__bar { position: static; }
   .lib__select { padding-inline-start: 6px; }
   .lib-row__link { padding-block: 12px; }

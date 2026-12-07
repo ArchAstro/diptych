@@ -65,6 +65,30 @@ await row(11, "Back restores scroll", async () => {
   await p.evaluate(() => [...document.querySelectorAll('main a[href*="#/p/"]')].find((a) => { const r = a.getBoundingClientRect(); return r.top > 100 && r.bottom < innerHeight - 100 && r.width > 0; }).click()); await p.waitForSelector(".spine");
   await p.goBack(); await p.waitForTimeout(400); const y = await p.evaluate(() => window.scrollY); assert(Math.abs(y - 1800) < 60, "scrollY " + y); return `scrollY ${y}`;
 });
+await row("11b", "Back restores scroll deep in the principle lens", async () => {
+  for (const depth of [5000, 12000]) {
+    await go(p, "#/library?lens=principle", "[data-principle]"); await p.waitForFunction((d) => document.body.scrollHeight > d + 1200, depth);
+    await p.evaluate((d) => window.scrollTo(0, d), depth); await p.waitForTimeout(200);
+    await p.evaluate(() => [...document.querySelectorAll('main a[href*="#/p/"]')].find((a) => { const r = a.getBoundingClientRect(); return r.top > 100 && r.bottom < innerHeight - 100 && r.width > 0; }).click());
+    await p.waitForFunction(() => location.hash.startsWith("#/p/")); await p.waitForSelector(".pat__title");
+    await p.goBack(); await p.waitForTimeout(600); const y = await p.evaluate(() => window.scrollY); assert(Math.abs(y - depth) < 60, `wanted ${depth}, scrollY ${y}`);
+  }
+  return "5000 and 12000 restored";
+});
+await row("16", "typing in the Library filter keeps focus (real keys, not fill)", async () => {
+  await go(p, "#/library", ".lib-row"); await p.click(".lib__search input"); await p.keyboard.type("table", { delay: 40 });
+  const v = await p.inputValue(".lib__search input"); assert(v === "table", `input holds "${v}"`);
+  assert(await p.evaluate(() => document.activeElement?.matches(".lib__search input")), "focus left the input");
+  assert(/q=table/.test(p.url()), "URL " + p.url());
+  // A hash-only goto returns before React has navigated: wait for the unfiltered list before scrolling.
+  await go(p, "#/library", ".lib-row"); await p.waitForFunction(() => document.querySelectorAll(".lib-row").length > 100); await p.waitForTimeout(200);
+  await p.evaluate(() => window.scrollTo(0, 300)); await p.waitForTimeout(100); // Raw mouse click: locator.click() scrolls a sticky element to its unstuck position first.
+  const at = await p.evaluate(() => { const r = [...document.querySelectorAll(".lib__lens button")].find((x) => x.textContent === "Platform").getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  await p.mouse.click(at[0], at[1]); await p.waitForTimeout(150);
+  assert(await p.evaluate(() => document.activeElement?.textContent === "Platform"), "focus left the Group by button");
+  assert(await p.evaluate(() => window.scrollY) > 0, "lens change jumped to the top");
+  return "q=table, focus kept on input and on Group by";
+});
 await row(12, "old research URL lands on the guide", async () => {
   await go(p, "#/research/08-mobile-web"); await p.waitForFunction(() => /#\/guides\/08-mobile-web/.test(location.hash)); await p.waitForSelector("main h1");
   return (await p.locator("main h1").first().innerText()).slice(0, 40);

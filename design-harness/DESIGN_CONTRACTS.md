@@ -58,7 +58,7 @@ Shell: ≥ 861px left rail (brand, search trigger, Library/Guides/Skills, 17 top
 Cross-ticket link fixes (an `href` to a renamed route) are allowed in any file and noted in the commit.
 
 ## Fixtures
-None needed: content is static and always present (185 patterns, 181 principles, 16 guides). Dense scenario = `data-bulk-actions`; worst case = `ios-duo-arrangement-overlay` (widest frame) and the longest-title pattern.
+None needed: content is static and always present (185 patterns, 181 principles, 18 guides). Dense scenario = `data-bulk-actions`; worst case = `ios-duo-arrangement-overlay` (widest frame) and the longest-title pattern.
 
 ## Verification environment
 - Dev: `npm run dev -- --port 5288 --strictPort --host 127.0.0.1` in `site/`.
