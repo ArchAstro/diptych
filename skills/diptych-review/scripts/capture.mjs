@@ -20,6 +20,8 @@
  *         "waitFor": ".message",                        // optional selector to wait for
  *         "specimen": ".demo-frame",                    // optional: framed examples of other UIs; their
  *                                                       // controls are skipped by touch_targets (also top-level)
+ *         "scrollX": ".chip-rail",                      // optional: boxes meant to scroll sideways, skipped by
+ *                                                       // no_inner_overflow (also top-level)
  *         "actions": [{ "press": "Control+k" }, { "type": "menu" }, { "waitFor": "[role=option]" }],
  *                                                       // optional: steps after load to reach a state with no URL
  *                                                       // (open dialog, typed query): press | type | click | waitFor
@@ -127,6 +129,7 @@ try {
           await page.screenshot({ path: entry.screenshot, fullPage: Boolean(args["full-page"]) });
           const probed = await runProbes(page, {
             primary: route.primary, density: route.density, specimen: route.specimen ?? config.specimen,
+            scrollX: route.scrollX ?? config.scrollX,
             baseline: typeof route.baselineDensity === "number" ? { density: route.baselineDensity } : undefined,
           });
           entry.probes = probed.probes;

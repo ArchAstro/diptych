@@ -54,6 +54,12 @@ const cases = [
   ["menu button layered inside a row link", ".message { position: relative } .message a { position: absolute; inset: 0 } .react { position: absolute; right: 4px; top: 8px }", "", null, () => document.querySelectorAll(".message").forEach((m) => m.insertAdjacentHTML("afterbegin", '<a href="#">Open</a>'))],
   ["hit area that only exists for coarse pointers", "#send { min-width: 24px; min-height: 24px; width: 24px; height: 24px; padding: 0; border: 0; position: relative } @media (pointer: coarse) { #send::after { content: ''; position: absolute; inset: -10px } }", "", null],
   ["24px icon with a 44px pseudo-element hit area", "#send { min-width: 24px; min-height: 24px; width: 24px; height: 24px; padding: 0; border: 0; position: relative } #send::after { content: ''; position: absolute; inset: -10px }", "", null],
+  ["list rows wider than their own scroll panel (page itself fits)", "", `<aside id="panel" style="position:absolute;top:60px;left:8px;width:300px;height:200px;overflow-y:auto;background:#fff"><div style="display:grid;gap:8px"><div style="white-space:nowrap">Wire the panel resize handle <span style="padding:2px 8px;border:1px solid #999">Epic: list-detail layout polish</span></div></div></aside>`, "no_inner_overflow"],
+  ["row cut off by an overflow: hidden card", "", `<div style="position:absolute;top:60px;left:8px;width:200px;height:60px;overflow:hidden;background:#fff"><div style="display:flex;gap:8px;width:420px"><button>Owner</button><button>Status</button><button>More filters</button></div></div>`, "no_inner_overflow"],
+  // Exemptions: these must PASS.
+  ["table wrapper and named region meant to scroll sideways (exempt)", "main { height: 300px }", `<div style="position:absolute;top:360px;left:8px;width:200px;overflow-x:auto;background:#fff"><table><tr><td style="white-space:nowrap">A very wide table cell that scrolls inside its wrapper</td></tr></table></div><div role="region" aria-label="Log" tabindex="0" style="position:absolute;top:440px;left:8px;width:200px;height:60px;overflow:auto;background:#fff"><div style="width:600px">wide log line</div></div>`, null],
+  ["image cropped by a rounded overflow: hidden card (exempt)", "main { height: 300px }", `<div style="position:absolute;top:360px;left:8px;width:200px;height:80px;overflow:hidden;border-radius:8px"><svg width="400" height="80" style="display:block"><rect width="400" height="80" fill="#bbb"/></svg></div>`, null],
+  ["ellipsis title and an off-canvas drawer inside a hidden box (exempt)", "", `<p style="position:absolute;top:60px;left:8px;width:150px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:#fff">A long task title that truncates with an ellipsis</p><div style="position:absolute;top:90px;left:8px;width:200px;height:40px;overflow:hidden;background:#fff"><div style="position:absolute;left:100%;width:200px;height:40px">drawer</div></div>`, null],
   ["24px icon whose pseudo-element only reaches 36px", "#send { min-width: 24px; min-height: 24px; width: 24px; height: 24px; padding: 0; border: 0; position: relative } #send::after { content: ''; position: absolute; inset: -6px }", "", "touch_targets"],
 ];
 
@@ -92,11 +98,19 @@ const lensCases = [
   ["label clipped", "#c { width: 60px; overflow: hidden; text-overflow: ellipsis }", "clipped_label", "Default Workbench"],
   ["one control per row", ".bar { flex-direction: column; align-items: flex-start }", "stacked_controls"],
   ["row runs past its container", ".bar { width: 180px }", "spills_container"],
+  ["ghost button in a row of outlined chips", "#c { background: transparent; border-color: transparent; padding: 0 4px }", "mixed_variants"],
+  ["ghost button among black-bordered chips", ".bar button { border-color: rgb(0, 0, 0) } #c { background: transparent; border-color: transparent; padding: 0 4px }", "mixed_variants"],
+  // Exemptions: these must stay clean.
+  ["ghost / outlined / filled dialog footer (exempt)", "#a { background: transparent; border-color: transparent; padding: 0 4px } #c { background: #1a5; color: #fff; border-color: #1a5 }", null],
+  ["ghost whose label lines up with the chips (exempt)", "#c { background: transparent; border-color: transparent }", null],
+  ["one outlined action beside one ghost Cancel (exempt)", "#a { display: none } #c { background: transparent; border-color: transparent }", null],
+  ["toggle row where only the pressed one is filled (exempt)", "#b, #c { background: transparent; border-color: transparent }", null, undefined, () => document.querySelectorAll(".bar button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === 0)))],
 ];
-for (const [name, css, expect, third] of lensCases) {
+for (const [name, css, expect, third, setup] of lensCases) {
   const context = await browser.newContext(contextOptions("390x852"));
   const p = await context.newPage();
   await p.setContent(bar(css, third));
+  if (setup) await p.evaluate(setup);
   const found = [];
   for (const mode of [{ selector: ".bar" }, { discover: true }]) {
     const groups = await runLens(p, mode);

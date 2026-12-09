@@ -294,6 +294,22 @@ Taxonomies:
 - Oracle: modeless popups are rare enough that users hesitate ([Oracle Alta](https://www.oracle.com/webfolder/ux/middleware/alta/patterns/MasterDetail.html)).
 - Peek must include "Open full page" (⤢) and prev/next (↑↓ or j/k) to move through the list without closing (synthesis; Linear/Notion behaviour).
 
+### 11.1 The list panel in a split view
+
+The list on the left of a list-detail layout is a working surface people keep open for hours. Its width suits nobody by default: long titles want it wide, a long record wants it narrow.
+
+- **Resizable with a real separator.** A focusable `role="separator"` with `aria-orientation="vertical"`, `aria-valuenow/min/max`, `aria-controls` pointing at the list pane and a name (`aria-labelledby` the pane's heading, or `aria-label`). Pointer drag; Left/Right Arrow move it a step; Enter collapses and restores the panel; optionally Home/End give the pane its smallest and largest size ([WAI-ARIA APG: Window Splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/)). Double-click resets to the default width.
+- **Remember the width and the collapsed state per user**, not per session.
+- **Min and max protect both sides.** Min keeps a row title readable (about 260px); max leaves the detail its own minimum (about 480px), so the clamp is `min(max, container − detail-min)`. Below `list-min + detail-min` (about 740px) the panel collapses to its rail, and on phones the layout becomes the stacked drill-down above.
+- **Collapsible to a rail** (about 56px) with a visible toggle in the panel header, not only a shortcut. The rail keeps the toggle, a keyboard shortcut and the selected item's marker, with tooltips on its icons, as a collapsed sidebar does (02-navigation §2).
+- **Head density budget.** At 340px, at most 3 rows of chrome above the first list item:
+  1. kind or view switch;
+  2. search and the primary action on one row;
+  3. filters as one wrapping row of compact chips (overflow into "More filters"), never one filter per row.
+- **Lay it out at the panel's width, not the viewport's.** Container queries, `minmax(0, 1fr)` columns and `min-width: 0` items (13-spacing-layout §5.4); a row wider than the panel puts a horizontal scrollbar inside the panel that a page-level overflow check never sees.
+
+**Bad** = fixed 300px panel with no handle; filters stacked one per row; five rows of chrome before the first item; rows clipped on the right with a horizontal scrollbar; collapse only through a shortcut. **Good** = draggable and arrow-key separator, width remembered, clamped so the detail stays usable, a header toggle that folds the panel to a rail, three rows of chrome, rows that truncate with an ellipsis.
+
 ---
 
 ## 12. List vs board vs calendar (vs timeline)
@@ -470,6 +486,7 @@ Taxonomies:
 - Laws of UX, Doherty Threshold — https://lawsofux.com/doherty-threshold/
 - A List Apart, Zebra Striping: Does it Really Help? (Enders 2008) — https://alistapart.com/article/zebrastripingdoesithelp/
 - saasui, List-detail / master-detail patterns — https://www.saasui.design/blog/saas-list-detail-master-detail-ux-patterns
+- WAI-ARIA Authoring Practices, Window Splitter pattern — https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/
 - saasui, Bulk actions patterns — https://www.saasui.design/blog/saas-bulk-actions-ux-patterns
 - Ramotion, Mobile tables design — https://www.ramotion.com/blog/mobile-tables-design/
 - UX Movement, Absolute vs relative timestamps — https://uxmovement.com/content/absolute-vs-relative-timestamps-when-to-use-which/

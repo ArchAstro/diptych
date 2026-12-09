@@ -8,7 +8,8 @@
  *
  *   1. finds control groups (or takes your selector),
  *   2. measures each group against itself: row alignment, peer consistency,
- *      gap rhythm, wrapped or clipped labels, controls stacked one per row,
+ *      mixed button variants in one row, gap rhythm, wrapped or clipped
+ *      labels, controls stacked one per row,
  *   3. writes a tight crop of each group at 2x (and per-control hover/focus
  *      crops on request) for you to open and read.
  *
@@ -86,7 +87,7 @@ function lensInPage(options) {
     const tops = [];
     for (const r of rects) if (!tops.some((t) => Math.abs(t - r.top) < r.height * 0.6)) tops.push(r.top);
     const first = rects[0];
-    return { lines: tops.length, centerY: first ? first.top + first.height / 2 : null };
+    return { lines: tops.length, centerY: first ? first.top + first.height / 2 : null, left: rects.length ? Math.min(...rects.map((r) => r.left)) : null };
   };
 
   const inspect = (root) => {
@@ -99,6 +100,7 @@ function lensInPage(options) {
       const text = textLines(el);
       return {
         el, r, cs, label: label(el), kind: kind(el), centerY: r.top + r.height / 2, textCenterY: text.centerY, lines: text.lines,
+        textInset: text.left === null ? null : text.left - r.left,
       };
     });
 
@@ -171,6 +173,29 @@ function lensInPage(options) {
           const [common] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
           add(`inconsistent_${prop}`, { kind: k, common, odd: peers.filter((it) => it.cs[prop] !== common).map((it) => ({ el: it.label, value: it.cs[prop] })) });
         }
+      }
+    }
+
+    // 5b. One variant per row of button peers. A ghost button (no fill, no border) among framed chips
+    //     starts its label at a different inset, so the row's text does not line up. Flags only a row
+    //     of two or more framed peers that share one style (chips) plus a ghost whose label inset differs
+    //     by more than 2px. A filled Save beside a ghost Cancel, or a ghost / outlined / filled footer,
+    //     is deliberate hierarchy. Toggles that fill only when on (aria-pressed, aria-selected,
+    //     aria-current, aria-checked) are not variants.
+    const clear = (c) => !c || c === "transparent" || /^rgba\([^)]*,\s*0\)$/.test(c) || /\/\s*0\)$/.test(c);
+    const framed = (it) =>
+      !clear(it.cs.backgroundColor) || it.cs.boxShadow !== "none" ||
+      (parseFloat(it.cs.borderTopWidth) > 0 && it.cs.borderTopStyle !== "none" && !clear(it.cs.borderTopColor));
+    for (const row of rows) {
+      const peers = row.filter((it) => /^(button|summary|input:button|input:submit|input:reset)$/.test(it.kind) && it.textCenterY !== null && !it.el.matches("[aria-pressed], [aria-selected], [aria-current], [aria-checked]"));
+      const solid = peers.filter(framed);
+      const style = (it) => `${it.cs.backgroundColor}|${it.cs.borderTopColor}|${it.cs.borderTopWidth}`;
+      const chips = solid.length >= 2 && new Set(solid.map(style)).size === 1;
+      const chipInset = chips ? median(solid.filter((it) => it.textInset !== null).map((it) => it.textInset)) : null;
+      const ghost = peers.filter((it) => !framed(it) && it.textInset !== null && chipInset !== undefined && chipInset !== null && Math.abs(it.textInset - chipInset) > 2);
+      if (chips && ghost.length >= 1) {
+        const inset = (it) => ({ el: it.label, textInsetPx: it.textInset === null ? null : px(it.textInset) });
+        add("mixed_variants", { framed: solid.map(inset), ghost: ghost.map(inset) });
       }
     }
 
