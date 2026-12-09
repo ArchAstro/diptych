@@ -23,6 +23,7 @@
 
 ### Layout, Spacing & Mobile
 - `scrollWidth <= clientWidth` at `320px` on every route (grids use `minmax(min(X, 100%), 1fr)`, grid/flex children have `min-width: 0`).
+- The same holds for **every scroll container**, not only the document: each element with `overflow` `auto`, `scroll` or `hidden` has `scrollWidth <= clientWidth` unless it is meant to scroll sideways (code, a table wrapper, a named region). A list row wider than its side panel that scrolls sideways or hides a control is a **P0** even when the page fits (`probes.mjs` → `no_inner_overflow`); content merely cut by a non-scrolling `overflow: hidden` box is a **P2**.
 - Safe-area insets applied on page gutters and fixed bottom bars (`env(safe-area-inset-*)`).
 - Touch targets `≥ 44×44px` inside `@media (pointer: coarse)`.
 - Every `:hover` rule gated inside `@media (hover: hover) and (pointer: fine)`.
@@ -55,6 +56,8 @@
 ### Component-Level Craft (crop and measure each component; `scripts/component-lens.mjs`)
 - Controls in one row share a center line and a text line (≤ 1.5px). A control that sits low is a **P2**.
 - Controls of one kind in a row share height, type size, line height and radius. A control added later that differs from its neighbors is a **P2**; a look-alike that is not the design-system primitive its neighbors use is a **P2** even when the pixels match.
+- Button peers in one control row share a variant. A ghost button (no fill, no border) among two or more framed chips puts its label at a different inset (`mixed_variants`): **P2**. A single filled action beside a ghost Cancel, and toggles filled only when on, are not mixed.
+- A component placed in a narrower container than the one it was reviewed in (side panel, inspector) is re-lensed at that width with its real neighbors; a layout story with stand-in children is not that review (**P2** when missing for a changed layout).
 - Gaps between neighbors in a row follow one value, apart from a deliberate split between leading and trailing groups.
 - No label wraps to a second line inside a button, select or tab; no label is clipped without a full-text fallback (title, tooltip).
 - On phones, a group of options wraps as rows; three or more narrow controls stacked one per row is a **P2**.

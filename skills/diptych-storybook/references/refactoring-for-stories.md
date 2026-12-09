@@ -37,7 +37,7 @@ Model the status as a **discriminated union** (`{ status: "loading" } | { status
 
 ## Shared fixtures
 - One module per domain object (`fixtures/invoice.ts`) exporting **builders** with overrides (`invoice({ status: "overdue" })`) and named sets (`dense`, `worstCase`).
-- Stories, unit tests, and any app-level fixture backend import the same builders. If an app-level fixture layer exists (for example from `diptych-overhaul`), stories reuse its scenario data rather than inventing a second copy.
+- Stories, unit tests, and any app-level fixture backend import the same builders. If an app-level fixture layer exists (for example from `diptych-overhaul`, or the fixtures a screenshot or e2e harness renders pages with), stories reuse its scenario data rather than inventing a second copy. Page stories in particular start from those fixtures.
 - Deterministic: seeded ids, dates relative to one frozen `now`. Invented identities only.
 
 ## When not to refactor

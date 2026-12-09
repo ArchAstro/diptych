@@ -3,7 +3,7 @@
 Load this immediately before any UI edit. Taste is open; these mechanics are not.
 
 ## 1. Layout & Viewport Stability
-- **Zero horizontal overflow at 320px** — Use `minmax(min(300px, 100%), 1fr)` on grids, `min-width: 0` on flex/grid children, and `overflow-wrap: anywhere` on long strings/URLs.
+- **Zero horizontal overflow at 320px, in the page and in every scroll container** — Use `minmax(min(300px, 100%), 1fr)` on grids, `minmax(0, 1fr)` columns and `min-width: 0` on flex/grid children inside narrow panels, ellipsis on long chips and titles, and `overflow-wrap: anywhere` on long strings/URLs. Check each `overflow: auto | scroll | hidden` element's `scrollWidth <= clientWidth`, not only the document's.
 - **Stable text metrics** — Text that swaps in place (button labels, status lines, counters) must reserve the longest variant (`grid-area: 1/1` with inactive variants `visibility: hidden` + `aria-hidden="true"`) so nothing shifts.
 - **Tabular numerals** — Apply `font-variant-numeric: tabular-nums` to all counters, timers, table numbers, and live metrics.
 - **Stable scrollbar gutter** — Set `html { scrollbar-gutter: stable; }` so modals and dynamic content never shift the page horizontally.

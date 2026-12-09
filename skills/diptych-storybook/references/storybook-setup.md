@@ -40,6 +40,35 @@ The preview config is where the app's world is rebuilt. Without it every story n
 ## 4. Tests and CI
 1. **Every story runs as a test**: render + `play` + accessibility, in a real browser.
 2. **Layout probes** for composites and above: run `diptych-review/scripts/probes.mjs` against each story's iframe URL (`/iframe.html?id=<story-id>&viewMode=story`) at the registered viewports; story ids come from the built Storybook's index file.
+   - **Overflow in every scroller, inside the story.** `document.documentElement.scrollWidth <= innerWidth` misses a row that is wider than its own panel: the panel scrolls sideways, the document does not. Put this helper in the preview layer and call it from the `play` of every composite, layout and page story:
+
+     ```ts
+     // .storybook/expect-no-overflow.ts
+     import { expect } from "storybook/test"; // "@storybook/test" before Storybook 9
+
+     /** Fails when the document, or any element inside `root` that clips or scrolls on x, is wider than its box. */
+     export async function expectNoOverflow(root: HTMLElement = document.body) {
+       const over: string[] = [];
+       const doc = document.documentElement;
+       if (doc.scrollWidth > doc.clientWidth + 1) over.push(`document ${doc.scrollWidth} > ${doc.clientWidth}`);
+       for (const el of [root, ...root.querySelectorAll<HTMLElement>("*")]) {
+         const s = getComputedStyle(el);
+         if (s.overflowX === "visible" || el.clientWidth <= 2) continue;
+         // Deliberate truncation: ellipsis or line clamp.
+         if (s.textOverflow === "ellipsis" || (s.webkitLineClamp && s.webkitLineClamp !== "none")) continue;
+         // Sideways scrolling that is meant: fields, code, table wrappers, named regions, opted-out rails.
+         if (el.matches("input, select, textarea, pre, code, [data-scroll-x], [role=region][tabindex]") || el.querySelector(":scope > table, :scope > pre")) continue;
+         if (/auto|scroll/.test(s.overflowX) && /hidden|clip/.test(s.overflowY)) continue; // an x-only rail
+         if (/\b(x|inline|both)\b/.test(s.scrollSnapType)) continue; // a snapping carousel
+         if (el.scrollWidth > el.clientWidth + 1) over.push(`${el.tagName.toLowerCase()}.${el.classList[0] ?? ""} ${el.scrollWidth} > ${el.clientWidth}`);
+       }
+       await expect(over).toEqual([]);
+     }
+
+     // In a story:  play: async ({ canvasElement }) => { await expectNoOverflow(canvasElement); }
+     ```
+   - Run it at the container's widths, not only the viewport's: a story that renders a panel component sets the panel's real width.
+   - Mark a box that is meant to scroll sideways with `data-scroll-x` rather than loosening the helper. `probes.mjs` (`no_inner_overflow`) applies the same exemptions and also passes an `overflow: hidden` box whose overflow is wholly outside it (an off-canvas drawer) or is only cropped media.
 3. **Visual regression**: use the repo's existing tool if it has one. If it has none, ask before adding a paid or hosted service; a local screenshot-diff of the built Storybook is an acceptable start.
 4. **CI**: one command that builds Storybook and runs the story tests, added to the same workflow that runs the app's tests. Story failures block merges like any other test.
 5. **Production build check**: build the app for production and confirm no `*.stories.*`, fixture or mock module is in the output.

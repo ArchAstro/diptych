@@ -3,8 +3,9 @@
  * Diptych usability probes (Playwright).
  *
  * Mechanical checks that an "overflow = 0" pass does not catch: controls drawn
- * on top of each other, clipped nav labels, chrome eating the viewport, a
- * primary action that is off-screen or covered, focus hidden behind bars.
+ * on top of each other, a row wider than its own scroll panel, clipped nav
+ * labels, chrome eating the viewport, a primary action that is off-screen or
+ * covered, focus hidden behind bars.
  *
  * Library:
  *   import { runProbes } from ".../diptych-review/scripts/probes.mjs";
@@ -13,7 +14,7 @@
  *
  * CLI (needs `playwright` resolvable from the current directory):
  *   node probes.mjs --url http://localhost:5173/threads/1?fixture=dense \
- *     --primary "#composer textarea" [--density ".message" --baseline-density 6] \
+ *     --primary "#composer textarea" [--density ".message" --baseline-density 6] [--scroll-x ".chip-rail"] \
  *     [--viewports 320x800,390x852,669x951,951x669,768x1024,1024x768,1280x800,1440x900] \
  *     [--themes light,dark] [--out report.json] [--baseline base-report.json]
  * Exits 1 when any probe fails. With --baseline (a report from the same routes
@@ -27,6 +28,11 @@
  *     when the small one takes its own taps (row link + trailing menu button).
  *   - touch_targets measures the hit area, not the box: a 24px icon whose
  *     pseudo-element extends the target to 44px passes.
+ *   - no_inner_overflow skips sideways scrolling that was meant: <pre>/<code>,
+ *     a box whose direct child is a <table> or <pre>, [role=region][tabindex],
+ *     overflow-x auto with overflow-y hidden, x scroll-snap, [data-scroll-x],
+ *     the `scrollX` selector, ellipsis text, and a hidden box whose overflow is
+ *     wholly outside it (an off-canvas drawer) or is only cropped media.
  *
  * Every probe returns FAIL when it cannot measure (missing selector, no rows).
  * A probe that cannot fail is not evidence: run the mutation check in
@@ -109,6 +115,49 @@ function probeInPage(config) {
   // 1. Horizontal overflow.
   const de = document.documentElement;
   add("no_horizontal_overflow", de.scrollWidth <= de.clientWidth, { scrollWidth: de.scrollWidth, clientWidth: de.clientWidth });
+
+  // 1b. Overflow inside scroll containers. A row wider than its 340px side panel puts a sideways
+  // scrollbar (or a clipped edge) inside the panel while the document stays exactly viewport-wide,
+  // so check 1 passes. Every element that clips or scrolls on x is measured.
+  const rendered = (el) => {
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) return false;
+    const s = getComputedStyle(el);
+    if (s.visibility === "hidden" || s.display === "none") return false;
+    return typeof el.checkVisibility !== "function" || el.checkVisibility({ contentVisibilityAuto: false });
+  };
+  /** Sideways scrolling the author meant: code, a table wrapper, a named keyboard-scrollable region, an x-only or snapping row. */
+  const meantToScrollX = (el, s) =>
+    /^(PRE|CODE|TEXTAREA|INPUT|SELECT)$/.test(el.tagName) ||
+    el.matches('[data-scroll-x], [role="region"][tabindex]') ||
+    Boolean(el.querySelector(":scope > table, :scope > pre")) ||
+    (/auto|scroll/.test(s.overflowX) && /hidden|clip/.test(s.overflowY)) ||
+    /\b(x|inline|both)\b/.test(s.scrollSnapType) ||
+    Boolean(config.scrollX && el.matches(config.scrollX));
+  const scrollers = [];
+  for (const el of document.querySelectorAll("body *")) {
+    if (scrollers.length >= 20) break;
+    if (el.scrollWidth <= el.clientWidth + 1 || el.clientWidth <= 2) continue;
+    const s = getComputedStyle(el);
+    if (s.overflowX === "visible") continue;
+    // Deliberate text truncation clips by design.
+    if (s.textOverflow === "ellipsis" || (s.webkitLineClamp && s.webkitLineClamp !== "none")) continue;
+    if (!rendered(el) || !inScope(el) || meantToScrollX(el, s)) continue;
+    // What crosses the box's inline edges. A hidden box is only at fault when something is cut in
+    // half: an off-canvas drawer parked wholly outside it is not visible content.
+    // A cropped image, video or canvas inside a rounded card is deliberate.
+    const c = el.getBoundingClientRect();
+    const cut = [];
+    for (const d of el.querySelectorAll("*")) {
+      const r = d.getBoundingClientRect();
+      if (r.width >= 1 && r.height >= 1 && ((r.left < c.right - 1 && r.right > c.right + 1) || (r.right > c.left + 1 && r.left < c.left - 1))) cut.push({ d, w: r.width });
+    }
+    const content = cut.filter(({ d }) => !d.closest("img, video, canvas, svg, picture"));
+    if (/hidden|clip/.test(s.overflowX) && content.length === 0) continue;
+    const widest = content.reduce((a, b) => (b.w > (a?.w ?? -1) ? b : a), null);
+    scrollers.push({ el: label(el), overflowX: s.overflowX, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth, widest: widest ? label(widest.d) : null });
+  }
+  add("no_inner_overflow", scrollers.length === 0, { scrollers });
 
   // Scrolled out of an inner scroll box (a table body, a list): whatever is drawn at that point is
   // not covering the control, the control simply is not there until its own box scrolls.
@@ -327,7 +376,8 @@ async function focusProbe(page, config) {
 /**
  * @param {import("playwright").Page} page  already navigated, at the viewport under test
  * @param {{primary?: string, density?: string, baseline?: {density?: number}, chromeBudget?: number,
- *          minTitleChars?: number, maxTabs?: number, primaryWithinTabs?: number, skipFocus?: boolean}} config
+ *          minTitleChars?: number, maxTabs?: number, primaryWithinTabs?: number, skipFocus?: boolean,
+ *          scrollX?: string}} config  scrollX: selector for boxes meant to scroll sideways
  */
 export async function runProbes(page, config = {}) {
   const probes = await page.evaluate(probeInPage, config);
@@ -388,7 +438,7 @@ function parseArgs(argv) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   if (!args.url) {
-    console.error("usage: probes.mjs --url <url> --primary <selector> [--density <selector> --baseline-density <n>] [--viewports WxH,...] [--themes light,dark] [--out report.json] [--baseline base-report.json]");
+    console.error("usage: probes.mjs --url <url> --primary <selector> [--density <selector> --baseline-density <n>] [--scroll-x <selector>] [--viewports WxH,...] [--themes light,dark] [--out report.json] [--baseline base-report.json]");
     process.exit(2);
   }
   const { createRequire } = await import("node:module");
@@ -408,6 +458,7 @@ async function main() {
     primary: typeof args.primary === "string" ? args.primary : undefined,
     density: typeof args.density === "string" ? args.density : undefined,
     baseline: args["baseline-density"] ? { density: Number(args["baseline-density"]) } : undefined,
+    scrollX: typeof args["scroll-x"] === "string" ? args["scroll-x"] : undefined,
   };
   const browser = await chromium.launch();
   const results = [];

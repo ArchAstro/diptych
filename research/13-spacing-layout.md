@@ -192,6 +192,12 @@ For any group G with internal spacing `i` and spacing to neighbors `e`: **e ≥ 
 - **Container units:** `padding-inline: clamp(12px, 4cqi, 32px)` scales padding with the slot, not the viewport. Ideal for cards that live in both a 320px panel and a 900px main area.
 - Rule of thumb: **viewport media queries** only switch the shell (sidebar ↔ bottom tabs, margin 16 → 24 → 32). **Container queries** handle everything inside.
 
+### 5.4 Narrow containers: let grid and flex items shrink ([CSS-Tricks: Preventing a grid blowout](https://css-tricks.com/preventing-a-grid-blowout/))
+- Grid and flex items default to `min-width: auto`: an item will not shrink below its content's min-content width. One `nowrap` chip or long title inside a 340px panel makes the row wider than the panel, and the panel's own scroller grows a horizontal scrollbar. The page is still exactly viewport-wide, so a document-level overflow check passes.
+- An implicit grid column is `auto` sized, which has the same problem. Declare columns as `minmax(0, 1fr)` (or `grid-template-columns: minmax(0, 1fr) auto` for title + trailing meta), not bare `1fr` or nothing.
+- Every flex or grid item that holds text gets `min-width: 0`; the text inside it truncates: `overflow: hidden; text-overflow: ellipsis; white-space: nowrap`, with the full value in `title` or a tooltip. Chips and badges get a `max-inline-size` and the same ellipsis, so a long epic name shortens instead of pushing the row.
+- **Bad:** `.row { display: grid; gap: 8px }` with a `white-space: nowrap` chip, in a 367px `overflow-y: auto` panel: the row measures 499px and the panel scrolls sideways. **Good:** `.row { display: grid; grid-template-columns: minmax(0, 1fr) auto }`, `.chip { display: inline-block; min-width: 0; max-inline-size: 12rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis }`.
+
 ---
 
 ## 6. Responsive and fluid spacing
@@ -392,6 +398,7 @@ For any group G with internal spacing `i` and spacing to neighbors `e`: **e ≥ 
 | 18 | **Header misalignment across panes** | Sidebar header 52, main 48, inspector 56 tall, so a broken seam | Shared header height token |
 | 19 | **Boxed inside boxed padding stacking** | Card (24) in panel (24) in page (32), so content sits 80px from the edge on a 390 phone | Collapse nested padding on small containers, or use bleed |
 | 20 | **Heading equidistant** | 24 above and 24 below a section heading | 2–3:1 above:below |
+| 21 | **Grid blowout in a narrow panel** | A `nowrap` chip or long title makes rows wider than a side panel; a sideways scrollbar appears inside the panel while the page passes its overflow check | `minmax(0, 1fr)` columns, `min-width: 0` items, ellipsis on long text and chips (§5.4) |
 
 ---
 
@@ -406,6 +413,7 @@ For any group G with internal spacing `i` and spacing to neighbors `e`: **e ≥ 
 8. Nested radii follow concentric math?
 9. Button padding ratio about 1:2, icon side −4, text trimmed or nudged?
 10. Zero `left`/`right`/`margin-left` in the component CSS?
+11. Every scroll container, not only the page: `scrollWidth <= clientWidth` at its narrowest width?
 
 ---
 
@@ -426,7 +434,7 @@ For any group G with internal spacing `i` and spacing to neighbors `e`: **e ≥ 
 - [Utopia fluid space calculator](https://utopia.fyi/space/calculator/)
 - MDN: [text-box-trim](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim), [Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid), [Container size and style queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_size_and_style_queries)
 - [Chrome for Developers: CSS text-box-trim](https://developer.chrome.com/blog/css-text-box-trim)
-- [CSS-Tricks: Logical properties and values](https://css-tricks.com/css-logical-properties-and-values/)
+- [CSS-Tricks: Logical properties and values](https://css-tricks.com/css-logical-properties-and-values/); [CSS-Tricks: Preventing a grid blowout](https://css-tricks.com/preventing-a-grid-blowout/)
 - [Cloud Four: The math behind nesting rounded corners](https://cloudfour.com/thinks/the-math-behind-nesting-rounded-corners/); [CSSWG issue #7707](https://github.com/w3c/csswg-drafts/issues/7707)
 - [NN/g: Proximity principle in visual design](https://www.nngroup.com/articles/gestalt-proximity/)
 - [W3C: Understanding 2.5.8 Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)

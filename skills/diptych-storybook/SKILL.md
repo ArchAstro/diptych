@@ -26,13 +26,18 @@ Load `references/refactoring-for-stories.md`. For each blocked component, apply 
 
 ### 4. Write the permutation matrix, then the stories
 Load `references/permutation-matrix.md`. For each component, derive its matrix from its type (states × content × viewport × theme × input mode × role), prune combinations that cannot occur, and write stories for the rest. Name stories after the **state**, not the prop (`Empty`, `LoadingSlow`, `ErrorRetry`, `LongTitle`, `ReadOnlyViewer`), so the sidebar reads as the list of things that can happen.
+- **Layout and container components render their real children.** A split view, panel, sidebar or toolbar story puts in the components the app actually puts there, fed fixture data. A stand-in child proves only the stand-in.
+  - **Bad:** a split-view story with a hand-made list and a filter bar holding only search + New. The page's real filter bar (Owner, Status, More filters, Sort, Clear) and its non-wrapping rows never rendered at panel width; they shipped with filters one per row and rows clipped behind a sideways scrollbar.
+  - **Good:** the story imports the page's real filter bar and row components and the fixtures the app's tests or screenshots already use, at the panel's real width.
+- **A new container width is a new state.** A component already covered at page width gets a story (and a lens pass) at each container width the app puts it in.
+- **Page stories.** Each surface users spend time in gets a story that renders the real page with fixture data: providers and router as decorators, the network mocked at the boundary. Reuse the fixtures the app's screenshot or e2e harness already has; do not invent a second data set. Page stories are where composed layouts get looked at.
 
 ### 5. Make every story a test
 - **Renders**: no console errors, no missing providers.
 - **Interaction** (`play`): the user's path through the component, asserting what they would see. Keyboard path as well as pointer.
 - **Accessibility**: automated checks set to fail the run, not warn.
-- **Layout**: no horizontal overflow, no overlapping controls, primary action reachable at the narrow viewport. Reuse `diptych-review/scripts/probes.mjs` against the story's iframe URL.
-- **Component lens**: `node <diptych-review>/scripts/component-lens.mjs --url "<storybook>/iframe.html?id=<story-id>&viewMode=story" --states default,hover,focus`. A story is the best place to look closely: it crops the component at 2x and measures its controls against each other (alignment, heights, gaps, type, wrapped or clipped labels). Open the crops for every composite and above.
+- **Layout**: no horizontal overflow **in the page or in any scroll container inside it** (a row wider than its 340px panel scrolls inside the panel while the document still fits), no overlapping controls, primary action reachable at the narrow viewport. Use the `expectNoOverflow` play helper (`references/storybook-setup.md` §4), and `diptych-review/scripts/probes.mjs` (`no_inner_overflow`) against the story's iframe URL.
+- **Component lens**: `node <diptych-review>/scripts/component-lens.mjs --url "<storybook>/iframe.html?id=<story-id>&viewMode=story" --states default,hover,focus`. A story is the best place to look closely: it crops the component at 2x and measures its controls against each other (alignment, heights, gaps, type, mixed variants, wrapped or clipped labels). Open the crops for every composite and above, and again for the layout and page stories it is composed into.
 - **Visual**: a snapshot per story × theme × key viewport, if the repo has a visual-test path.
 Wire the story tests into the repo's CI command. A story that is not run in CI rots.
 
@@ -42,7 +47,7 @@ Re-run the audit. Report components with stories / total **per type**, matrix ce
 ## Non-negotiables
 
 1. **No happy-path-only components.** Every component with async data has at least `Loading`, `Empty`, `Error` and `Populated`; every component with text has a long-content story; every interactive component has a keyboard-driven `play`.
-2. **Real content.** Realistic names, numbers and lengths from the product's domain. No lorem ipsum, no `foo/bar`, no real people's names or emails.
+2. **Real content and real children.** Composed stories render the app's real child components, not stand-ins. Realistic names, numbers and lengths from the product's domain. No lorem ipsum, no `foo/bar`, no real people's names or emails.
 3. **Deterministic.** Fixed dates, seeded randomness, no live network. A story that renders differently twice cannot be a test.
 4. **Fixtures are shared.** One fixture module per domain object, used by stories, unit tests and any app-level fixture backend. Do not hand-type the same user in forty files.
 5. **Stories never ship.** Story files, fixtures and mocks stay out of the production bundle; verify with a production build.

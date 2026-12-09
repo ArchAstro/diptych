@@ -29,7 +29,8 @@
    - disabled/read-only × role (why can't I? is it explained?)
    - dark × every status color (contrast collapses)
    - overlay × phone viewport (does it fit; can it be dismissed?)
-5. **Theme and viewport are run as modes, not written as stories**: one story, executed across the theme × viewport grid by the test runner or visual tool. Write a dedicated story only when a mode needs different args.
+5. **Containers compose real children.** For a layout or data-bound container (split view, panel, list, toolbar), the matrix rows are the children the app really puts in it: its real filter bar, its real rows, each in their data states, at each width the container takes. A stand-in child (a fake list, a filter bar with one search box) removes exactly the cells that break: the real children's widest controls, non-wrapping chips and longest labels at the container's width.
+6. **Theme and viewport are run as modes, not written as stories**: one story, executed across the theme × viewport grid by the test runner or visual tool. Write a dedicated story only when a mode needs different args.
 
 ## 3. Pruning (write down what you cut)
 - **Impossible**: states the code cannot produce (a disabled loading button, if loading already disables). Cut.
@@ -50,11 +51,12 @@ Record `cells: covered / applicable / pruned (reason)` per component in the ledg
 | Any | Renders with zero console errors; automated accessibility check passes |
 | Interactive | `play`: operate by keyboard (Tab to it, activate, arrow within, Escape out); assert visible result and where focus ends up |
 | Data-bound | `play` or assertion per data state: the right message, the right action offered (Retry, Clear filters, Create first), no layout jump between loading and loaded |
-| Content stress | No horizontal overflow; no control overlaps another; title keeps a readable minimum; nothing clipped without a way to read it |
-| Surface / chrome | Probes: primary action reachable without scrolling at phone size, chrome budget, no overlap, focus not hidden under fixed bars |
+| Content stress | No horizontal overflow in the page **or any scroll container** (`expectNoOverflow`); no control overlaps another; title keeps a readable minimum; nothing clipped without a way to read it |
+| Layout container | Rendered with its real children at each container width; no scroll container overflows sideways; one variant per control row; head chrome within budget before the first item |
+| Surface / chrome | Probes: primary action reachable without scrolling at phone size, chrome budget, no overlap, no inner overflow, focus not hidden under fixed bars |
 | Flow | Every step asserted; failure and recovery path; state after completion |
 
 Assert what the **user** perceives (role, name, visible text, focus), not implementation (class names, internal state).
 
 ## 6. The states agents forget
-Filtered-to-zero (distinct from empty), slow loading (skeleton shown for seconds), partial failure (one region errors, the rest works), permission denied, the second page of results, 1 item (singular copy), 1000 items (virtualization), optimistic rollback, an expired session mid-submit, a long unbroken string, the keyboard-only path, and the component at its **container's** narrowest width rather than the page's.
+Filtered-to-zero (distinct from empty), slow loading (skeleton shown for seconds), partial failure (one region errors, the rest works), permission denied, the second page of results, 1 item (singular copy), 1000 items (virtualization), optimistic rollback, an expired session mid-submit, a long unbroken string, the keyboard-only path, the component at its **container's** narrowest width rather than the page's, and a component that was reviewed at page width and then moved into a narrower panel.
